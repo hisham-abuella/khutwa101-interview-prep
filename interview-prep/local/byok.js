@@ -183,7 +183,7 @@
     const r = await fetch(OR + '/api/v1/auth/keys', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({code, code_verifier: pk.verifier, code_challenge_method: 'S256'})});
     if (!r.ok) { orMsg = r.status === 403 ? 'OpenRouter refused the sign-in code (it works once, for 10 minutes). Sign in again.' : 'OpenRouter did not give a key (' + r.status + '). Try again.'; return 'msg'; }
     const key = (await r.json()).key; if (!key) return false;
-    cfg = {kind: 'openrouter', key, model: null, remember: false};   // memory only: a reload means one more click on "Sign in"
+    cfg = {kind: 'openrouter', key, model: null, remember: false}; connecting = true;   // memory only: a reload means one more click on "Sign in"
     return true;
   }
   let orMsg = '';
@@ -319,6 +319,7 @@
       <label class="lc-byok-row"><span>Address</span><input id="lcByokBase" value="${esc(cfg?.kind === 'ollama' && cfg.base || 'http://127.0.0.1:11434')}" spellcheck="false"></label>
       ${conn ? modelPick() : ''}<div class="row">${conn ? '<button type="button" class="ghost" data-act="off">Disconnect</button>' : '<button type="button" class="primary" data-act="ol">Find my models</button>'}</div>`;
   }
+  let connecting = false;                          // true only right after you connect: that is your consent for it
   async function fillModels(){
     const sel = $('lcByokModel'); if (!sel || !cfg) return;
     try {
@@ -327,7 +328,7 @@
       sel.replaceChildren(...models.map(m => { const o = document.createElement('option'); o.value = m.id; o.textContent = m.id + (m.vision ? ' · reads images' : ''); return o; }));
       if (!cfg.model || !models.some(m => m.id === cfg.model)) cfg.model = models[0].id;
       sel.value = cfg.model; cfg.vision = !!models.find(m => m.id === cfg.model)?.vision;
-      save(); window.K101Local?.refresh(true);
+      save(); window.K101Local?.refresh(connecting ? true : null); connecting = false;
       summary(); note(''); orStatus();
     } catch (e) { note(e.message, true); }
   }
@@ -341,20 +342,20 @@
       const key = ($('lcByokKey')?.value || '').trim(); if (!key) return note('Paste your API key first.', true);
       note('Checking the key…');
       try { await anthropic.models(key); } catch (x) { return note(x.message, true); }
-      cfg = {kind: 'anthropic', key, model: null, remember: keep}; save(); draw(); return;
+      cfg = {kind: 'anthropic', key, model: null, remember: keep}; connecting = true; save(); draw(); return;
     }
     if (b.dataset.act === 'ol') {
       const base = ($('lcByokBase')?.value || '').trim().replace(/\/+$/, '');
       if (!LOOPBACK.test(base)) return note('Use an address on this computer, such as http://127.0.0.1:11434.', true);
       note('Looking for models…');
-      cfg = {kind: 'ollama', base, model: null, remember: true}; save(); draw(); return;
+      cfg = {kind: 'ollama', base, model: null, remember: true}; connecting = true; save(); draw(); return;
     }
-    if (b.dataset.act === 'off' && cfg?.kind === 'openrouter') { const n = document.createElement('p'); n.className = 'lc-fine'; cfg = null; try { sessionStorage.removeItem(SS); } catch (x) {} draw(); window.K101Local?.refresh(false);
+    if (b.dataset.act === 'off' && cfg?.kind === 'openrouter') { const n = document.createElement('p'); n.className = 'lc-fine'; cfg = null; try { sessionStorage.removeItem(SS); } catch (x) {} draw(); try { sessionStorage.removeItem('k101-local-ai-own'); } catch (x) {} window.K101Local?.refresh();
       n.innerHTML = 'Signed out: this page forgot the key. To end it now rather than at its expiry, delete it on <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter\'s keys page</a>.'; box.querySelector('.lc-byok-body')?.append(n); return; }
-    if (b.dataset.act === 'off') { cfg = null; try { sessionStorage.removeItem(SS); } catch (x) {} draw(); window.K101Local?.refresh(false); }
+    if (b.dataset.act === 'off') { cfg = null; try { sessionStorage.removeItem(SS); } catch (x) {} draw(); try { sessionStorage.removeItem('k101-local-ai-own'); } catch (x) {} window.K101Local?.refresh(); }
   }
   function onChange(e){
-    if (e.target.id === 'lcByokModel' && cfg) { cfg.model = e.target.value; cfg.vision = !!models.find(m => m.id === cfg.model)?.vision; save(); summary(); window.K101Local?.refresh(true); }
+    if (e.target.id === 'lcByokModel' && cfg) { cfg.model = e.target.value; cfg.vision = !!models.find(m => m.id === cfg.model)?.vision; const was = window.K101Local?.isOn(); save(); summary(); window.K101Local?.refresh(was ? true : null); }
   }
 
   async function boot(){
@@ -370,7 +371,7 @@
       if (OR_EXPIRY.includes(go[2]) && $('lcOrExp')) $('lcOrExp').value = go[2];
       note('Click "Sign in with OpenRouter" to continue.'); box.scrollIntoView({block: 'center'});
     }
-    if (active()) window.K101Local?.refresh(true);
+    if (active()) window.K101Local?.refresh();      // a remembered AI is shown, not switched on: tick the box for it
   }
   // keep the card next to the AI interviewer card when that one is redrawn
   document.addEventListener('k101:ai-changed', () => { if (box && $('lcSetup') && box.previousElementSibling !== $('lcSetup')) $('lcSetup').after(box); });

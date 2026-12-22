@@ -15,7 +15,14 @@
   const el = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.innerHTML = html; return e; };
   const C = {status: null, on: false, reviewed: {}, chat: {}};
   const B = () => window.K101Board;
-  try { C.on = JSON.parse(localStorage.getItem('k101-local-ai')) === true; } catch (e) {}
+  // Consent belongs to one AI: switching it on for the local server's AI does not switch on your own
+  // provider (local/byok.js), or another model of it. Your own AI's consent lasts for this tab only.
+  const OK_SERVER = 'k101-local-ai', OK_OWN = 'k101-local-ai-own';
+  const ident = m => m ? [window.K101AI?.active() ? 'own' : 'server', m.kind, m.model || m.label, m.local ? 'local' : 'online'].join('|') : '';
+  const granted = () => { try { return (window.K101AI?.active() ? sessionStorage.getItem(OK_OWN) : localStorage.getItem(OK_SERVER)) || ''; } catch (e) { return ''; } };
+  const grant = yes => { const m = C.status?.ai, own = !!window.K101AI?.active(), v = yes && m ? ident(m) : '';
+    try { if (own) { v ? sessionStorage.setItem(OK_OWN, v) : sessionStorage.removeItem(OK_OWN); } else { v ? localStorage.setItem(OK_SERVER, v) : localStorage.removeItem(OK_SERVER); } } catch (e) {}
+    C.on = !!v; };
   document.documentElement.dataset.local = '1';
 
   /* ---------- server ---------- */
@@ -31,7 +38,7 @@
   const api = (path, body) => (path === '/api/ai/review' || path === '/api/ai/chat') && window.K101AI?.active()
     ? window.K101AI.fetch(path, body)           // your own AI, called from this page (local/byok.js)
     : fetch(path, {method: 'POST', headers: {'content-type': 'application/json', 'x-k101-token': TOKEN}, body: JSON.stringify(body)});
-  const aiOn = () => !!(C.on && C.status?.ai);
+  const aiOn = () => !!(C.status?.ai && granted() === ident(C.status.ai));
   const who = () => C.status?.ai?.kind?.startsWith('claude') || C.status?.ai?.kind === 'anthropic' ? 'Claude' : 'The AI interviewer';
 
   /* ---------- setup card: AI interviewer on/off, and what it sends where ---------- */
@@ -40,11 +47,11 @@
     const s = C.status, m = s?.ai;
     const where = m?.local ? 'to the model on this computer (nothing leaves it)' : 'to ' + esc(m?.label || '') + ' online';
     box.innerHTML = m
-      ? `<label class="check"><input type="checkbox" id="lcOn"${C.on ? ' checked' : ''}> <span>AI interviewer: <b>${esc(m.label)}</b> reviews my answers, asks follow-ups and answers my questions</span></label>
+      ? `<label class="check"><input type="checkbox" id="lcOn"${aiOn() ? ' checked' : ''}> <span>AI interviewer: <b>${esc(m.label)}</b> reviews my answers, asks follow-ups and answers my questions</span></label>
          <p class="lc-fine">When this is on, each answer you submit sends <b>the question, its strong-answer points, your answer text, your whiteboard (its blocks, arrows and notes as text${m.vision ? ', and the drawing as an image' : ''}) and your code</b> ${where}. Your CV, the job post and your voice are never sent: speech is turned into text in this browser. ${m.vision ? '' : 'This model cannot read images, so your whiteboard stays here. '}Off: everything stays on this computer, as on khutwa101.com.</p>`
       : `<p class="lc-fine"><b>No AI interviewer</b>${s ? '' : ' (this page is not served by server/serve.py)'}. The whiteboard and code pad still work, and the in-browser models still grade by points. To add one, start the app with <code>python3 server/serve.py --ai ollama:&lt;model&gt;</code> (on this computer), <code>--ai anthropic</code> or <code>--ai claude-code</code> (Claude), or any provider in docs/ai-models.md.${s?.why ? ' <span class="lc-why">(' + esc(s.why) + ')</span>' : ''}</p>`;
     $('device').after(box);
-    $('lcOn')?.addEventListener('change', e => { C.on = e.target.checked; try { localStorage.setItem('k101-local-ai', JSON.stringify(C.on)); } catch (x) {} });
+    $('lcOn')?.addEventListener('change', e => grant(e.target.checked));
   }
 
   /* ---------- the code pad runs Python here when the server allows it ---------- */
@@ -194,8 +201,9 @@
     setupCard(); pythonRunner();
   }
   // local/byok.js calls this when you connect or disconnect your own AI: redraw the setup card
-  window.K101Local = {refresh: async on => {
-    await status(); if (on != null) { C.on = on; try { localStorage.setItem('k101-local-ai', JSON.stringify(on)); } catch (x) {} }
+  // on: true when you have just connected or chosen it (consent for that AI), false to switch off, else unchanged
+  window.K101Local = {isOn: () => aiOn(), refresh: async on => {
+    await status(); if (on != null) grant(on); C.on = aiOn();
     $('lcSetup')?.remove(); setupCard();
     document.dispatchEvent(new CustomEvent('k101:ai-changed'));
   }};
