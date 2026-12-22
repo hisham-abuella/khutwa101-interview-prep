@@ -1,0 +1,14 @@
+{
+  "name": "khutwa101",
+  "owner": {"name": "Khutwa 101", "url": "https://khutwa101.com"},
+  "metadata": {"description": "Free learning tools from Khutwa 101 for wireless communications and DSP."},
+  "plugins": [
+    {
+      "name": "khutwa101-interview-prep",
+      "source": "./",
+      "description": "Mock interviews for wireless and DSP roles, with a local web app, an AI interviewer harness and PDF reports.",
+      "version": "0.1.0",
+      "category": "education"
+    }
+  ]
+}

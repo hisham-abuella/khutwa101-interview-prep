@@ -1,0 +1,23 @@
+{
+  "name": "khutwa101-interview-prep",
+  "version": "0.1.0",
+  "description": "Mock technical interviews for wireless, DSP and RF roles from Khutwa101's free bank of 1,407 questions: practise in chat, run the voiced web app locally with Claude or a local model as the interviewer, and save reports as PDF.",
+  "author": {
+    "name": "Khutwa 101",
+    "url": "https://khutwa101.com"
+  },
+  "homepage": "https://khutwa101.com/interview-prep/",
+  "repository": "https://github.com/hisham-abuella/khutwa101-interview-prep",
+  "license": "MIT",
+  "keywords": [
+    "interview",
+    "wireless",
+    "dsp",
+    "5g",
+    "ofdm",
+    "mock-interview",
+    "education"
+  ],
+  "skills": "./skills/",
+  "icon": "./.claude-plugin/icon.png"
+}

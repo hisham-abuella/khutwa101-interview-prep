@@ -1,0 +1,19 @@
+The question bank and its translations (everything in data/, and the same data
+inside interview-prep/data.json, q-ar.json and q-eg.json) are licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+
+Copyright (c) 2026 Hisham Abuella (Khutwa 101)
+
+You may share and adapt the data for any purpose, including commercially, as
+long as you give appropriate credit, link to the licence and say if you made
+changes. Suggested credit:
+
+    Questions from Khutwa101 Interview Prep (https://khutwa101.com/interview-prep/), CC BY 4.0
+
+Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Not covered: the "reported" questions in data/reported.json are reworded from
+public candidate reports; each keeps its source link, and those sources' own
+terms apply to the original wording. The Khutwa 101 name and logos, the
+mascot and the recorded voice are not covered (see TRADEMARKS.md and
+audio/LICENSE.md).

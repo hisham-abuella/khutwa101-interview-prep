@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-audio="../audio/interview/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Prep (Beta) | Khutwa 101</title>
+<meta name="claude:search" content="A mock technical interview room for wireless, DSP and RF engineering roles. A voiced interviewer greets the candidate, asks questions from a curated bank, listens to typed answers, checks them against the points a strong answer covers, and ends with a scored report and lessons to review. Looks like a video call beside an answer panel, in navy, cream and amber.">
+<link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link href="../vendor/fonts/bricolage-grotesque_libre-franklin_jetbrains-mono_noto-kufi-arabic-38dbfa04.css" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="../interview-prep/local/addon.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">Khutwa 101 <span>Interview Prep</span> <b class="beta" title="Beta: still being tested and improved">Beta</b></a>
+  <nav class="scroll"><a href="#room">Interview</a><a href="#bank">Question bank</a><a href="#about">How it works</a><span class="langs" aria-label="Language"><a class="language-switch" href="../interview-prep/" aria-current="page" hreflang="en" lang="en">English</a><a class="language-switch" href="../ar/interview-prep/" hreflang="ar" lang="ar">العربية</a><a class="language-switch" href="../eg/interview-prep/" hreflang="ar-EG" lang="ar-EG">مصري</a></span></nav>
+</header>
+
+<main>
+<section class="band room" id="room">
+  <div class="call" id="call">
+    <div class="call-bar"><span id="callTitle">Mock interview</span><span id="callMeta">Not started</span></div>
+    <div class="stage">
+      <div class="m3d" id="m3d">
+        <div class="m-glow" aria-hidden="true"></div>
+        <div class="ring r3"></div><div class="ring r2"></div><div class="ring r1"></div>
+        <button type="button" class="m-head" id="mHead" aria-label="Boop the interviewer">
+          <span class="m-squash" id="mSquash"><span class="m-face" id="mFace"></span><span class="m-react" id="mReact"></span></span>
+        </button>
+        <div class="m-shadow" aria-hidden="true"></div>
+      </div>
+      <p class="caption" id="caption" dir="auto" aria-live="polite">Set up your interview, then press Start.</p>
+      <div class="chips" id="qChips"></div>
+    </div>
+    <div class="call-foot">
+      <span class="voice">Interviewer: mini Hisham, in his own recorded voice</span>
+      <span class="timer" id="timer">00:00</span>
+    </div>
+  </div>
+
+  <div class="panel" id="panel">
+    <ol class="journey" id="journey" aria-label="Your interview, step by step">
+      <li data-j="1"><button type="button"><b>1</b><span>About you</span></button></li>
+      <li data-j="2"><button type="button"><b>2</b><span>Job &amp; CV</span></button></li>
+      <li data-j="3"><button type="button"><b>3</b><span>Get ready</span></button></li>
+      <li data-j="4"><span class="jb"><b>4</b><span>Interview</span></span></li>
+      <li data-j="5"><span class="jb"><b>5</b><span>Feedback</span></span></li>
+    </ol>
+    <form id="setup" class="card">
+      <h1>Practise a wireless &amp; DSP interview</h1>
+      <p class="lede">An interviewer greets you by name, asks real-format questions out loud and tells you what a strong answer covers.</p>
+      <fieldset class="step" data-step="1">
+      <legend><span class="step-of">Step 1 of 3</span> Who is interviewing, and for what?</legend>
+      <div class="grid2">
+        <label>Your name
+          <input id="name" list="nameList" autocomplete="off" placeholder="e.g. Ahmed or Hala">
+          <datalist id="nameList"></datalist>
+        </label>
+        <label>Role
+          <select id="role">
+            <option value="phy_algorithms">PHY algorithms</option>
+          </select>
+        </label>
+        <label>Level
+          <select id="level">
+            <option value="L1">New grad / intern</option>
+            <option value="L2" selected>Engineer, 2–5 years</option>
+            <option value="L3">Senior / staff</option>
+          </select>
+        </label>
+      </div>
+      </fieldset>
+      <fieldset class="step" data-step="2" hidden>
+      <legend><span class="step-of">Step 2 of 3</span> The job you want (optional)</legend>
+      <p class="step-hint">Paste the job post, your CV or both, and the questions follow them. Nothing to paste? Skip this step and you get a general interview for your role.</p>
+      <div class="pos2">
+        <div class="pos">
+          <div class="pos-head"><label for="job">Job post (optional)</label>
+            <button type="button" class="ghost" id="jobPdf" hidden>Upload PDF</button>
+            <input type="file" id="jobFile" accept="application/pdf,.pdf" hidden></div>
+          <textarea id="job" rows="5" placeholder="Paste the position you are applying for: we suggest the questions it is likely to bring."></textarea>
+          <p class="pdf-status" id="jobStatus" aria-live="polite"></p>
+        </div>
+        <div class="pos">
+          <div class="pos-head"><label for="cv">Your CV (optional)</label>
+            <button type="button" class="ghost" id="cvPdf" hidden>Upload PDF</button>
+            <input type="file" id="cvFile" accept="application/pdf,.pdf" hidden></div>
+          <textarea id="cv" rows="5" placeholder="Paste your CV: questions on what you claim, and on what the post asks that your CV does not show."></textarea>
+          <p class="pdf-status" id="cvStatus" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="chips" id="topicChips"></div>
+      <section class="fit" id="fit" hidden aria-live="polite">
+        <h2 id="fitHead">Suggested for this position</h2>
+        <p class="fit-meta" id="fitMeta"></p>
+        <ol class="fit-list" id="fitList"></ol>
+        <p class="fit-count" id="fitCount"></p>
+      </section>
+      </fieldset>
+      <fieldset class="step" data-step="3" hidden>
+      <legend><span class="step-of">Step 3 of 3</span> Get ready</legend>
+      <div class="grid2">
+        <label>Questions
+          <select id="count"><option>3</option><option selected>5</option><option>8</option><option>10</option></select>
+        </label>
+        <label class="check"><input type="checkbox" id="sound" checked> Interviewer speaks</label>
+      </div>
+      <ul class="ready">
+        <li>Answer by typing or by speaking. Think out loud: the key idea first, then the maths.</li>
+        <li>Each question has a whiteboard for block diagrams and a code pad, as at a real interview.</li>
+        <li>After each answer you see what a strong answer covers; at the end, save it all as a PDF.</li>
+      </ul>
+      <details class="device" id="device">
+        <summary><span>Runs on your device: nothing is sent unless you choose to share an answer</span> <span class="dev-badge" id="devBadge">checking…</span></summary>
+        <p>The PDF reader and the AI model that checks which questions fit your CV and the position run <b>inside this browser</b> (WebAssembly). Your CV and the job post are never uploaded, logged or stored anywhere but this browser. The trade-off: the work happens on your computer, so a faster device gives faster suggestions. Without the model, suggestions still work from keywords.</p>
+        <table class="req">
+          <thead><tr><th></th><th>Suggested</th><th>Minimum</th><th>This device</th></tr></thead>
+          <tbody>
+            <tr><th>Browser</th><td>Chrome / Edge 120+, Safari 17+, Firefox 120+</td><td>WebAssembly SIMD (2021+ browsers)</td><td id="devWasm">…</td></tr>
+            <tr><th>CPU cores</th><td>8 or more</td><td>4</td><td id="devCpu">…</td></tr>
+            <tr><th>Memory</th><td>8 GB or more</td><td>4 GB</td><td id="devMem">…</td></tr>
+            <tr><th>One-time download</th><td colspan="2">About 30 MB the first time (model + reader), plus about 75 MB the first time you speak an answer; then cached by the browser</td><td id="devDisk">…</td></tr>
+            <tr><th>Graphics (optional)</th><td colspan="2">WebGPU makes the model several times faster; not required</td><td id="devGpu">…</td></tr>
+          </tbody>
+        </table>
+        <p class="dev-verdict" id="devVerdict"></p>
+        <label class="check"><input type="checkbox" id="useAI"> Use the local AI model on this device</label>
+        <p>If your device is not up to it (or you switch the model off), every AI step has a manual backup, so nothing is lost:</p>
+        <table class="req fallback">
+          <thead><tr><th>AI step</th><th>Manual backup</th></tr></thead>
+          <tbody>
+            <tr><th>Read a PDF</th><td>Paste the text of the CV or job post into the box.</td></tr>
+            <tr><th>Check that questions fit the CV and position</th><td>Keyword matching ranks them; you tick the ones to ask, or pick the topics yourself.</td></tr>
+            <tr><th>Grade an answer</th><td>The keyword checklist marks the points it sees; you tap any point it missed and rate yourself.</td></tr>
+            <tr><th>Turn your spoken answer into text</th><td>Type your answer.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      </fieldset>
+      <div class="step-nav">
+        <button type="button" id="stepBack" hidden>Back</button>
+        <button type="button" class="primary" id="stepNext">Next</button>
+        <button class="primary" id="start" type="submit" hidden>Start interview</button>
+      </div>
+    </form>
+
+    <div id="answerCard" class="card" hidden>
+      <div class="qhead"><span id="qNum"></span><span id="qTopic"></span></div>
+      <p class="qtext" id="qText" dir="ltr" lang="en"></p>
+      <p class="qtr" id="qTr" lang="ar" dir="rtl" hidden></p>
+      <p class="src" id="qSrc" hidden></p>
+      <label for="answer" class="sr">Your answer</label>
+      <textarea id="answer" dir="ltr" lang="en" rows="7" placeholder="Think out loud: key idea first, then the maths or the trade-off."></textarea>
+      <div class="row">
+        <button class="primary" id="submit" type="button">Submit answer</button>
+        <button class="mic" id="mic" type="button" hidden aria-pressed="false"><span class="mic-dot" aria-hidden="true"></span><span id="micLabel">Speak your answer</span></button>
+        <button id="repeat" type="button">Repeat question</button>
+        <button id="skip" type="button">Skip</button>
+        <p class="follow-note" id="followNote" hidden>Follow-up: add anything you left out (type or speak), then press <b>Add to my answer</b>. Or press <b>That's all</b>.</p>
+      </div>
+      <p class="mic-state" id="micState" aria-live="polite" hidden></p>
+      <div id="feedback" hidden>
+        <div class="score"><b id="fbScore"></b><span id="fbLine"></span></div>
+        <ul class="points" id="fbPoints"></ul>
+        <div class="selfrate" id="selfRate" hidden>
+          <span>How did it go?</span>
+          <button type="button" data-v="1">Confident</button><button type="button" data-v="0.5">Partly</button><button type="button" data-v="0">Not yet</button>
+        </div>
+        <p class="learn" id="fbLearn"></p>
+        <div class="beta-fb" id="betaFb" role="group" aria-label="Beta feedback on this question">
+          <span>Beta: was this question useful?</span>
+          <button type="button" data-f="useful">Useful</button><button type="button" data-f="not-useful">Not useful</button>
+          <details><summary>Report a problem</summary><span class="beta-opts">
+            <button type="button" data-f="answer-wrong">Model answer is wrong</button><button type="button" data-f="unclear">Question is unclear</button>
+            <button type="button" data-f="grading-off">Grading was off</button><button type="button" data-f="audio">Audio problem</button>
+          </span></details>
+          <small>Sends only the question number and your choice, never your answer.</small>
+        </div>
+        <details class="share" id="share">
+          <summary>Share my answer with Khutwa 101 (optional)</summary>
+          <p>Help improve the questions and the grading. This sends your <b>written answer as text</b>, your comment and the question number. Never your voice, your CV or anything else.</p>
+          <label for="shareNote">Comment (optional)</label>
+          <textarea id="shareNote" dir="auto" rows="2" maxlength="600" placeholder="Anything you want to add: was the grading fair, what was hard…"></textarea>
+          <label class="share-ok"><input type="checkbox" id="shareOk"> I agree to send my answer text and comment</label>
+          <input type="text" id="shareHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <button type="button" id="shareSend" disabled>Send my answer</button>
+          <p class="share-state" id="shareState" aria-live="polite"></p>
+        </details>
+        <button class="primary" id="next" type="button">Next question</button>
+      </div>
+    </div>
+
+    <div id="report" class="card" hidden>
+      <h2 id="repTitle"></h2>
+      <div class="big"><b id="repScore"></b><span>average coverage of strong-answer points</span></div>
+      <div id="repBars" class="bars"></div>
+      <h3>Review next</h3>
+      <ul id="repLearn" class="learnlist"></ul>
+      <details><summary>Your answers</summary><div id="repAnswers"></div></details>
+      <button class="primary" id="again" type="button">New interview</button>
+    </div>
+  </div>
+</section>
+
+<section class="band bank" id="bank">
+  <h2 id="bankTitle">The question bank</h2>
+  <div class="filters">
+    <input id="bq" type="search" placeholder="Search questions" aria-label="Search questions">
+    <select id="bt" aria-label="Topic"></select>
+    <select id="bl" aria-label="Level"><option value="">All levels</option><option value="L1">New grad</option><option value="L2">Engineer</option><option value="L3">Senior</option></select>
+    <select id="bs" aria-label="Source"><option value="bank">Curated bank</option><option value="rep">Reported by candidates</option></select>
+  </div>
+  <p class="count" id="bankCount"></p>
+  <div id="bankList" class="qlist"></div>
+  <button id="bankMore" type="button">Show more</button>
+</section>
+
+<section class="band about" id="about">
+  <h2>From CV to feedback, all in the browser</h2>
+  <ol class="steps">
+    <li><b>Read</b><span>Paste a job post or CV (or upload a PDF): it is read on your device, matched to topics and ranked against every question in the bank to suggest the ones that fit the position. Nothing is sent anywhere.</span></li>
+    <li><b>Pick</b><span>Questions are drawn for your role and level, weighted to the topics found, plus a question candidates reported on the topics you chose.</span></li>
+    <li><b>Ask</b><span>Every curated question, greeting and 200 Arabic first names are pre-recorded in one cloned voice and checked by Whisper.</span></li>
+    <li><b>Check</b><span>Your answer is compared with the points a strong answer covers. You can tick or untick any point.</span></li>
+    <li><b>Learn</b><span>The report links each weak topic to the Khutwa101 lesson and lab that teach it.</span></li>
+  </ol>
+  <p class="fine" id="aboutFine"></p>
+</section>
+</main>
+
+<footer class="band foot"><span>Khutwa 101 · Interview Prep <b class="beta">Beta</b></span><span>For practice only: no recordings, no hire or no-hire scores, no rankings, no accent or face analysis. Reported questions are reworded summaries of public candidate reports; no company is named.</span></footer>
+
+<script src="app.js"></script>
+<script src="../interview-prep/local/addon.js"></script>
+<script src="board.js"></script>
+</body>
+</html>

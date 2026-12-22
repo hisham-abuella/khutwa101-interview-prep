@@ -1,0 +1,133 @@
+/* Interview Prep, local add-on: the diagramming whiteboard (board-pro.js). Own icons, no assets. */
+
+/* The board's lettering: Playpen Sans and Playpen Sans Arabic (TypeTogether, SIL Open Font License 1.1,
+   see vendor/fonts/playpen/OFL.txt), unmodified, under the local alias "K101 Hand". The Arabic file is
+   fetched only when Arabic text is drawn (unicode-range); board-pro.js redraws when a face is ready. */
+@font-face{font-family:"K101 Hand";font-style:normal;font-weight:100 800;font-display:swap;
+  src:url("../../vendor/fonts/playpen/PlaypenSans-wght.ttf") format("truetype");
+  unicode-range:U+0000-024F,U+0370-03FF,U+1E00-1EFF,U+2000-206F,U+20AC,U+2122,U+2190-21FF}
+@font-face{font-family:"K101 Hand";font-style:normal;font-weight:100 800;font-display:swap;
+  src:url("../../vendor/fonts/playpen/PlaypenSansArabic-wght.ttf") format("truetype");
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+
+:root{--lc-hand:"K101 Hand","Segoe Print","Chalkboard SE","Bradley Hand","Comic Neue",cursive}
+
+/* board.js's own tools and canvas stay in the page (it still reads them) but are not shown */
+#wbBoard.bp-on>.wb-bar,#wbBoard.bp-on>.wb-stage,#wbBoard.bp-on>.wb-note{display:none}
+
+.bp{
+  --bp-panel:light-dark(#ffffff,#1a2740);--bp-edge:light-dark(#d6d2c8,#33445f);--bp-wall:light-dark(#ece8df,#0d1726);
+  --bp-key:light-dark(#ffffff,#22324e);--bp-key2:light-dark(#f4f1ea,#1c2a43);--bp-keyline:light-dark(#d3cec3,#3a4c6b);
+  --bp-ink:light-dark(#22304a,#dfe5ef);--bp-dim:light-dark(#6a7689,#93a0b6);
+  --bp-on:light-dark(#0f1b2d,#e8a838);--bp-on-ink:light-dark(#ffffff,#0f1b2d);--bp-accent:light-dark(#b97708,#f0b441);
+  --bp-shadow:light-dark(rgba(15,27,45,.16),rgba(0,0,0,.5));
+  position:relative;isolation:isolate}
+.bp-main{position:relative}
+.bp-stage{position:relative;width:100%;aspect-ratio:1000/680;min-height:400px;max-height:max(420px,calc(100vh - 215px));
+  border:1px solid var(--bp-edge);border-radius:14px;overflow:hidden;
+  background:var(--bp-wall);box-shadow:inset 0 1px 3px light-dark(rgba(15,27,45,.08),rgba(0,0,0,.4))}
+.bp-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;border-radius:13px}
+.bp-canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--bp-accent)}
+.bp textarea.bp-edit{position:absolute;z-index:2;min-height:0;padding:2px 4px;margin:0;border:0;border-radius:6px;resize:none;overflow:hidden;
+  background:light-dark(rgba(255,255,255,.86),rgba(24,35,45,.86));text-align:center;outline:2px solid var(--bp-accent);outline-offset:1px;white-space:pre;box-shadow:none}
+
+/* trays: the floating bars */
+.bp-tray{display:flex;align-items:center;gap:3px;padding:4px;background:var(--bp-panel);border:1px solid var(--bp-edge);border-radius:12px;
+  box-shadow:0 1px 2px var(--bp-shadow),0 8px 22px -10px var(--bp-shadow)}
+.bp-top{position:absolute;z-index:3;top:10px;left:50%;transform:translateX(-50%);max-width:calc(100% - 20px)}
+.bp-bottom{position:absolute;z-index:3;inset-inline:10px;bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;pointer-events:none}
+.bp-bottom>*{pointer-events:auto}
+.bp-sep{flex:none;width:1px;height:22px;margin:0 3px;background:var(--bp-edge)}
+
+/* buttons: small keys that sit up from the tray and go down when pressed */
+.bp button.bp-b{flex:none;display:inline-grid;place-items:center;position:relative;width:36px;height:36px;min-height:0;padding:0;margin:0;
+  border:1px solid transparent;border-radius:8px;background:transparent;color:var(--bp-ink);cursor:pointer;
+  transition:background-color .12s,border-color .12s,box-shadow .12s,color .12s,transform .06s}
+.bp button.bp-b:hover:not(:disabled){background:linear-gradient(var(--bp-key),var(--bp-key2));border-color:var(--bp-keyline);
+  box-shadow:0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.07)) inset,0 1px 2px var(--bp-shadow)}
+.bp button.bp-b:active:not(:disabled){transform:translateY(1px);background:var(--bp-key2);box-shadow:inset 0 2px 3px var(--bp-shadow)}
+.bp button.bp-b[aria-pressed=true]{background:var(--bp-on);border-color:var(--bp-on);color:var(--bp-on-ink);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.35),0 1px 0 light-dark(rgba(255,255,255,.7),rgba(255,255,255,.06))}
+.bp button.bp-b[aria-pressed=true]:hover{background:var(--bp-on);border-color:var(--bp-on)}
+.bp button:focus-visible{outline:2px solid var(--bp-accent);outline-offset:2px}
+.bp button.bp-b:disabled{opacity:.38;cursor:default}
+.bp button.bp-b svg{display:block;pointer-events:none}
+.bp button.bp-zoom{width:auto;min-width:52px;padding:0 6px;font:600 13px/1 var(--body);font-variant-numeric:tabular-nums}
+.bp button.bp-txt{font:700 13px/1 var(--body);width:32px;height:32px}
+.bp-g2 button.bp-b[aria-pressed=true]{background:light-dark(#e9eef6,#2b3d5c);border-color:var(--bp-keyline);color:var(--bp-ink);box-shadow:inset 0 1px 3px var(--bp-shadow)}
+.bp-g2 button.bp-b[aria-pressed=true]::before{content:"";position:absolute;bottom:3px;left:50%;width:12px;height:2.5px;margin-left:-6px;border-radius:2px;background:var(--bp-accent)}
+
+/* tooltips with the shortcut */
+@media(hover:hover){
+  .bp [data-tip]::after{content:attr(data-tip);position:absolute;z-index:9;left:50%;top:calc(100% + 9px);transform:translate(-50%,-3px);
+    padding:5px 8px;border-radius:7px;background:light-dark(#0f1b2d,#e9edf4);color:light-dark(#fff,#0f1b2d);font:600 12px/1.2 var(--body);white-space:nowrap;
+    opacity:0;pointer-events:none;transition:opacity .12s .0s,transform .12s;box-shadow:0 4px 12px -4px rgba(0,0,0,.4)}
+  .bp [data-tip][data-key]::after{content:attr(data-tip) "  ·  " attr(data-key)}
+  .bp [data-tip]:hover::after,.bp [data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0);transition-delay:.35s}
+  .bp-bottom [data-tip]::after,.bp-style [data-tip]::after{top:auto;bottom:calc(100% + 9px)}
+  .bp-g1 [data-tip]:first-child::after{left:0;transform:translate(0,-3px)}
+  .bp-g1 [data-tip]:first-child:hover::after{transform:none}
+  .bp-g2 [data-tip]:nth-last-child(-n+2)::after{left:auto;right:0;transform:translate(0,-3px)}
+  .bp-g2 [data-tip]:nth-last-child(-n+2):hover::after{transform:none}
+  [dir=rtl] .bp-g1 [data-tip]:first-child::after{left:auto;right:0}
+  [dir=rtl] .bp-g2 [data-tip]:nth-last-child(-n+2)::after{right:auto;left:0}
+}
+
+/* the style row under the board: what the next shape, or the selection, looks like */
+.bp-style{margin-top:8px;width:max-content;max-width:100%;margin-inline:auto;gap:4px 0;padding:5px 8px;flex-wrap:wrap;justify-content:center;box-shadow:0 1px 2px var(--bp-shadow)}
+.bp-style::-webkit-scrollbar{display:none}
+.bp-sec{flex:none;display:flex;align-items:center;transition:opacity .15s}
+.bp-sec+.bp-sec{margin-inline-start:6px;padding-inline-start:10px;border-inline-start:1px solid var(--bp-edge)}
+.bp-sec.bp-off{opacity:.35}
+.bp-h{display:block;font:600 11px/1.2 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--bp-dim)}
+[dir=rtl] .bp-h{letter-spacing:0;font-size:12px}
+.bp-row{display:flex;gap:4px;align-items:center}
+.bp-style button.bp-b{width:32px;height:32px}
+.bp-style button.bp-b:disabled{opacity:1}
+.bp button.bp-sw{flex:none;position:relative;width:24px;height:24px;min-height:0;padding:0;margin:0 1px;border-radius:50%;border:2px solid var(--bp-panel);background:var(--sw);cursor:pointer;
+  box-shadow:0 0 0 1px var(--bp-keyline),inset 0 -2px 3px rgba(0,0,0,.18);transition:transform .1s,box-shadow .12s}
+.bp button.bp-sw:hover:not(:disabled){transform:scale(1.12)}
+.bp button.bp-sw:disabled{cursor:default}
+.bp button.bp-sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--bp-accent),inset 0 -2px 3px rgba(0,0,0,.18)}
+
+/* popovers: the block library and the clear question */
+.bp-pop{position:absolute;z-index:5;background:var(--bp-panel);border:1px solid var(--bp-edge);border-radius:14px;padding:12px;
+  box-shadow:0 2px 4px var(--bp-shadow),0 18px 40px -14px var(--bp-shadow)}
+.bp-lib{top:62px;left:50%;transform:translateX(-50%);width:min(404px,calc(100% - 20px));max-height:calc(100% - 76px);overflow-y:auto;display:grid;gap:8px}
+.bp-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
+.bp button.bp-tile{display:grid;justify-items:center;gap:2px;min-height:0;padding:7px 2px 5px;border:1px solid var(--bp-keyline);border-radius:10px;color:var(--bp-ink);cursor:pointer;
+  background:linear-gradient(var(--bp-key),var(--bp-key2));box-shadow:0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.06)) inset,0 1px 2px var(--bp-shadow);
+  font:600 11.5px/1.2 var(--body);transition:border-color .12s,transform .06s,box-shadow .12s}
+.bp button.bp-tile:hover{border-color:var(--bp-accent)}
+.bp button.bp-tile:active,.bp button.bp-chip:active,.bp button.bp-btn:active{transform:translateY(1px);box-shadow:inset 0 2px 3px var(--bp-shadow)}
+.bp-chips{display:flex;flex-wrap:wrap;gap:5px}
+.bp button.bp-chip{min-height:0;padding:5px 9px;border:1px solid var(--bp-keyline);border-radius:99px;background:linear-gradient(var(--bp-key),var(--bp-key2));color:var(--bp-ink);
+  font:600 12px/1.2 var(--body);cursor:pointer;box-shadow:0 1px 1px var(--bp-shadow)}
+.bp button.bp-chip:hover{border-color:var(--bp-accent)}
+.bp-confirm{inset-inline-end:10px;bottom:62px;display:grid;gap:4px;max-width:min(280px,calc(100% - 20px));font:14px/1.35 var(--body);color:var(--bp-ink)}
+.bp-confirm span{color:var(--bp-dim);font-size:13px}
+.bp-confirm .bp-row{justify-content:flex-end;margin-top:8px;gap:8px}
+.bp button.bp-btn{min-height:34px;padding:6px 14px;border:1px solid var(--bp-keyline);border-radius:9px;background:linear-gradient(var(--bp-key),var(--bp-key2));color:var(--bp-ink);
+  font:600 14px/1 var(--body);cursor:pointer;box-shadow:0 1px 2px var(--bp-shadow)}
+.bp button.bp-danger{background:light-dark(#b93a2c,#e0705f);border-color:light-dark(#9c2f23,#e0705f);color:light-dark(#fff,#1b0f0c)}
+
+.bp-hint{margin:8px 2px 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.bp.bp-locked button[data-act=grid],.bp.bp-locked button[data-act=snap],.bp.bp-locked button[data-act=clear],.bp.bp-locked button[data-act=undo],.bp.bp-locked button[data-act=redo],.bp.bp-locked .bp-bottom .bp-sep{display:none}
+
+/* narrow screens: the bars are rows above and below the board and scroll sideways */
+@media(max-width:720px){
+  .bp-main{display:flex;flex-direction:column;gap:6px}
+  .bp-stage{order:2;aspect-ratio:auto;height:clamp(270px,82vw,440px);min-height:0;max-height:none}
+  .bp-top{order:1;position:static;transform:none;max-width:none;overflow-x:auto;scrollbar-width:none;box-shadow:0 1px 2px var(--bp-shadow)}
+  .bp-top::-webkit-scrollbar,.bp-bottom::-webkit-scrollbar{display:none}
+  .bp-bottom{order:3;position:static;overflow-x:auto;scrollbar-width:none;gap:6px;pointer-events:auto;align-items:center}
+  .bp-bottom .bp-tray{box-shadow:0 1px 2px var(--bp-shadow);flex:none}
+  .bp button.bp-b{width:40px;height:40px}
+  .bp-style{margin-top:6px;width:auto;margin-inline:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .bp-style button.bp-b{width:38px;height:38px}
+  .bp button.bp-sw{width:28px;height:28px}
+  .bp-lib{top:54px;max-height:min(70vh,430px)}
+  .bp-confirm{bottom:auto;top:calc(100% - 190px)}
+}
+@media(prefers-reduced-motion:reduce){.bp *{transition:none!important}}
+@media print{.bp,.bp-hint{display:none}}

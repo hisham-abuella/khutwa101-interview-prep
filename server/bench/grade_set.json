@@ -1,0 +1,725 @@
+[
+ {
+  "id": "probability-004",
+  "partial": [
+   0
+  ],
+  "strong": "The Cramer-Rao bound tells you the best variance you can hope for from any unbiased estimator of a parameter. You get it by taking the inverse of the Fisher information, which measures how sharply the likelihood depends on the parameter. It's useful because it gives you a yardstick: if I'm estimating something like a carrier frequency offset or a time delay, I can compare my estimator's variance against the bound and see how much room is left. And maximum likelihood is nice here because as the sample size grows it approaches that bound, so it becomes efficient in the limit.",
+  "partial_text": "It sets a floor on how small the variance of an unbiased estimator can be, and that floor is the reciprocal of the Fisher information. So no unbiased estimator, however clever, can beat it.",
+  "wrong": "The Cramer-Rao bound is basically the maximum amount of noise that an estimator is allowed to have before it breaks. It equals the mean squared error of the sample mean, so any estimator with a bias smaller than that is considered optimal. We use it mainly to decide the sampling rate, since a higher rate always makes the bound go to zero regardless of the SNR."
+ },
+ {
+  "id": "ran_optimization-024",
+  "partial": [
+   2,
+   4
+  ],
+  "strong": "I'd start on the GSM side, because you can't hand over 5 MHz until GSM traffic and frequency reuse have been replanned so quality stays acceptable on what's left. Then I'd put in a guard band of roughly 200 kHz or more between the LTE carrier and the neighbouring GSM carriers, and make sure the filters can cope. The interference worry is GSM cells next to LTE cells hurting each other, and uplink interference from handsets close to the site, so I'd check both directions. I'd also set the LTE bandwidth, power and idle-mode priority relative to other layers, and note that 900 MHz helps indoor coverage. Finally I'd watch GSM KPIs and LTE load after every step, with a rollback ready.",
+  "partial_text": "The main thing I'd worry about is that GSM and LTE cells that sit next to each other will interfere, and handsets near a site can create uplink interference, so I'd measure that. And I'd roll the change out step by step, tracking GSM KPIs and LTE load after each step, and keep a rollback plan in case quality drops.",
+  "wrong": "I would simply switch off the GSM carriers across the whole network at once, since LTE is more efficient, and turn on the 5 MHz LTE carrier right at the edge of the remaining GSM spectrum with no spacing, because guard bands waste spectrum. Interference isn't an issue because LTE uses OFDM, which is immune to adjacent-channel interference, and 900 MHz has poor indoor penetration so I'd mostly plan for outdoor coverage."
+ },
+ {
+  "id": "rf_impairments-026",
+  "partial": [
+   1,
+   4
+  ],
+  "strong": "I'd build a spur chart: for each combination of harmonic orders m and n, I calculate m times the LO plus or minus n times the RF over the orders that matter, and see where each product ends up. Anything that lands inside the IF passband is a real problem, so I flag those. Then I pick LO and IF values so that the low-order products stay clear of the band. High-order products are weaker, so I rely on filters and on keeping signal levels low enough to bound them. Last step is the bench: I sweep the input signal across the band and watch the spectrum analyzer for spurs popping into the IF.",
+  "partial_text": "After computing the products I look at which ones fall within the IF bandwidth, since those are the ones that can corrupt the signal. Then I confirm on the bench by sweeping the input signal frequency and watching the output for spurs.",
+  "wrong": "I'd make sure the IF is exactly equal to the RF divided by the LO so the mixer is linear, and then no spurs are produced at all since an ideal mixer only generates the sum and difference. Spurs only come from the image frequency, so one image-reject filter before the first mixer is enough and no table or bench sweep is needed."
+ },
+ {
+  "id": "ofdm-030",
+  "partial": [
+   2,
+   4
+  ],
+  "strong": "Mostly it comes down to simplicity and risk. With CP-OFDM each subcarrier sees a single complex gain, so channel estimation and MIMO processing are straightforward. FBMC with offset-QAM is only orthogonal in the real field, which makes pilots and MIMO messy. Its long prototype filters also smear short bursts, which is bad for low latency and small packets, and it loses throughput there. You can get most of the spectral benefit anyway: windowing like WOLA or sub-band filtering lowers out-of-band emissions and the receiver doesn't need to change. And CP-OFDM matches LTE heritage, has DFT-s-OFDM as the uplink option, and the hardware is mature.",
+  "partial_text": "One big reason was continuity. NR could reuse what was already known from LTE, with DFT-s-OFDM available for the uplink, and the chip implementations for OFDM were already mature and cheap. Another was that FBMC's long filters are a poor fit for short, low-latency packets.",
+  "wrong": "NR kept CP-OFDM because FBMC has much worse spectral leakage than OFDM, so it fails the out-of-band emission limits, and filtered waveforms can't be used with a cyclic prefix. Also, FBMC needs a guard interval longer than the CP, which wastes more overhead, and its subcarriers aren't orthogonal at all, which kills multipath robustness."
+ },
+ {
+  "id": "z_transform-016",
+  "partial": [
+   0,
+   1
+  ],
+  "strong": "On paper the system just collapses to a lower-order transfer function, and the cancelled mode doesn't show up at the output. But the implementation is still the original higher-order structure, so that internal mode hasn't vanished. If you start with nonzero initial conditions, they can excite it and you'd see it in the output. The scary case is when the cancelled pole is outside the unit circle: the input-output behaviour looks bounded, but internally the state grows without limit, so it's unstable. And in finite precision the pole and zero never cancel perfectly, so a little residue is left behind.",
+  "partial_text": "The transfer function reduces to a lower-order one, so the cancelled mode doesn't appear in the response to the input. However, the state is still there in the real implementation, so a nonzero starting condition can excite that hidden mode.",
+  "wrong": "When a pole and zero cancel, the system becomes unstable only if the zero was inside the unit circle, and the output frequency response gets a notch at that frequency. The order stays the same, because the cancelled pair still counts, and the impulse response gets doubled in length since you now have a repeated root."
+ },
+ {
+  "id": "biomed_sensor-006",
+  "partial": [
+   0,
+   4
+  ],
+  "strong": "First I detect the R peaks and take the intervals between them to get the RR series. Then I clean it up, since ectopic beats and missed detections show up as outlier intervals, and I either interpolate over them or exclude them. From the cleaned series I compute time-domain numbers like SDNN and RMSSD. For frequency-domain I first resample the RR series to an even rate, take a PSD, and integrate LF between 0.04 and 0.15 Hz and HF between 0.15 and 0.4 Hz. Ectopic beats matter because if you leave them in they inflate the variability and bias everything, making the patient look healthier or more variable than they are.",
+  "partial_text": "I find the R peaks and compute the RR intervals from them. The reason ectopic beats matter is that if they're not corrected, they artificially boost the measured variability and skew the HRV results.",
+  "wrong": "I'd low-pass the ECG at 5 Hz and compute the Fourier transform directly on the unevenly spaced R-peak times, since resampling would add distortion. Ectopic beats are actually helpful because they carry extra information about autonomic activity, so I'd keep them in; they reduce SDNN by shortening the average interval."
+ },
+ {
+  "id": "future_6g-012",
+  "partial": [
+   0,
+   3
+  ],
+  "strong": "With phase shifters the phase is set for the centre frequency, so the beam direction at another frequency satisfies f sin(theta) equal to fc sin(theta0), meaning sin(theta) is sin(theta0) times fc over f. At the 145 GHz edge, that's 0.7071 divided by 1.0357, about 0.683, so the angle is roughly 43 degrees, around 2 degrees off. A 64-element array at 45 degrees has a beamwidth of about 2 degrees too, so the squint is as large as the main lobe. Edge subcarriers lose gain and point away from the user. To fix it I'd use true-time-delay elements, subarray delays or digital beamforming, and schedule users over narrower sub-bands.",
+  "partial_text": "The steering relation with phase shifters is that frequency times sin(theta) stays fixed, so the beam moves as frequency moves away from the centre. The practical result is that subcarriers at the edge of the band lose gain and the beam points away from the user.",
+  "wrong": "Beam squint at 145 GHz would be tiny, well under a tenth of a degree, because the fractional bandwidth is only about 7 percent and the squint is proportional to the carrier frequency, not the sine. The beam would actually move toward broadside at higher frequencies by roughly 20 degrees. It means nothing for a 64-element array because the beamwidth is about 10 degrees, so we can ignore it."
+ },
+ {
+  "id": "lti_systems-007",
+  "partial": [
+   2,
+   3
+  ],
+  "strong": "Take the input x[n] equal to e to the j omega n and put it into the convolution sum, y[n] equals the sum over k of h[k] x[n minus k]. Because the exponential splits into e^{j omega n} times e^{-j omega k}, you can pull the n-dependent part out of the sum. What's left is the sum of h[k] e^{-j omega k}, which is just the frequency response H(e^{j omega}). So the output is H times the same exponential: the signal comes out with the same shape, only scaled by a complex number. That number is the eigenvalue, and it's why we analyse systems in the frequency domain, decomposing signals into these exponentials.",
+  "partial_text": "The scale factor H(e^{jw}) is the eigenvalue: the exponential comes out unchanged in form, just multiplied by that complex constant. That's why exponentials form the basis for frequency-domain analysis of LTI systems.",
+  "wrong": "An eigenfunction means the output is the derivative of the input, and for a complex exponential the derivative is a constant times itself. So by differentiating e^{jwn} you get jw times the input, which shows the LTI system multiplies it by jw. This holds for any LTI system, even time-varying ones, as long as it is stable."
+ },
+ {
+  "id": "automotive_comms-002",
+  "partial": [
+   0,
+   4
+  ],
+  "strong": "The rule is that after five consecutive bits of the same level you insert a bit of the opposite level. The stuffed bit itself counts when you look at the next run, so my loop keeps a counter of the current run length and resets it to one after inserting. Stuffing is only applied from the start-of-frame through the CRC sequence, not to the CRC delimiter, ACK or end-of-frame. Worst case you gain about one extra bit per four data bits, because a stuff bit can start a new run with the following four bits. In C it's a single pass, O(n), with a run counter, and I'd check the output buffer bounds before each write.",
+  "partial_text": "The rule is simple: when the same polarity has been sent five times in a row, add one bit of the opposite polarity. In C it's one linear pass with a small counter, so O(n), as long as I check that the output buffer is big enough before writing.",
+  "wrong": "CAN bit stuffing inserts a bit after every six identical bits, and the stuffing covers the entire frame including the ACK and EOF fields. Worst case the frame doubles in length, one stuff bit per data bit, so I'd allocate twice the input size. The algorithm needs to be O(n log n) because the inserted bits can cascade."
+ },
+ {
+  "id": "radar-018",
+  "partial": [
+   1,
+   4
+  ],
+  "strong": "An alpha-beta tracker predicts the next position and velocity, then looks at the residual between the measured position and the predicted one, and uses that to correct both states. Alpha scales the correction applied to position and beta the correction to velocity, and both are fixed constants. A constant-velocity Kalman filter in steady state settles to constant gains of exactly that form, so alpha-beta is a special case. The difference is that Kalman gains are adaptive to the measurement and process noise, whereas alpha-beta is cheaper with hand-tuned gains. Raising the gains lets you follow a maneuvering target but you pass through more noise.",
+  "partial_text": "The alpha gain fixes the position estimate and the beta gain adjusts the velocity estimate, both constant. Larger gains follow maneuvers faster, but the cost is that more measurement noise leaks through.",
+  "wrong": "The alpha-beta tracker is a nonlinear filter that estimates acceleration as well, using alpha for position, beta for velocity and gamma for acceleration. It's unrelated to the Kalman filter since Kalman needs Gaussian assumptions and a full covariance matrix, whereas alpha-beta works on raw data only. Smaller gains give better maneuver tracking because they respond more slowly."
+ },
+ {
+  "id": "rf_test-031",
+  "partial": [
+   0,
+   4
+  ],
+  "strong": "I make a power meter with a traceable calibration the reference, since everything else gets referenced to it. Then I calibrate each cable and switch path, either with a VNA or by substitution against the meter, and keep the frequency-dependent loss in tables that the test software applies automatically. Beyond that, I recalibrate on the lab's schedule, usually yearly for the meter, and do quick checks in between with a golden unit whose output is known. I also log drift and the measurement uncertainty over time, including temperature effects, so I know if a station is slowly walking off.",
+  "partial_text": "The foundation is a calibrated, traceable power meter as the reference. And I'd keep track of drift and uncertainty over time, including how temperature changes the readings, so I can catch a station that's moving before it fails.",
+  "wrong": "I trust the spectrum analyzer's built-in calibration source on each instrument, since absolute power depends only on the instrument's internal reference and cables can be ignored below 1 GHz. Calibrating once at commissioning is enough because instruments don't drift if they are kept at room temperature; only the attenuators need replacing every few years."
+ },
+ {
+  "id": "detection-018",
+  "partial": [
+   1,
+   2
+  ],
+  "strong": "First thing I'd suspect is that the noise or interference floor in the field is different from the lab, so a fixed threshold no longer fits. I'd switch to a threshold that follows the estimated noise, such as CFAR, or normalise the correlation. Then I'd look for narrowband interferers or impulsive noise, which add energy the correlator sees as peaks. I'd also check ADC gain and AGC behaviour, because when gain changes the levels shift and the threshold needs to scale with the AGC state. Lastly I'd look at preamble sidelobes in multipath, plus any DC offset or leakage that correlates with the preamble.",
+  "partial_text": "I'd look at narrowband interferers and impulsive noise, since those add energy that appears as correlation peaks. And I'd check the AGC and ADC gain, because a gain change moves the signal levels and the threshold must follow it.",
+  "wrong": "False alarms in the field mean the correlator's processing gain is too low, so I'd just lengthen the preamble and raise the fixed threshold until the false alarms go away. Multipath can't be the cause since it only adds more signal energy and helps detection, and DC offset is removed automatically by the correlation."
+ },
+ {
+  "id": "sync-026",
+  "partial": [
+   2,
+   3
+  ],
+  "strong": "I'd estimate the frequency error from the phase rotation between reference symbols, using the tracking reference signal or CRS: the phase change over a known time gap gives the offset. That feeds a PI loop that updates the VCTCXO control word, or alternatively a digital rotator. I'd start with a wide bandwidth for fast pull-in of the initial large error, then narrow it for steady tracking. During DRX or measurement gaps I'd hold the last value and limit the correction step so it doesn't jump. Also, since the loop locks to the downlink including Doppler, at high speed the uplink has to pre-compensate for that.",
+  "partial_text": "I'd use a wide loop at the beginning for quick pull-in and then narrow it once locked. When there are gaps, like DRX or measurement gaps, I'd freeze the last correction and cap how big each step can be.",
+  "wrong": "I'd measure the frequency error using the PSS autocorrelation magnitude and feed it directly into a bang-bang loop that flips the TCXO by a fixed step every slot. The loop bandwidth should be as wide as possible all the time to follow Doppler, and during DRX the loop should keep integrating the last error. The uplink doesn't care about Doppler."
+ },
+ {
+  "id": "chest_eq-032",
+  "partial": [
+   0,
+   3
+  ],
+  "strong": "It depends on where it helps. Where channel statistics are messy, like low SNR, sparse pilots or non-standard channels, a network can act as a learned denoiser or interpolator and beat LS plus interpolation. But I'd want to train over many delay spreads, Dopplers and SNRs and test on channels and bandwidths it hasn't seen. I'd compare against a Wiener or DFT-based baseline at equal complexity and fixed-point cost, because that baseline is often surprisingly good. Inference has to fit in the slot budget on a DSP or accelerator. And I'd need a fallback and monitoring for out-of-distribution inputs.",
+  "partial_text": "I'd say it's worth it when the channel is hard, like low SNR or few pilots, where a learned denoiser or interpolator gains something. But the inference has to be fast enough, within the slot time budget, on the real DSP or accelerator.",
+  "wrong": "Yes, I'd replace it straight away because neural networks always beat linear estimators at every SNR, since they can learn the optimal estimator without needing any channel model. The only thing to worry about is training convergence. Once trained on a single AWGN dataset it generalizes to any bandwidth or Doppler, so no fallback is needed."
+ },
+ {
+  "id": "behavioral-042",
+  "partial": [
+   1,
+   4
+  ],
+  "strong": "I'd start by asking what business goal sits behind the request and what evidence the customers actually want it, so I'm not guessing. Then I'd sit with the team and estimate effort and risk as ranges rather than a single date. I'd propose a staged plan: a minimal version first to hit the deadline, then extensions once we learn more. I'd be upfront about what it costs other commitments, so management can make a real trade-off. And I'd write down assumptions and agree on decision points where we can stop or continue.",
+  "partial_text": "I'd work out the estimate with the team as a range, not one number, so management sees the uncertainty. And I'd record the assumptions and set checkpoints where we agree to re-decide.",
+  "wrong": "I'd say yes to management as long as the deadline is fixed, because pushing back damages trust, and I'd tell the team to work extra hours to hit it. I'd give one firm date to avoid confusion and skip documenting assumptions since the market need is management's job, not engineering's."
+ },
+ {
+  "id": "multirate-013",
+  "partial": [
+   1,
+   3
+  ],
+  "strong": "The ratio is 245.76 over 1.92, which is 128, and I'd split it across stages: a shaping FIR, a couple of half-band filters, and a CIC interpolator for the last big jump. Each stage inserts zeros and then filters, so the rate climbs gradually and the later filters can stay short, because the transition bands get relatively wide. After that a complex NCO mixes the signal to the carrier at the high rate, and I take the real part for a real DAC or send I and Q to a quadrature one. The CIC's gain and droop have to be compensated, and the image suppression must meet the spurious emission spec.",
+  "partial_text": "Each interpolation stage zero-stuffs and filters, so the sample rate goes up step by step and the later filters get cheap and short. Also remember the CIC has droop and gain which have to be compensated, and the images must be suppressed enough for the spurious emission limits.",
+  "wrong": "With an upsampling factor of 64 I'd do it all in a single stage: repeat each sample 64 times in a zero-order hold and then a single long FIR at the output rate removes the images. The NCO should be placed at the low baseband rate before interpolation, and a CIC needs no compensation because its response is flat."
+ },
+ {
+  "id": "spectral-022",
+  "partial": [
+   1,
+   3
+  ],
+  "strong": "To have a 100 percent probability of intercept for a 10 microsecond burst, the FFTs must run continuously with no gaps, so I'd use overlap too. The FFT length can't be longer than the burst: 10 microseconds at 100 Msps is 1000 samples, giving about 100 kHz resolution. I'd use 50 to 75 percent overlap with a Hann window so a burst that lands on the window edge isn't attenuated. It streams in an FPGA, with peak or max-hold, RMS and min detectors on every bin, and a persistence histogram stored. If you need finer than 100 kHz you need a longer FFT, and short bursts get diluted in time.",
+  "partial_text": "I'd keep the FFT at around 1000 points, since that matches the 10 microsecond burst at 100 Msps. If I wanted resolution better than 100 kHz, the price would be a longer FFT, and then short bursts would be smeared in time and lose apparent level.",
+  "wrong": "I'd use a 65536-point FFT for the finest frequency resolution, with no overlap and a rectangular window so no energy is lost, and average many frames. Capturing bursts only needs a trigger on the average power, so the processing can run in software on a PC in bursts, skipping the gaps between captures."
+ },
+ {
+  "id": "audio_speech-009",
+  "partial": [
+   2,
+   3,
+   4
+  ],
+  "strong": "Model the noisy spectrum as Y equal to S plus N with speech and noise uncorrelated. The MMSE linear estimate of S from Y then gives a gain of Ps over Ps plus Pn, which can be written as xi over one plus xi, with xi the a priori SNR. The a posteriori SNR, |Y| squared over Pn, you get directly from the observation. In practice xi isn't known so I estimate it with the decision-directed approach, a smoothed mix of the previous frame's estimate and the current maximum-likelihood one. The noise PSD comes from minimum statistics or a VAD, and I'd floor the gain to avoid over-suppression and musical noise.",
+  "partial_text": "The a posteriori SNR is simply the observed power divided by the noise power, so it's available right away. The prior SNR has to be estimated using decision-directed smoothing of the previous frame and the current ML estimate, and the noise PSD gets tracked through minimum statistics or voice activity detection.",
+  "wrong": "The Wiener gain is G = Pn over (Ps plus Pn), so it suppresses more where speech is strong. The prior SNR is just the instantaneous value of |Y| squared over the noise power minus one, taken on each frame independently, since smoothing over frames would blur the speech onset. The noise PSD can be estimated once in the first second and assumed constant."
+ },
+ {
+  "id": "mimo-013",
+  "partial": [
+   0,
+   4
+  ],
+  "strong": "No, you don't lose average SNR. The total transmit power is normalised, so each antenna sends at P over 2 and the total stays P. What you gain is diversity of order 2 without needing any channel knowledge at the transmitter. Average SNR is the same as a single antenna, but the fading depth is much reduced, so the outage drops. There's no array gain, though, unlike transmit beamforming, which requires CSI at the transmitter, or receive combining with extra antennas. And the code rate is 1, because it sends two symbols over two symbol periods using an orthogonal space-time code.",
+  "partial_text": "Total power is held constant, so each antenna gets half and the overall transmit power is unchanged. Also it's a rate-one code: two symbols go out over two time slots with an orthogonal structure.",
+  "wrong": "Yes, you lose 3 dB of SNR since each antenna only gets half the power, and that loss is never recovered. In exchange you get a 3 dB array gain from combining coherently, which is what Alamouti is for. It needs full CSI at the transmitter to phase the two antennas, and the code rate is one half because it repeats the symbols."
+ },
+ {
+  "id": "ew_sigint_df-014",
+  "partial": [
+   2,
+   4
+  ],
+  "strong": "I'd treat it as a nonlinear least-squares problem: linearise with a Taylor-series iteration around a guess, or use a closed-form method like Chan's or spherical intersection. I'd weight the measurements by their covariance, and start from a good initial position to avoid local minima. To judge geometry I'd compute the Cramer-Rao lower bound or GDOP from the geometry matrix. An emitter outside the hull of the receivers gives poor range accuracy. If I can, I'd fuse AOA and FDOA too, and add outlier detection since multipath corrupts some measurements.",
+  "partial_text": "To judge geometry quality I'd compute GDOP or the Cramer-Rao bound from the geometry matrix. And I'd fuse AOA and FDOA where available, plus reject outlier measurements corrupted by multipath.",
+  "wrong": "I'd average the TDOA values from all pairs and intersect the resulting straight lines, because each TDOA defines a line between the two receivers. Geometry matters little: emitters far outside the receiver baseline are actually localised best since the hyperbolas become almost parallel. Outliers from multipath don't need treatment because noise averages out."
+ },
+ {
+  "id": "antennas-003",
+  "partial": [
+   1,
+   2
+  ],
+  "strong": "In analog beamforming you use one phase shifter per element feeding a single RF chain, so it's cheap and low power but only forms one beam at a time. Digital beamforming has a full RF chain and ADC for every element, which gives you flexibility and multiple simultaneous beams, but it's expensive and power-hungry. Hybrid combines the two: a smaller number of RF chains driving analog phase-shifter subarrays, which is a practical compromise for mmWave. Overall it's a trade-off between cost, power consumption and flexibility.",
+  "partial_text": "Digital beamforming has an ADC behind every antenna element, so it can form multiple beams and is very flexible. Hybrid combines analog and digital stages, and that's the usual choice for mmWave.",
+  "wrong": "Analog beamforming uses a separate ADC per element which allows many beams, and digital beamforming uses a single phase-shifter network with one RF chain, which is cheaper. Hybrid is only used at sub-6 GHz where power is not an issue, and at mmWave, we use fully digital for the lowest power."
+ },
+ {
+  "id": "coding-013",
+  "partial": [
+   0,
+   4
+  ],
+  "strong": "I'd model it as a trellis with 4 states, since the register holds two bits, and the transitions follow from the input bit and that register. For each received pair I compute the branch metric as the Hamming distance to the pair that branch would output. Then at every step I do add-compare-select: for each state, I add branch metrics to the incoming path metrics, keep the smaller, and store the decision bit. At the end I trace back from the best state, or the known end state if terminated, to recover the bits. The complexity grows as 2 to the K minus 1 states per bit, so 4 here, versus 64 for constraint length 7.",
+  "partial_text": "The structure is a 4-state trellis, with transitions set by the input bit and the 2-bit shift register. The cost scales as 2^(K-1) states per decoded bit, so just 4 states for this code, but 64 for K=7.",
+  "wrong": "I'd use a trellis with 8 states since K=3 means three memory bits, and compute branch metrics as the Euclidean distance on the soft values. At each step I keep all paths rather than just the best one, then pick the maximum metric at the end. The complexity is the same regardless of K, since it only depends on the number of bits."
+ },
+ {
+  "id": "system_design-037",
+  "partial": [
+   2,
+   4,
+   5
+  ],
+  "strong": "Each of the 16 HARQ processes has to keep the soft LLRs for all the code blocks of its transport block until an ACK comes back. For a 75 kbit TB with LDPC base graph 1 and mother rate 1/3, the circular buffer holds up to around 3 times 75 kbit of LLRs. At 8 bits per LLR that's about 1.8 Mbit for one process, so 16 processes come to tens of Mbit. Limited buffer rate matching caps the buffer at a reference rate of 2/3, roughly 1.5 times the info bits, halving it. I'd use external DRAM or large SRAM with LLR compression down to 4 to 6 bits, and remember that memory bandwidth matters as much as capacity.",
+  "partial_text": "At 8 bits per LLR it works out to around 1.8 Mbit for one process, so with 16 processes it adds up to tens of megabits. I'd use external DRAM or big on-chip SRAM with LLR compression to 4-6 bits, and watch the memory bandwidth, which matters as much as the size.",
+  "wrong": "The soft buffer only needs to hold the hard bits of the transport block, so 75 kbit per process and 1.2 Mbit for 16 processes, which fits comfortably in a small on-chip SRAM. Once a code block decodes correctly the buffer can be freed, and since LDPC has no rate matching in NR, memory bandwidth is no concern."
+ },
+ {
+  "id": "antennas-019",
+  "partial": [
+   2,
+   3
+  ],
+  "strong": "A patch behaves like a resonant cavity roughly half a wavelength long in the substrate, and the fringing fields at its two open edges are what radiate. The bandwidth is narrow because the thin resonator has a high Q. If you use a thicker substrate with lower permittivity, bandwidth gets wider. Typical gain is around 6 to 8 dBi, and where you place the feed sets the input impedance. To get more bandwidth people use stacked or slotted patches and aperture coupling.",
+  "partial_text": "Gain tends to be around 6 to 8 dBi, and the feed position sets the input impedance. Making the substrate thicker and lower in permittivity helps widen the bandwidth.",
+  "wrong": "A patch radiates because current flows along its full surface and the whole top face acts like a wire dipole, and the radiation comes from the center of the patch where the field is strongest. Its bandwidth is narrow because a thick, high-permittivity substrate traps energy, so using thicker, higher-permittivity boards makes the bandwidth wider."
+ },
+ {
+  "id": "wlan-016",
+  "partial": [
+   3,
+   4
+  ],
+  "strong": "What's happening is that with CSMA/CA every station gets roughly equal chances to transmit, so the slow 6 Mbps client takes far longer airtime per frame, and everyone's throughput gets dragged down to a similar low level. That's the well-known performance anomaly. The cure is airtime fairness, where scheduling gives each client a share of time rather than a share of packets. You can also raise the minimum basic rate, use band steering and roaming thresholds to push weak clients away, and shorten slow clients' airtime with OFDMA, better AP placement or extra APs.",
+  "partial_text": "I'd push weak clients away by raising the minimum basic rate, using band steering and setting roaming thresholds so they move to a closer AP. Also OFDMA, better placement and more APs would reduce the airtime that slow clients occupy.",
+  "wrong": "The distant client is just causing more collisions, because hidden nodes can't hear each other, so everyone's throughput drops. The fix is to enable RTS/CTS and increase the transmit power on the AP to the maximum, so the far client gets a stronger signal. Adding more clients to the same AP then lowers the airtime per client in proportion."
+ },
+ {
+  "id": "lti_systems-012",
+  "partial": [
+   0,
+   2
+  ],
+  "strong": "I keep a history buffer holding the last M minus 1 input samples, zeroed on start, that lives in a state struct between calls. For each output y[n] I sum h[k] times x[n minus k], and when n minus k falls before the start of the current block I read from the history. After the block I copy its last M minus 1 samples into the history, or use a circular buffer. The cost is M multiply-accumulates per output sample. And to test it I'd compare the block-processed output with one-shot filtering of the whole signal, including block sizes smaller than M.",
+  "partial_text": "The key is keeping the last M-1 input samples between calls, starting at zero. After each block I copy the tail of the block into that history so the next call can use it.",
+  "wrong": "I'd allocate a local output array and run the convolution only inside each block, treating samples before the block as zero, since the filter has finite length. Then no state is needed at all, and the transient at each block boundary is negligible. The cost is M squared per output sample because every tap multiplies every other tap."
+ },
+ {
+  "id": "propagation-017",
+  "partial": [
+   0,
+   1
+  ],
+  "strong": "An exponent of 5 outdoors with a clear LOS street smells like a measurement or fitting problem. If samples near the noise floor are censored, the log-distance fit gets biased and the slope is distorted. Mixing LOS and NLOS points forces one slope on two different behaviours. I'd check antenna heights and whether there's a breakpoint beyond which two-ray loss gives an exponent of 4, and fit the regions separately. I'd also check calibration, cable loss, antenna pattern and tilt, vehicle body shadowing and the averaging window. And fast fading that hasn't been averaged out, and correlated shadowing, reduce the effective sample count.",
+  "partial_text": "Two likely causes: the data near the noise floor is clipped, which bends the fitted slope, and LOS and NLOS samples have been pooled and fitted with a single line even though they behave differently.",
+  "wrong": "An exponent of 5 is simply right for outdoor urban areas, since the free-space exponent of 2 only applies indoors. The high value comes from the ground reflection adding constructively, so no problem exists. To get a better fit I'd just use more samples at close range, since near points have the lowest shadowing and are the most reliable."
+ },
+ {
+  "id": "automotive_comms-001",
+  "partial": [
+   1,
+   4
+  ],
+  "strong": "A classical CAN data frame starts with SOF, then the 11-bit identifier and the RTR bit, then a control field with IDE, a reserved bit and a 4-bit DLC, then 0 to 8 data bytes, a 15-bit CRC, then the ACK slot and a 7-bit EOF. Arbitration uses the identifier as priority: lower value wins. Dominant 0 overrides recessive 1 on the wired-AND bus, so a node sending recessive that reads dominant knows it lost and stops transmitting. The winning frame goes through uncorrupted, so arbitration is non-destructive.",
+  "partial_text": "The identifier works as the priority, with the lowest value winning. And the winner's frame isn't damaged at all, so the arbitration is non-destructive, unlike Ethernet collisions.",
+  "wrong": "A CAN frame has a 29-bit address, 64 bytes of data and a 32-bit CRC. Arbitration works by each node waiting a random backoff and the one that transmits first wins, with collisions detected and the frames retransmitted. The highest identifier value gets priority, because recessive overwrites dominant on the bus."
+ },
+ {
+  "id": "link_budget-006",
+  "partial": [
+   0,
+   4
+  ],
+  "strong": "Thermal noise density is minus 174 dBm per Hz at 290 K. For 15 kHz, 10 log10 of 15000 is about 41.8 dB, so kTB comes to about minus 132.2 dBm. Add the 3 dB noise figure and the floor is roughly minus 129.2 dBm. A narrow tone helps because a 23 dBm UE putting all its power into 15 kHz has about 10.8 dB higher power spectral density than spreading it over 180 kHz, so the base station sees more signal against the same noise. On top of that, repetitions add energy per bit, which is how NB-IoT reaches about 164 dB maximum coupling loss.",
+  "partial_text": "The reference is minus 174 dBm per Hz for thermal noise at room temperature. And repeating the transmission adds more energy per bit, which is a big part of how NB-IoT gets up to about 164 dB coupling loss.",
+  "wrong": "The noise floor is around minus 120 dBm, since 15 kHz adds about 54 dB to the minus 174 figure. A single tone helps coverage because a narrower bandwidth lowers the noise temperature of the receiver, so the noise figure drops below 3 dB. Repetition is irrelevant to coverage and only improves data rate."
+ },
+ {
+  "id": "gnss_nav-004",
+  "partial": [
+   1,
+   2,
+   5
+  ],
+  "strong": "Noise in 2 MHz is minus 174 plus 10 log10 of 2 million, so about minus 111 dBm, ignoring noise figure. The signal at minus 130 dBm then gives an SNR near minus 19 dB, so it's buried below the noise. In C/N0 terms it's minus 130 plus 174, about 44 dB-Hz. With 1 ms coherent correlation, post-correlation SNR is C/N0 plus 10 log10 of T, so 44 minus 30, about 14 dB. The gain comes from despreading the 1023-chip code, about 30 dB, and narrowing the 2 MHz to roughly 1 kHz. The receiver noise figure of a few dB comes off that.",
+  "partial_text": "SNR before despreading is around minus 19 dB, because the signal at minus 130 dBm sits well under the minus 111 dBm of noise. The carrier-to-noise density would be about 44 dB-Hz, and the receiver's own noise figure of a few dB reduces it slightly.",
+  "wrong": "The noise in 2 MHz is about minus 90 dBm, so the SNR is roughly minus 40 dB, and receivers manage by using a high-gain antenna of about 40 dBi. After a 1 ms correlation the SNR is minus 40 plus 3 dB, so detection is done non-coherently by averaging over seconds. The noise figure is irrelevant."
+ },
+ {
+  "id": "radar-008",
+  "partial": [
+   0,
+   2
+  ],
+  "strong": "Noise and clutter levels change with range, angle and environment, so with one fixed threshold the false alarm rate would swing wildly, flooding you in clutter and missing targets in quiet areas. CFAR estimates the local noise or clutter level from the training cells around the cell under test. Then the threshold is a scale factor times that estimate, with the factor set by the desired false alarm probability. As the threshold follows the background, what stays constant is the false alarm probability, while the threshold itself moves.",
+  "partial_text": "A fixed threshold fails because the noise and clutter power depend on range, angle and surroundings. CFAR multiplies a local estimate by a scale factor chosen for the target Pfa.",
+  "wrong": "CFAR holds the detection probability constant, so every target is found with the same probability regardless of range. It sets the threshold by averaging the target return itself in the neighbouring cells, which means that the guard cells must be removed. A fixed threshold would be better in clutter since clutter is stationary."
+ },
+ {
+  "id": "embedded-045",
+  "partial": [
+   0,
+   2
+  ],
+  "strong": "I'd start by getting both sides to agree on the failing symptom, backed by data: logs, captures, error rates and a way to reproduce it. Then I'd isolate the layers, with a conducted test using clean signals, loopback, and swapping in known-good firmware or hardware. I'd have the two teams agree on measurable hypotheses and the evidence each would accept, keeping it about the problem and not about blame. When we find the root cause I'd document it, add a regression test and share what we learned with both teams.",
+  "partial_text": "I'd get both teams to agree on specific, testable hypotheses and what evidence would prove each, so it stays about data. And first of all I'd pin down the symptom with logs and a reproducible case.",
+  "wrong": "I'd decide quickly which team is more likely at fault based on experience, since the RF team's hardware is harder to change, and ask the firmware team to fix their side first. Meeting everyone isn't useful; I'd just let the managers decide, and skip documenting since the fix is what matters."
+ },
+ {
+  "id": "rf_impairments-014",
+  "partial": [
+   1,
+   3
+  ],
+  "strong": "Noise temperature is Te equals 290 times F minus 1, where F is the linear noise factor. So a 1 dB noise figure is about 75 K and 0.5 dB about 35 K. At low noise figures temperature gives finer resolution than dB, since tiny dB changes mean big differences in Kelvin. System temperature adds the antenna noise temperature, which is low when the antenna points at cold sky, and that's why satellite receivers like it. The link quality is then expressed as G over T in dB per Kelvin.",
+  "partial_text": "Take 1 dB noise figure: that's roughly 75 K, and 0.5 dB comes to about 35 K. And the antenna adds its own temperature to the total, which is small when it's pointed at cold sky.",
+  "wrong": "Noise temperature is the physical temperature of the receiver, so you can read it with a thermometer, and noise figure is that value divided by 290 in dB. Satellite receivers quote it because they are cooled to cryogenic temperatures, and antenna noise doesn't matter since the sky is at 290 K."
+ },
+ {
+  "id": "sdr-003",
+  "partial": [
+   0,
+   2
+  ],
+  "strong": "An O means overflow: the host didn't read samples fast enough, so the device dropped them. A D means dropped or out-of-sequence packets, typically on a network link. To fix it I'd lower the sample rate or processing load and make the receive buffers or frame sizes bigger. I'd move to a faster link such as 10 GbE or PCIe, and set the CPU governor to performance. I'd keep disk and GUI work out of the receive thread, pin threads, and on Ethernet increase socket buffers and use jumbo frames. U and L on the transmit side are underflow and late.",
+  "partial_text": "O stands for overflow, meaning the computer wasn't pulling samples out quickly enough. I'd try a faster connection like 10 GbE or PCIe and set the CPU governor to performance.",
+  "wrong": "O means the ADC is overloaded, which means the signal is too strong, and D means a DC offset issue. The recording has gaps because the antenna is picking up interference. The fix is to lower the RX gain and add an attenuator, and no host change is needed because the gaps are an RF problem."
+ },
+ {
+  "id": "link_budget-003",
+  "partial": [
+   0
+  ],
+  "strong": "Friis says the total noise factor is F1 plus F2 minus 1 over G1, and so on for later stages. So the first stage's gain divides down the noise contribution of everything after it. That's why you want the LNA first: with enough gain, the later stages barely matter. Conversely, any loss placed before the LNA, like a cable or filter, adds straight to the system noise figure, with nothing to suppress it.",
+  "partial_text": "The formula shows total F equals F1 plus (F2 minus 1)/G1 plus further terms, so the noise of later stages is divided by the earlier gain.",
+  "wrong": "The Friis formula says the stage with the highest noise figure should go first because it dominates, and the cascade noise is the sum of all noise figures in dB. The LNA goes first mostly so it handles linearity, since a mixer in front would be overloaded. Loss before the LNA is harmless because the LNA's gain amplifies the signal back."
+ },
+ {
+  "id": "rfic_design-005",
+  "partial": [
+   0,
+   1
+  ],
+  "strong": "An active mixer, like a Gilbert cell, gives you conversion gain, but it's noisier and burns DC power. A passive mixer, built from switches, has conversion loss instead, but it's very linear and its core uses no DC power. Conversion gain is the IF output power over the RF input power, in dB. The LO drive level and switch size set the noise, the linearity and the conversion performance.",
+  "partial_text": "Passive mixers are made of switches, so they have conversion loss but excellent linearity and no DC power in the core. Active ones like the Gilbert cell give gain at the cost of noise and power.",
+  "wrong": "A passive mixer uses transistors biased in saturation to give gain, whereas an active mixer is a diode ring, which gives high loss. Conversion gain is the ratio of the LO power to the RF power, so a lower LO makes it better. Active mixers are more linear because of the extra gain."
+ },
+ {
+  "id": "sampling-027",
+  "partial": [
+   1,
+   3
+  ],
+  "strong": "I'd start from the SNR target: about 60 to 70 dB in 200 MHz, plus roughly 10 to 12 dB of headroom for peak-to-average ratio, so I'd land on 12 to 14 bits. For sample rate, complex sampling at 2 to 3 times the occupied bandwidth, say 491.52 Msps, keeps NR-compatible rates and relaxes the anti-alias filters. Jitter matters: at a 3.5 GHz input, 60 dB SNR needs roughly 45 fs RMS, so the clock jitter has to be tens of femtoseconds. Then I'd compare an RF-sampling or time-interleaved converter with direct conversion and two lower-rate I/Q ADCs, looking at power, SFDR and calibration effort.",
+  "partial_text": "I'd choose a sample rate of about 2-3 times the bandwidth, like 491.52 Msps. Then the decision is between RF-sampling or time-interleaved ADCs and a direct-conversion front end with two I/Q ADCs, weighing power, SFDR and calibration.",
+  "wrong": "Following Nyquist, I'd sample at exactly 400 Msps, twice the 200 MHz bandwidth, and 8 bits is plenty since the OFDM signal is low-level. Jitter doesn't depend on the carrier frequency, only on the bandwidth, so a clock with a few picoseconds of jitter is sufficient, and the architecture should be a simple SAR with no calibration."
+ },
+ {
+  "id": "dft_fft-007",
+  "partial": [
+   0,
+   3
+  ],
+  "strong": "In a radix-2 FFT the values can grow by up to log2 N bits, so for 1024 points, roughly 10 bits. To handle that I either scale by one half at each stage or use block floating point, and add guard bits. There's a trade-off: scaling early protects against overflow, but throws away precision and so raises quantization noise. I'd verify by running worst-case inputs and random inputs and measuring the SNR and any saturation.",
+  "partial_text": "The growth can reach log2 N bits across the stages, so I'd leave guard bits. There's a balance between avoiding overflow and keeping quantization noise down.",
+  "wrong": "Overflow isn't a concern in FFTs because the transform is unitary and the output energy equals the input energy, so values stay in range. The only precaution is to normalise the input to the full scale before the first stage, and then use the largest scaling possible at the end of the transform to cut quantization."
+ },
+ {
+  "id": "filters-007",
+  "partial": [
+   0,
+   1
+  ],
+  "strong": "Because in direct form the pole positions are extremely sensitive to the coefficient quantization, and a tiny rounding of a high-order polynomial can shift poles a lot or even make it unstable. Splitting into second-order sections keeps that sensitivity low, since each pole pair depends only on its own few coefficients. You can also control noise and overflow by how you pair poles with zeros and how you order the sections. And a transposed direct form II is a common structure per section.",
+  "partial_text": "Direct form poles move a lot when the coefficients are rounded, so the filter can become unstable. Second-order sections keep the sensitivity low.",
+  "wrong": "Cascaded biquads are used because they reduce the total number of multiplications compared with direct form, which has a higher order. The filter response is then more accurate in float, since splitting adds precision. The order of the sections and pole pairing makes no difference at all."
+ },
+ {
+  "id": "detection-022",
+  "partial": [
+   0,
+   2
+  ],
+  "strong": "I'd search over code phase, 1023 chips in half-chip steps, so 2046 cells, and Doppler of roughly plus or minus 5 kHz, wider with a poor oscillator. The Doppler bins are spaced about 1 over 2 T-coherent, so 500 Hz for 1 ms coherent integration, and narrower for longer. At minus 135 dBm, C/N0 is about 37 dB-Hz with 2 dB noise figure, so a single millisecond isn't enough: I'd use several ms coherent plus noncoherent summing. Code search can be done by FFT circular correlation, and the 20 ms data bit transitions limit the coherent length. The threshold comes from the noise-only distribution and the false-alarm rate over the total number of cells.",
+  "partial_text": "The Doppler grid is about 500 Hz apart for 1 ms of coherent integration, and the code phase search has 2046 half-chip cells. For weak signals, C/N0 is only about 37 dB-Hz, so I'd integrate several ms coherently and sum noncoherently.",
+  "wrong": "I'd search code phase in 1-chip steps over 1023 cells and Doppler in 5 kHz bins, so only about 4 Doppler bins are needed. A single 1 ms integration is enough for minus 135 dBm because the processing gain is 43 dB, and the threshold would be set from the signal peak amplitude."
+ },
+ {
+  "id": "lte_nr-062",
+  "partial": [
+   1,
+   4
+  ],
+  "strong": "I'd take an FFT of the PRACH window, multiply by the conjugate of each root Zadoff-Chu sequence, and do an IFFT to get a delay profile. I'd combine power non-coherently across the receive antennas and repeated occasions. Then for each cyclic shift window I check for a peak above the threshold, and the position of the peak gives the timing offset for timing advance. The threshold comes from the noise floor estimate, aimed at a false alarm rate like 0.1 percent, and then I check detection probability is near 99 percent at the specified SNR. For high Doppler, I'd use restricted sets and Doppler-tolerant combining, and consider successive cancellation for collisions.",
+  "partial_text": "The power gets combined non-coherently across antennas and repetitions to improve sensitivity. For high-speed users I'd handle Doppler through restricted sets and Doppler-tolerant combining, and maybe successive cancellation when preambles collide.",
+  "wrong": "I'd correlate the received time-domain samples against every possible preamble sequence in the time domain one shift at a time, which is the cheapest method since FFT-based processing can't handle Zadoff-Chu. The threshold is a fixed value chosen from the maximum signal power, and combining across antennas should be done coherently by summing the raw samples."
+ },
+ {
+  "id": "rf_test-015",
+  "partial": [
+   1,
+   2
+  ],
+  "strong": "I'd loop over the power levels from minus 20 to plus 23 dBm, set the DUT power, wait for it to settle, then trigger the measurement. I read EVM and ACLR from the analyzer and store each point with a timestamp, temperature and the settings in a CSV or database. I compare against limits to mark pass or fail, but keep going and report at the end. I wrap instrument calls so timeouts and errors trigger retries and are handled cleanly. And for repeatability I calibrate the path loss and keep the sequence deterministic.",
+  "partial_text": "I'd save each reading with a timestamp, the temperature and the instrument settings in a CSV file. Then I'd check the values against limits, label each as pass or fail, and carry on instead of stopping at the first failure.",
+  "wrong": "I'd write a loop that sets the power and reads EVM and ACLR, and abort the whole sweep at the first failure so it doesn't damage the DUT. For repeatability I'd randomise the order of power levels and skip settling delays to be fast, and it isn't necessary to store the data since a printed log is enough."
+ },
+ {
+  "id": "sdr-004",
+  "partial": [
+   1,
+   2
+  ],
+  "strong": "I'd connect TX to RX with a cable and attenuators, 30 dB or more, instead of using an open antenna, so the receiver doesn't get blasted. I'd start with low TX gain and raise it step by step while watching the RX ADC for clipping. I want the signal well above the noise floor but below the ADC full scale. For repeatability I fix the frequency, gains and sample rate, and calibrate DC offset and IQ imbalance if needed.",
+  "partial_text": "I'd keep the TX gain low at first and raise it slowly while checking whether the ADC is clipping. The target is a signal well over the noise floor yet comfortably under full scale.",
+  "wrong": "I'd connect the TX port directly to the RX port with a short cable and no attenuation, as it gives the cleanest signal, and set both gains to maximum for the best SNR. The ADC can't saturate because it has automatic gain, and DC offset calibration is only needed for long runs."
+ },
+ {
+  "id": "ml_wireless-020",
+  "partial": [
+   3,
+   4
+  ],
+  "strong": "The number of complex coefficients is 32 antennas times 13 subbands, which is 416. Each one has a real and an imaginary part, so two reals of 16 bits, giving 416 times 32, which is 13,312 bits. That's for a rank-1 precoder only; higher ranks multiply it. With 128 bits of AI feedback the compression ratio is 13,312 over 128, about 104 to 1. The real challenge is how well you can reconstruct at that ratio, measured by SGCS or throughput.",
+  "partial_text": "Dividing 13,312 bits by 128 gives a compression ratio of roughly 104 to 1. The hard part is the reconstruction accuracy at that ratio, which you'd measure with SGCS or throughput.",
+  "wrong": "There are 32 ports and 13 subbands, so 45 values in total and at 16 bits each it's 720 bits. With 128 bits of feedback the ratio is about 5.6 to 1. Reconstruction accuracy is no issue since the network is lossless, and higher ranks reduce the size because the precoder gets sparser."
+ },
+ {
+  "id": "mimo-032",
+  "partial": [
+   1,
+   4
+  ],
+  "strong": "Coherence time and bandwidth only allow so many orthogonal pilots, so neighbouring cells must reuse them. When a user in another cell shares your pilot, its channel gets added into the base station's channel estimate. Then the beamforming also directs energy towards that contaminating user and picks up its interference. As the number of antennas grows, noise and uncorrelated interference go away, but this coherent interference doesn't, so it sets a ceiling. Mitigation is pilot reuse planning, pilot assignment, power control and subspace or covariance-based methods.",
+  "partial_text": "When a user in a neighbouring cell uses the same pilot, its channel gets mixed into my base station's estimate. You can mitigate with pilot assignment and reuse planning, power control, or covariance-based methods.",
+  "wrong": "Pilot contamination is when the pilot signals are too weak, so noise corrupts the channel estimate, and it gets worse as the number of antennas grows since more noise is captured. Using more antennas with higher transmit power on the pilots always removes the ceiling, and no coordination between cells is needed."
+ },
+ {
+  "id": "lte_nr-042",
+  "partial": [
+   1,
+   4
+  ],
+  "strong": "RedCap is Release 17's reduced-capability NR for wearables, industrial sensors and video cameras, aimed at lower cost and power. Maximum bandwidth is 20 MHz in FR1 and 100 MHz in FR2, with a minimum of 1 receive branch (2 optional) and 1 or 2 downlink layers. Half-duplex FDD is optional, and 256-QAM is optional in FR1. For battery life there's eDRX and relaxed measurement. The trade-off is a lower peak rate and reduced coverage because of fewer receive antennas, partly recovered with repetition.",
+  "partial_text": "The trade-off is that you get a smaller peak data rate and weaker coverage with fewer receive antennas, though repetition can win some of that back. Bandwidth is capped at 20 MHz in FR1 and 100 MHz in FR2.",
+  "wrong": "RedCap is a Release 17 feature for ultra-reliable low-latency communication, so it has higher cost but better reliability. It cuts the number of transmit layers to one and bandwidth to 5 MHz, using only QPSK. It operates in FR1 only, and the coverage is actually improved over normal NR because the narrower bandwidth lowers noise."
+ },
+ {
+  "id": "fixed_point-013",
+  "partial": [
+   2,
+   3
+  ],
+  "strong": "Every addition can make the magnitude grow, and summing N terms can need up to log2 N extra bits. Guard bits give the accumulator room so the intermediate sums can go beyond the 16-bit range without wrapping around. That way you only saturate or scale once at the end, after the sum, instead of at every step. For example, a 256-tap FIR needs 8 guard bits in the worst case.",
+  "partial_text": "The accumulator keeps extra headroom so you just saturate or scale once, after the final sum. For instance, a 256-tap FIR needs 8 guard bits in the worst case.",
+  "wrong": "Guard bits are there to improve precision, adding extra fractional bits beneath the Q15 point so the rounding error of each product is smaller. Without them, multiplying two Q15 numbers produces a 15-bit result that loses the sign. A 256-tap filter needs 256 guard bits to hold all coefficients."
+ },
+ {
+  "id": "sampling-007",
+  "partial": [
+   0
+  ],
+  "strong": "ENOB is the effective number of bits, computed as SINAD minus 1.76 dB, all divided by 6.02. To measure it, I'd drive a pure sine near full scale, use coherent sampling or a window, take the FFT, and sum all the noise and distortion power to get SINAD. The effective resolution gets cut by clock jitter, nonlinearity and thermal noise.",
+  "partial_text": "You get ENOB from the measured SINAD with the formula (SINAD minus 1.76) divided by 6.02.",
+  "wrong": "ENOB is just the number of bits printed on the datasheet minus the bits lost to the sign, and you measure it by applying a DC input and checking how many output codes toggle. A ramp with a very low frequency gives the best result, and the spectrum shape doesn't matter since jitter only affects the clock."
+ },
+ {
+  "id": "coding_dsp-037",
+  "partial": [
+   0,
+   2
+  ],
+  "strong": "np.fft.ifft includes a 1/N factor, so the time-domain power is 1/N of the symbol power, and with N equal to 1024 that's 30 dB. I'd use norm equal to ortho, or scale by the square root of N, so Parseval holds. Then I'd set the noise variance relative to the actual time-domain signal power, per sample. The cyclic prefix adds samples, but doesn't change the per-sample signal power.",
+  "partial_text": "The ifft in NumPy divides by N, so the power drops by 1024, which is 30 dB for this size. I'd also make sure the noise variance is set relative to the real time-domain signal power.",
+  "wrong": "The 30 dB shift is due to the cyclic prefix, because adding a prefix of 25 percent length dilutes the energy. Also the ifft output is complex, so the real part carries only half the power. I'd just add 30 dB to the noise power or boost the symbol amplitude by hand, but never change the FFT normalisation."
+ },
+ {
+  "id": "sync-022",
+  "partial": [
+   0,
+   4
+  ],
+  "strong": "The likely cause is residual sampling frequency offset: it accumulates timing error over the length of the packet, so later symbols are more off. It shows up as a phase slope across subcarriers that grows with symbol index and is worse at the band edges. Residual CFO also builds up a phase error that pilots have to track. The fix is to track the common phase and slope with the pilot subcarriers each symbol. Or you can resample, or adjust the sample clock, and use midambles in long frames to refresh the estimates.",
+  "partial_text": "It's probably a small sampling clock mismatch whose timing error builds up across the packet. Fixes include resampling or adjusting the sample clock, and inserting midambles in long frames to refresh the estimate.",
+  "wrong": "On a static channel this is thermal drift of the power amplifier: the gain compresses as it heats up, so EVM grows. The fix is to lower the transmit power and increase the CP length, since multipath builds up with packet duration. Pilot tracking doesn't help because the pilots are only used at the start."
+ },
+ {
+  "id": "linalg-012",
+  "partial": [
+   1,
+   3,
+   4
+  ],
+  "strong": "I'd minimise the mean squared error between x and W y, using the orthogonality principle so the error is orthogonal to the observation. That gives W equal to (H^H H plus sigma squared I) inverse times H^H, which equals H^H (H H^H plus sigma squared I) inverse. Zero-forcing is the pseudo-inverse (H^H H) inverse H^H, and MMSE reduces to it as sigma squared goes to zero. The sigma squared term acts like diagonal loading, so you accept some residual interference to reduce noise enhancement. The MMSE output is biased, so scale each stream if you want unbiased soft values. At high SNR they're similar, at low SNR MMSE is much better.",
+  "partial_text": "The MMSE detector is (H^H H + sigma^2 I)^-1 H^H, while zero-forcing is the plain pseudo-inverse. Its diagonal loading balances interference against noise enhancement, and the output is biased, so unbiased soft values need per-stream scaling.",
+  "wrong": "The MMSE detector is W = (H^H H)^-1 H^H with a scaling by SNR, and zero-forcing is the same with an added identity term sigma^2 I that removes noise. MMSE is unbiased, and it's always worse than zero-forcing at high SNR but better at low SNR because it ignores interference altogether."
+ },
+ {
+  "id": "rfic_design-020",
+  "partial": [
+   2,
+   3
+  ],
+  "strong": "The input-referred IM3 power is 3 times Pin minus 2 times IIP3, in dBm. To get below minus 110 with blockers at minus 30, IIP3 equals (3 Pin minus P_IM3) over 2, which is (minus 90 plus 110) over 2, so plus 10 dBm. For the split, cascade formula in linear units: 1 over IIP3 total equals 1 over IIP3 of the LNA plus the LNA gain over the mixer IIP3, so the mixer's IIP3 is effectively divided by the LNA gain. More LNA gain helps noise figure but hurts IIP3, so use gain switching for strong signals. And out-of-band blockers get attenuated by the front-end filter or duplexer first, relaxing the requirement.",
+  "partial_text": "Because of the cascade, the mixer's IIP3 requirement is divided by the LNA gain, so more LNA gain makes the mixer's linearity matter more. Therefore, I'd use gain switching for strong signals.",
+  "wrong": "The IM3 power is 2 times Pin minus IIP3, so IIP3 needs to be minus 30 plus 110 over 2, around plus 40 dBm. In the cascade, the IIP3 values of the stages add directly in dB, so I can put it all in the LNA. Higher LNA gain improves both noise figure and linearity, so I'd use the maximum gain."
+ },
+ {
+  "id": "ew_sigint_df-003",
+  "partial": [
+   3,
+   4
+  ],
+  "strong": "Noise jamming raises the receiver's noise floor, for example with broadband or barrage noise. Deception jamming returns false targets, or false range or Doppler, by repeating or modifying the radar signal. J/S is the jammer power received at the radar divided by the target echo power at the radar. The jammer's path is one-way, which falls with 1 over R squared, while the echo is two-way, 1 over R to the fourth, which favours the jammer at long range. Radars counter with processing gain, frequency agility and spread spectrum.",
+  "partial_text": "The jammer signal travels one-way, so it decays as 1/R squared, while the echo is two-way and decays as 1/R^4, so jammers do better at long range. Radars fight back with processing gain, frequency agility and spread spectrum.",
+  "wrong": "Noise jamming is where the jammer copies the radar pulse and sends back a delayed copy to create false targets, and deception jamming is broadband noise. J/S is the ratio of the radar's transmit power to the jammer power. The jammer gets worse at long range, and there's no countermeasure other than raising radar power."
+ },
+ {
+  "id": "probability-020",
+  "partial": [
+   0,
+   1,
+   3
+  ],
+  "strong": "Under H1 we have x equal to s plus noise and under H0 just noise. For white Gaussian noise the likelihood ratio test boils down to correlating the data with the known signal, T equal to s transpose x. You compare T with a threshold set for the target false-alarm probability, which is Neyman-Pearson. Performance is set by the deflection coefficient d squared, 2E over N0. Pd is then Q of (Q inverse of Pfa minus the square root of d squared) for the real case. It depends only on energy, not on the waveform shape, and the matched filter maximises output SNR.",
+  "partial_text": "The test reduces to the correlation T = s^T x, and I compare it against a threshold picked for a given false-alarm probability using the Neyman-Pearson approach. The detection probability follows from Q(Q^-1(Pfa) - sqrt(d^2)).",
+  "wrong": "The detector takes the energy of the received samples, T = sum of x squared, and compares it to a threshold. Performance depends on the shape of the waveform, so waveforms with a narrow peak do better, and it's set by the peak amplitude. The matched filter minimises the noise power at the output instead of maximising SNR."
+ },
+ {
+  "id": "fpga_asic-017",
+  "partial": [
+   1,
+   2
+  ],
+  "strong": "PIPELINE overlaps loop iterations so a new one starts every II cycles. II equal to 1 means a new iteration starts every clock cycle. UNROLL replicates the loop body for parallelism, trading area for throughput. What stops the tool reaching II=1 is typically memory port limits or loop-carried dependencies, and often array partitioning is needed to supply enough ports.",
+  "partial_text": "II of 1 means that a new iteration of the loop starts at every clock cycle. UNROLL makes copies of the loop body to run in parallel, using more area to gain throughput.",
+  "wrong": "PIPELINE splits the design into separate modules that run on different clocks, and UNROLL reduces the area by sharing one copy of the body in time. An initiation interval of one means the loop finishes in one cycle in total, regardless of its trip count. Memory ports are never an issue since HLS builds as many as needed."
+ },
+ {
+  "id": "dft_fft-013",
+  "partial": [
+   2,
+   3
+  ],
+  "strong": "The bin spacing is the sample rate over N, 30.72 MHz over 2048, which is 15 kHz. That's the LTE subcarrier spacing, so each FFT bin corresponds to one subcarrier. The useful symbol duration is the inverse, 1 over 15 kHz, about 66.7 microseconds. For a 20 MHz carrier there are 1200 occupied subcarriers, 100 resource blocks of 12, and the remaining bins are guard bins.",
+  "partial_text": "The useful OFDM symbol is 66.7 microseconds long, the reciprocal of 15 kHz. And of the 2048 bins, only 1200 are occupied in a 20 MHz carrier, from 100 resource blocks of 12 subcarriers.",
+  "wrong": "The bin spacing is 30.72 MHz divided by 2048, which is about 15 kHz, but that does not match anything in LTE since LTE uses 30 kHz. The symbol duration is 33 microseconds, and all 2048 bins carry data, which is how 20 MHz achieves its peak rate."
+ },
+ {
+  "id": "filters-023",
+  "partial": [
+   0,
+   1
+  ],
+  "strong": "You give it the filter order, band edges, desired gains in each band and weights that set the relative ripple between passband and stopband. Equiripple optimal means it minimises the maximum weighted error, so the ripples have equal height in each band, which is the Chebyshev criterion, found by the Remez exchange algorithm. Compared with a window design, it usually needs fewer taps for the same spec. To check it, I'd verify the achieved attenuation against spec, and if not met, raise the order or adjust the weights and rerun.",
+  "partial_text": "Equiripple means it minimises the worst-case weighted error, giving ripples of equal height in the bands, via the Remez exchange. I specify order, band edges, desired gains and weights.",
+  "wrong": "You specify the cutoff frequency and window type, and the algorithm minimises the mean squared error over the whole band, which is why it's called least squares. The ripple is largest at the band edges and decays away from them. It needs more taps than a Hamming window design, but is easier to compute."
+ },
+ {
+  "id": "protocol_stack-013",
+  "partial": [
+   1,
+   4
+  ],
+  "strong": "First I'd check for a PDCP COUNT mismatch, meaning a different hyper frame number or sequence number state between UE and network. Then key derivation at handover: the next hop chaining counter and the new base-station key. I'd check whether PDCP was re-established, the ROHC context was reset, and the status report exchange was handled. I'd also check the RRC reconfiguration for full configuration flags and bearer changes. And I'd compare packet captures and logs around the handover for lost forwarded packets or out-of-order delivery.",
+  "partial_text": "I'd verify the security keys were derived properly at handover, via the next hop chaining counter and new gNB key. And I'd look through captures and logs around the handover for forwarded packets that went missing or arrived out of order.",
+  "wrong": "Garbage after handover is a physical layer issue, so I'd check the MCS and the HARQ buffer flush at the target cell. ROHC isn't affected by handover, because it works in IP headers only and the compression context survives any cell change. I'd increase the transmit power on the target cell."
+ },
+ {
+  "id": "coding_dsp-061",
+  "partial": [
+   0,
+   3
+  ],
+  "strong": "I'd start by reproducing the mismatch with a minimal test vector and agreeing that the written spec is the arbiter, not either implementation. Then I'd dump intermediate stage outputs from both and find the first point where they diverge. I'd check numeric causes: precision, rounding, scaling, off-by-one and boundary conditions. Whichever is wrong gets fixed, the case goes into the regression tests, and I document the finding with no blame.",
+  "partial_text": "I'd write down the spec and use a small test case that reproduces it, and afterward add that case to the regression suite, documenting the result without pointing fingers.",
+  "wrong": "Since Python's NumPy is a well-tested library, the reference is almost certainly right and the C code is wrong, so I'd ask the teammate to rewrite it. Comparing intermediate outputs is a waste of time; I'd just compare the final output on a large random input and tune the C until it matches."
+ },
+ {
+  "id": "system_design-028",
+  "partial": [
+   0,
+   4
+  ],
+  "strong": "I'd batch descriptors into ring buffers so the CPU doesn't have to program the accelerator per block. On the timing-critical path I'd replace per-block interrupts with polling, or coalesce interrupts. I'd keep data in shared memory with coherent or carefully managed cache maintenance to avoid copies. I'd pipeline by queuing the next job before the current one finishes. And I'd pin interrupts and tasks to cores and avoid priority inversion.",
+  "partial_text": "Use ring buffers of descriptors, so you don't program the hardware for each block. Also pin the interrupts and tasks to dedicated cores and avoid priority inversion.",
+  "wrong": "I'd increase the interrupt priority and make the DMA transfers smaller, so each interrupt fires more often and the CPU reacts faster. Copying the data to a private buffer for each block makes sure the cache is clean, and the CPU should program the descriptor for each block individually so it can control timing."
+ },
+ {
+  "id": "z_transform-005",
+  "partial": [
+   0,
+   3
+  ],
+  "strong": "A minimum-phase system has all its zeros inside the unit circle. Among all systems with the same magnitude response, it has the least delay of energy, concentrating it near the start. Because its zeros are inside, it has a stable causal inverse. That's useful for equalizers and pre-filters. And any magnitude response has a minimum-phase version.",
+  "partial_text": "Minimum-phase means every zero lies inside the unit circle. That's handy in equalizers and pre-filters.",
+  "wrong": "A minimum-phase system has all its poles outside the unit circle, which gives the smallest phase shift at all frequencies, and so it's unstable but fast. Its inverse isn't stable, and you'd want it for the maximum possible group delay in a communication filter."
+ },
+ {
+  "id": "modulation-002",
+  "partial": [
+   0,
+   3
+  ],
+  "strong": "QPSK is just two independent BPSK streams on the I and Q rails. Each rail has bit error probability Pb equal to Q of the square root of 2 Eb over N0. A symbol is wrong if either rail is wrong, so Ps is one minus (one minus Pb) squared, roughly 2 Pb. With Gray mapping, one symbol error normally flips one bit, so the BER is about Pb.",
+  "partial_text": "I treat it as two BPSK channels on the I and Q axes that don't affect each other. With Gray mapping the bit error rate is about the same as for one BPSK rail.",
+  "wrong": "QPSK has four symbols, so the symbol error is Q of the square root of Es over N0 for each of the 3 neighbours, giving Ps = 3Q. The BER is worse than BPSK by 3 dB, and Gray mapping does not change BER, since each symbol error flips all the bits."
+ },
+ {
+  "id": "gnss_nav-025",
+  "partial": [
+   0,
+   4
+  ],
+  "strong": "I'd use multi-constellation, multi-frequency GNSS to improve availability and resist multipath. I'd tightly couple it with an IMU and wheel odometry, plus camera or map matching. To handle NLOS I'd detect it with C/N0, elevation and residual tests, and downweight or reject those satellites. I'd use robust estimators such as Huber or Student-t, or factor graph smoothing. Where available, I'd also use 3D-mapping-aided techniques such as shadow matching, and RTK or PPP-RTK corrections.",
+  "partial_text": "I'd combine several constellations and frequencies for availability and multipath resistance. And I'd add 3D-map-aided methods like shadow matching, along with RTK or PPP-RTK corrections when they exist.",
+  "wrong": "I'd just use a high-gain antenna and a single L1 receiver with a longer integration time, because NLOS signals are stronger and so give the best accuracy. When the GNSS is bad I'd rely on the highest C/N0 satellites, since they are always line-of-sight, and loosely couple an IMU that corrects drift by itself."
+ },
+ {
+  "id": "fpga_asic-027",
+  "partial": [
+   0,
+   2
+  ],
+  "strong": "I'd run randomized, unrelated clock frequencies and phases, including ratios very close to 1. I'd stress the full and empty boundaries and bursts, with a scoreboard that checks ordering and no data loss. Assertions can check that the gray-coded pointers only change by one bit. But simulation can't catch metastability, which needs structural CDC analysis tools, so I'd add formal or lint CDC checks in the flow.",
+  "partial_text": "I'd use random clock frequency and phase relationships, with ratios close to 1, and assertions confirming gray-code pointers change one bit at a time.",
+  "wrong": "Simulation is enough for CDC because metastability is modelled by the simulator's delays, so I'd run a testbench with both clocks at the same frequency and phase and check it passes. Gray coding isn't relevant to verification, and random clocks are a waste since the FIFO is synchronous."
+ },
+ {
+  "id": "coding-027",
+  "partial": [
+   0,
+   1
+  ],
+  "strong": "I'd go for a partially parallel layered architecture that processes one base-matrix row at a time with Z check nodes in parallel. Posterior LLR memory sits behind a circular shifter, barrel or Benes, between the memory and the check node units. The check nodes use normalized min-sum and store the two minima per row. The main hazard is pipelining: consecutive layers sharing columns cause read-after-write hazards, solved by reordering layers or stalls. And for Z below 384 you need lane masking, with throughput scaling with parallelism, clock and iterations.",
+  "partial_text": "A partially parallel layered structure handles one base-matrix row at a time, with Z check nodes running in parallel. The LLR memory feeds the check nodes through a circular shifter, such as a barrel or Benes network.",
+  "wrong": "I'd build a fully flooding decoder, updating all variable nodes at once, then all check nodes, with a separate processing unit for each lifting size. Check nodes would use sum-product with tanh functions. There are no hazards because the schedule has no data dependencies, and throughput is fixed by Z."
+ },
+ {
+  "id": "spectral-018",
+  "partial": [
+   1,
+   3
+  ],
+  "strong": "No, it's expected. Each periodogram bin is roughly exponentially distributed, chi-square with two degrees of freedom, so its standard deviation equals its mean. With about 2048 independent bins, the largest is expected near ln of 2048 times the mean, which is about 9 dB above it. A longer record doesn't help since the periodogram isn't consistent, the variance stays near the square of the PSD. You average K segments with Welch or Bartlett to reduce the spread by about 1 over root K, at the cost of resolution. Zero padding just interpolates and doesn't average anything.",
+  "partial_text": "The biggest of about 2048 independent bins would be near ln(2048) times the mean, around 9 dB over. And to cut that spread I'd average K segments with Welch or Bartlett, giving up some resolution.",
+  "wrong": "Yes, it probably is faulty: white noise should have a flat spectrum, and peaks 9 dB above the mean show it has tones in it. A longer record would fix it, because the periodogram variance shrinks with N, and zero padding to 16384 points would smooth the bins by averaging neighbouring ones."
+ },
+ {
+  "id": "audio_speech-016",
+  "partial": [
+   0,
+   2,
+   4
+  ],
+  "strong": "The chain starts with a reference tap taken after all the playback processing, with time-aligned delay estimation and clock drift handling. Then multi-mic linear AEC in subbands with long filters and double-talk control. Because the loudspeaker distorts at high volume, I need nonlinear residual echo suppression. After that comes beamforming and noise suppression, where I pick the order, AEC before or after the beamformer, for complexity and robustness. Then wake word detection on the cleaned signal, and barge-in must work during playback. I'd verify ERLE, speech distortion and latency at high playback levels in real rooms.",
+  "partial_text": "The reference signal has to be tapped after all playback processing and aligned in time, with clock drift handled. Then there's wake word detection on the cleaned audio, which has to work even while music is playing, for barge-in.",
+  "wrong": "I'd place a single microphone close to the loudspeaker and use a high-pass filter and a noise gate to remove the echo, since linear AEC cannot deal with music. The reference can be taken from the digital source before any equalisation. Loudspeaker distortion is irrelevant, and the wake word runs on the raw microphone signal."
+ },
+ {
+  "id": "dsp_performance-018",
+  "partial": [
+   0,
+   3
+  ],
+  "strong": "I'd begin with a baseline and a target, both measured, and profile first so I know where the cycles really go. Then I change one thing at a time and re-measure after each step. To keep it correct I keep bit-exact or tolerance-based regression tests against the reference. And I'd explain the trade-offs, such as readability, portability and risk, to the team, and document the results.",
+  "partial_text": "I always profile before touching code and note the baseline and goal with real numbers. At the end I tell the team about the costs in portability or readability, and write down the results.",
+  "wrong": "I'd rewrite the whole kernel in assembly straight away since hand-tuned code is always the fastest, picking the loops by gut feeling about which looks slow. I'd test it just once on the final data, and don't discuss it with the team, since that slows things down."
+ },
+ {
+  "id": "protocol_stack-034",
+  "partial": [
+   0,
+   4
+  ],
+  "strong": "I'd use a ring buffer the size of the window, indexed by SN modulo window, with state variables VR(R), VR(H) and VR(MR) equal to VR(R) plus the window. Inserting a PDU is constant time: I discard it if outside the window or already received, and advance VR(R) while the head is present. When a gap appears I start t-Reordering, and on expiry set the status trigger for missing PDUs. I build the status PDU by scanning the window to produce ACK_SN and NACK ranges, linear in window size. I deliver SDUs in order, reassemble segments, and make every comparison modulo so it survives wraparound.",
+  "partial_text": "A ring buffer holding the window, indexed by SN mod window, with VR(R), VR(H) and VR(MR). All comparisons must be modulo 1024, and SDUs delivered in order with segments reassembled.",
+  "wrong": "I'd store received PDUs in a std::map keyed by the raw sequence number and sort them every time a PDU arrives, which costs O(n log n). Sequence numbers are compared directly as integers, because wraparound never happens within a session. The status PDU is sent on every received PDU, and there's no need for a reordering timer."
+ },
+ {
+  "id": "short_range-001",
+  "partial": [
+   1,
+   3
+  ],
+  "strong": "BLE has 40 channels spaced 2 MHz apart, 3 for primary advertising and 37 for data. The advertising ones are at 2402 and 2480 at the band edges, and 2426 sits between Wi-Fi channels 1 and 6, so they mostly dodge Wi-Fi 1, 6 and 11. During an advertising event the advertiser sends the same PDU on all three channels, once per advertising interval plus a random 0 to 10 ms delay. A scanner listens on one advertising channel per scan window and rotates, so discovery latency depends on interval, window and duty cycle. With Bluetooth 5 extended advertising, the payload moves to secondary channels in AUX packets, keeping primary channels short.",
+  "partial_text": "The channels are picked to avoid the most common Wi-Fi channels 1, 6 and 11. The scanner tunes to a single channel per scan window and rotates, so latency depends on interval, window and duty cycle.",
+  "wrong": "Advertising channels 37, 38 and 39 were put in the middle of the band, at 2440 MHz spacing, to get the best propagation. A device advertises on one channel and then waits for a connection, and scanners listen on all three simultaneously. They overlap deliberately with Wi-Fi 1, 6 and 11 so they can borrow the clear channel assessment."
+ },
+ {
+  "id": "future_6g-015",
+  "partial": [
+   0,
+   4
+  ],
+  "strong": "The repeating target is range aliasing. Unambiguous range is c over 2 delta f, which is 1250 m at 120 kHz, so farther targets alias back into the profile. It could get worse if the pilot comb has a larger spacing, which shrinks the unambiguous range further, so check pilot spacing. The strong peak at zero range is direct leakage, or self-interference from transmit to receive. To fix that, use self-interference cancellation, range gating, background subtraction or clutter filtering. And for the ambiguity, change subcarrier spacing or pilot density, or use more bandwidth.",
+  "partial_text": "The repeats come from range ambiguity at about c over twice the subcarrier spacing, 1250 m. The way to resolve it is to change the subcarrier spacing or the pilot density.",
+  "wrong": "The repeating targets are multipath reflections from buildings that happen to be at integer multiples of 1.25 km, and the zero-range peak is the radar's own antenna sidelobe. Increasing the subcarrier spacing would increase the unambiguous range, so I'd go to a bigger spacing, and the zero peak can't be removed."
+ },
+ {
+  "id": "embedded-048",
+  "partial": [
+   0,
+   1
+  ],
+  "strong": "The classic cause is false sharing: independent variables sit in one cache line so the cores fight over it and generate coherency traffic. Related, shared writable data bounces between the cores' caches. It could also be buffers that aren't cache-line aligned, or DMA and cache maintenance overhead. I'd fix it by padding and aligning the per-core data, partitioning buffers, and then confirm with performance counters.",
+  "partial_text": "I'd suspect false sharing, where separate variables share a cache line and cause coherency traffic. Also shared data written by several cores bounces between their caches.",
+  "wrong": "It's probably because the cache is too small, so enabling it causes more misses than going to memory directly, and the cores run out of capacity. Increasing the clock frequency and adding more threads would help, and cache coherency has no cost since the hardware handles it for free."
+ }
+]

@@ -1,0 +1,17 @@
+{
+ "phy_algorithms": "phy_algorithms",
+ "modem_firmware": "modem_firmware",
+ "rf_systems": "rf_systems",
+ "dsp_implementation": "dsp_implementation",
+ "rf_hardware": "RF / RFIC / antenna hardware engineer",
+ "protocol_software": "LTE/NR/Wi-Fi protocol stack (L2/L3) software engineer",
+ "ran_engineer": "RAN planning, optimization and O-RAN/vRAN engineer",
+ "wireless_test": "Wireless / RF test, validation and lab engineer",
+ "fpga_asic_dsp": "FPGA / ASIC DSP design and verification engineer",
+ "radar_ew": "Radar, EW and SIGINT signal processing engineer",
+ "gnss_positioning": "GNSS, positioning and navigation engineer",
+ "satcom_systems": "Satellite communications / NTN systems engineer",
+ "audio_dsp": "Audio, speech and acoustic DSP engineer",
+ "automotive_embedded": "Automotive embedded communications engineer (AUTOSAR, CAN, V2X)",
+ "ml_signal": "ML for wireless / signal processing engineer"
+}

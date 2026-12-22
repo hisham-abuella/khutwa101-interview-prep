@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+server/bench/results/*.json
+!server/bench/results/.gitkeep
+interview-session*.json
+interview-session*.html
+interview-session*.pdf
+.playwright-mcp/
+node_modules/
+
+# fetched by tools/fetch_vendor.py (GitHub secret scanning misreads a class name in it)
+vendor/transformers-4.3.2/transformers.min.js

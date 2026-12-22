@@ -1,0 +1,1764 @@
+{
+ "sampling": {
+  "name": "Sampling and quantization",
+  "area": "dsp",
+  "keywords": [
+   "sampling",
+   "nyquist",
+   "aliasing",
+   "adc",
+   "dac",
+   "quantization",
+   "sigma-delta",
+   "enob",
+   "jitter",
+   "data converter",
+   "أخذ العينات"
+  ],
+  "lessons": [
+   {
+    "title": "The Sampling Theorem",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m2-l1-slides.html"
+   },
+   {
+    "title": "Aliasing",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m2-l2-slides.html"
+   },
+   {
+    "title": "Quantization & Bit Depth",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m2-l3-slides.html"
+   },
+   {
+    "title": "Reconstruction & DAC",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m2-l4-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Hear and See Aliasing",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m2-lab-slides.html"
+   },
+   {
+    "title": "Sampling & aliasing playground",
+    "url": "https://khutwa101.com/courses/dsp101/demos/sampling-aliasing.html"
+   }
+  ]
+ },
+ "lti_systems": {
+  "name": "Discrete-time signals, LTI systems and convolution",
+  "area": "dsp",
+  "keywords": [
+   "convolution",
+   "impulse response",
+   "lti",
+   "signals and systems",
+   "تلاف"
+  ],
+  "lessons": [
+   {
+    "title": "Convolution",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m3-l3-slides.html"
+   },
+   {
+    "title": "Impulse Response & LTI Systems",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m3-l4-slides.html"
+   },
+   {
+    "title": "System Properties",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m3-l2-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Convolve Signals Step-by-Step",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m3-lab-slides.html"
+   },
+   {
+    "title": "Convolution step-through",
+    "url": "https://khutwa101.com/courses/dsp101/demos/convolution.html"
+   }
+  ]
+ },
+ "z_transform": {
+  "name": "Z-transform, poles and zeros",
+  "area": "dsp",
+  "keywords": [
+   "z-transform",
+   "pole",
+   "zero",
+   "difference equation",
+   "stability"
+  ],
+  "lessons": [
+   {
+    "title": "From Difference Equations to Z-Transform",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m4-l1-slides.html"
+   },
+   {
+    "title": "Region of Convergence",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m4-l2-slides.html"
+   },
+   {
+    "title": "Poles, Zeros & Frequency Response",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m4-l3-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Pole-Zero Diagrams",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m4-lab-slides.html"
+   },
+   {
+    "title": "Pole-zero explorer",
+    "url": "https://khutwa101.com/courses/dsp101/demos/pole-zero.html"
+   }
+  ]
+ },
+ "dft_fft": {
+  "name": "DFT, FFT and windowing",
+  "area": "dsp",
+  "keywords": [
+   "fft",
+   "dft",
+   "fourier",
+   "window",
+   "spectral leakage",
+   "goertzel",
+   "تحويل فورييه"
+  ],
+  "lessons": [
+   {
+    "title": "DFT Definition and Interpretation",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m5-l2-slides.html"
+   },
+   {
+    "title": "Frequency Resolution and Windowing",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m5-l3-slides.html"
+   },
+   {
+    "title": "Spectral Leakage in Practice",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m5-l4-slides.html"
+   },
+   {
+    "title": "The Cooley-Tukey Algorithm",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m6-l2-slides.html"
+   },
+   {
+    "title": "FFT in Practice",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m6-l3-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Compute the DFT of Simple Signals",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m5-lab-slides.html"
+   },
+   {
+    "title": "DFT / FFT explorer",
+    "url": "https://khutwa101.com/courses/dsp101/demos/dft-explorer.html"
+   }
+  ]
+ },
+ "filters": {
+  "name": "FIR and IIR filter design",
+  "area": "dsp",
+  "keywords": [
+   "filter",
+   "fir",
+   "iir",
+   "biquad",
+   "cic",
+   "lms",
+   "adaptive filter",
+   "equiripple",
+   "مرشح",
+   "فلتر"
+  ],
+  "lessons": [
+   {
+    "title": "What is an FIR Filter?",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m7-l1-slides.html"
+   },
+   {
+    "title": "Windowed-Sinc Method",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m7-l2-slides.html"
+   },
+   {
+    "title": "Linear Phase Property",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m7-l4-slides.html"
+   },
+   {
+    "title": "Butterworth, Chebyshev & Elliptic",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m8-l2-slides.html"
+   },
+   {
+    "title": "Bilinear Transform",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m8-l3-slides.html"
+   },
+   {
+    "title": "FIR vs. IIR",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m8-l4-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Design and Apply FIR Filters",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m7-lab-slides.html"
+   },
+   {
+    "title": "Lab: Compare FIR and IIR Filters",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m8-lab-slides.html"
+   },
+   {
+    "title": "FIR / IIR filter designer",
+    "url": "https://khutwa101.com/courses/dsp101/demos/filter-designer.html"
+   }
+  ]
+ },
+ "spectral": {
+  "name": "Spectral analysis and PSD",
+  "area": "dsp",
+  "keywords": [
+   "psd",
+   "spectrum",
+   "spectrogram",
+   "welch",
+   "aclr",
+   "spectrum analyzer"
+  ],
+  "lessons": [
+   {
+    "title": "Power Spectral Density",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m9-l1-slides.html"
+   },
+   {
+    "title": "Periodogram & Welch's Method",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m9-l2-slides.html"
+   },
+   {
+    "title": "Spectrogram",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m9-l3-slides.html"
+   },
+   {
+    "title": "Parametric Spectral Estimation",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m9-l4-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Generate Spectrograms",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m9-lab-slides.html"
+   },
+   {
+    "title": "Spectrum analyzer",
+    "url": "https://khutwa101.com/courses/dsp101/demos/spectrum-analyzer.html"
+   }
+  ]
+ },
+ "detection": {
+  "name": "Correlation, matched filtering and detection",
+  "area": "dsp",
+  "keywords": [
+   "correlation",
+   "matched filter",
+   "detection",
+   "preamble",
+   "cfar",
+   "zadoff"
+  ],
+  "lessons": [
+   {
+    "title": "Auto-correlation & Cross-correlation",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-l1-slides.html"
+   },
+   {
+    "title": "Signal Detection in Noise",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-l2-slides.html"
+   },
+   {
+    "title": "Matched Filtering",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-l3-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Detect a Signal in Noise",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-lab-slides.html"
+   },
+   {
+    "title": "Detect a signal in noise",
+    "url": "https://khutwa101.com/courses/dsp101/demos/detection.html"
+   }
+  ]
+ },
+ "multirate": {
+  "name": "Multirate DSP",
+  "area": "dsp",
+  "keywords": [
+   "decimation",
+   "interpolation",
+   "resampling",
+   "polyphase",
+   "sample rate",
+   "farrow",
+   "multirate"
+  ],
+  "lessons": [
+   {
+    "title": "Decimation (Downsampling)",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m11-l1-slides.html"
+   },
+   {
+    "title": "Interpolation (Upsampling)",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m11-l2-slides.html"
+   },
+   {
+    "title": "Sample Rate Conversion",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m11-l3-slides.html"
+   },
+   {
+    "title": "Filter Banks and Polyphase Structures",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m11-l4-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Resample Audio",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m11-lab-slides.html"
+   },
+   {
+    "title": "Resample audio",
+    "url": "https://khutwa101.com/courses/dsp101/demos/resample.html"
+   }
+  ]
+ },
+ "modulation": {
+  "name": "Digital modulation and BER",
+  "area": "wireless",
+  "keywords": [
+   "modulation",
+   "qam",
+   "qpsk",
+   "psk",
+   "fsk",
+   "constellation",
+   "ber",
+   "evm",
+   "llr",
+   "pulse shaping",
+   "raised cosine",
+   "تعديل"
+  ],
+  "lessons": [
+   {
+    "title": "ASK, FSK, PSK — Keying a Carrier",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m5-l2-slides.html"
+   },
+   {
+    "title": "Constellation Diagrams",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m5-l3-slides.html"
+   },
+   {
+    "title": "QAM — Combining Amplitude and Phase",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m5-l4-slides.html"
+   },
+   {
+    "title": "Bit Error Rate (BER)",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-l2-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Explore Constellation Diagrams",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m5-lab-slides.html"
+   },
+   {
+    "title": "Constellation, AWGN and BER",
+    "url": "https://khutwa101.com/courses/wrl101/demos/constellation-ber.html"
+   }
+  ]
+ },
+ "capacity": {
+  "name": "Bandwidth, data rate and capacity",
+  "area": "wireless",
+  "keywords": [
+   "capacity",
+   "shannon",
+   "information theory",
+   "water-filling",
+   "diversity",
+   "spectral efficiency"
+  ],
+  "lessons": [
+   {
+    "title": "Shannon’s Channel Capacity Theorem",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m6-l1-slides.html"
+   },
+   {
+    "title": "Nyquist Rate and Symbol Rate",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m6-l2-slides.html"
+   },
+   {
+    "title": "Spectral Efficiency",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m6-l3-slides.html"
+   },
+   {
+    "title": "Trade-offs — Bandwidth vs. Power vs. Error Rate",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m6-l4-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Calculate Max Data Rates",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m6-lab-slides.html"
+   }
+  ]
+ },
+ "propagation": {
+  "name": "Propagation, multipath and fading",
+  "area": "wireless",
+  "keywords": [
+   "propagation",
+   "fading",
+   "path loss",
+   "multipath",
+   "doppler",
+   "delay spread",
+   "channel model",
+   "mmwave",
+   "rayleigh"
+  ],
+  "lessons": [
+   {
+    "title": "Free-Space Path Loss",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m8-l1-slides.html"
+   },
+   {
+    "title": "Multipath and Fading",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m8-l3-slides.html"
+   },
+   {
+    "title": "Indoor vs. Outdoor Propagation",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m8-l4-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Simulate Signal Propagation",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m8-lab-slides.html"
+   },
+   {
+    "title": "Wireless channel emulator",
+    "url": "https://khutwa101.com/courses/wrl101/demos/channel-emulator.html"
+   }
+  ]
+ },
+ "link_budget": {
+  "name": "Noise, SNR and link budget",
+  "area": "wireless",
+  "keywords": [
+   "link budget",
+   "noise figure",
+   "sensitivity",
+   "snr",
+   "coverage",
+   "friis",
+   "thermal noise"
+  ],
+  "lessons": [
+   {
+    "title": "Thermal Noise and SNR",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-l1-slides.html"
+   },
+   {
+    "title": "Sources of Interference",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-l3-slides.html"
+   },
+   {
+    "title": "Link Budget Analysis",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-l4-slides.html"
+   },
+   {
+    "title": "Thinking in Decibels",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m2-l4-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Build a Link Budget",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-lab-slides.html"
+   },
+   {
+    "title": "Link budget & path-loss explorer",
+    "url": "https://khutwa101.com/courses/wrl101/demos/link-budget.html"
+   }
+  ]
+ },
+ "ofdm": {
+  "name": "OFDM and multiple access",
+  "area": "wireless",
+  "keywords": [
+   "ofdm",
+   "cyclic prefix",
+   "subcarrier",
+   "papr",
+   "ofdma",
+   "sc-fdma",
+   "dft-s-ofdm",
+   "numerology"
+  ],
+  "lessons": [
+   {
+    "title": "OFDM — The Foundation of Modern Wireless",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m10-l2-slides.html"
+   },
+   {
+    "title": "FDMA, TDMA, CDMA",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m10-l1-slides.html"
+   },
+   {
+    "title": "Duplexing (FDD vs. TDD)",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m10-l4-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Visualize Channel Sharing",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m10-lab-slides.html"
+   },
+   {
+    "title": "OFDM signal generator",
+    "url": "https://khutwa101.com/courses/wrl101/demos/ofdm-generator.html"
+   }
+  ]
+ },
+ "mimo": {
+  "name": "MIMO and beamforming",
+  "area": "wireless",
+  "keywords": [
+   "mimo",
+   "beamforming",
+   "precoding",
+   "massive mimo",
+   "csi",
+   "pmi",
+   "mu-mimo",
+   "stbc",
+   "beam management",
+   "alamouti"
+  ],
+  "lessons": [
+   {
+    "title": "MIMO Basics",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m10-l3-slides.html"
+   },
+   {
+    "title": "Antenna Arrays and Beamforming",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m7-l4-slides.html"
+   },
+   {
+    "title": "Linear Algebra 101 (course)",
+    "url": "https://khutwa101.com/courses/la101/index.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Antenna patterns and phased-array beamforming",
+    "url": "https://khutwa101.com/courses/wrl101/demos/antenna-array.html"
+   }
+  ]
+ },
+ "antennas": {
+  "name": "Antennas",
+  "area": "wireless",
+  "keywords": [
+   "antenna",
+   "phased array",
+   "array",
+   "eirp",
+   "radiation pattern"
+  ],
+  "lessons": [
+   {
+    "title": "How Antennas Radiate and Receive",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m7-l1-slides.html"
+   },
+   {
+    "title": "Antenna Parameters",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m7-l2-slides.html"
+   },
+   {
+    "title": "Common Antenna Types",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m7-l3-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Visualize Radiation Patterns",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m7-lab-slides.html"
+   }
+  ]
+ },
+ "lte_nr": {
+  "name": "LTE and 5G NR physical layer and procedures",
+  "area": "wireless",
+  "keywords": [
+   "lte",
+   "5g",
+   "nr",
+   "3gpp",
+   "harq",
+   "rach",
+   "pdcch",
+   "pdsch",
+   "handover",
+   "carrier aggregation",
+   "nb-iot",
+   "gnb",
+   "enodeb",
+   "ue",
+   "l1",
+   "layer 1",
+   "physical layer",
+   "مسالك"
+  ],
+  "lessons": [
+   {
+    "title": "Cellular — From 2G to 4G LTE",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-l2-slides.html"
+   },
+   {
+    "title": "5G NR — What’s New",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-l3-slides.html"
+   }
+  ],
+  "labs": []
+ },
+ "wlan": {
+  "name": "Wi-Fi and short-range standards",
+  "area": "wireless",
+  "keywords": [
+   "wifi",
+   "wi-fi",
+   "wlan",
+   "802.11",
+   "bluetooth",
+   "ble",
+   "zigbee",
+   "lora",
+   "coexistence"
+  ],
+  "lessons": [
+   {
+    "title": "WiFi (802.11) — Architecture and Generations",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-l1-slides.html"
+   },
+   {
+    "title": "Bluetooth, Zigbee and LoRa",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-l4-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Decode a WiFi Frame",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-lab-slides.html"
+   },
+   {
+    "title": "Decode a WiFi (802.11) frame",
+    "url": "https://khutwa101.com/courses/wrl101/demos/wifi-frame.html"
+   }
+  ]
+ },
+ "sync": {
+  "name": "Timing, frequency and phase synchronization",
+  "area": "wireless",
+  "keywords": [
+   "synchronization",
+   "timing recovery",
+   "cfo",
+   "frequency offset",
+   "pll",
+   "cell search",
+   "pss",
+   "sss",
+   "ssb",
+   "sync"
+  ],
+  "lessons": [],
+  "labs": []
+ },
+ "chest_eq": {
+  "name": "Channel estimation and equalization",
+  "area": "wireless",
+  "keywords": [
+   "channel estimation",
+   "equalization",
+   "equalizer",
+   "mmse",
+   "zero forcing",
+   "dmrs",
+   "pilot",
+   "dfe",
+   "viterbi equalizer"
+  ],
+  "lessons": [],
+  "labs": [
+   {
+    "title": "Wireless channel emulator (partial)",
+    "url": "https://khutwa101.com/courses/wrl101/demos/channel-emulator.html"
+   }
+  ]
+ },
+ "coding": {
+  "name": "Channel coding and decoding",
+  "area": "wireless",
+  "keywords": [
+   "channel coding",
+   "ldpc",
+   "polar",
+   "turbo",
+   "viterbi",
+   "convolutional code",
+   "crc",
+   "fec",
+   "decoder",
+   "rate matching"
+  ],
+  "lessons": [],
+  "labs": []
+ },
+ "rf_impairments": {
+  "name": "RF impairments and transceiver architecture",
+  "area": "rf",
+  "keywords": [
+   "rf",
+   "iq imbalance",
+   "phase noise",
+   "pa",
+   "power amplifier",
+   "dpd",
+   "predistortion",
+   "ip3",
+   "agc",
+   "transceiver",
+   "lna",
+   "mixer",
+   "spur"
+  ],
+  "lessons": [
+   {
+    "title": "Sources of Interference (partial)",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-l3-slides.html"
+   }
+  ],
+  "labs": []
+ },
+ "fixed_point": {
+  "name": "Fixed point and DSP implementation",
+  "area": "impl",
+  "keywords": [
+   "fixed point",
+   "fixed-point",
+   "q15",
+   "bit-true",
+   "cordic",
+   "saturation",
+   "bit width"
+  ],
+  "lessons": [
+   {
+    "title": "Quantization & Bit Depth",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m2-l3-slides.html"
+   },
+   {
+    "title": "DSP on Embedded Systems",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m12-l1-slides.html"
+   }
+  ],
+  "labs": []
+ },
+ "probability": {
+  "name": "Probability, random processes and estimation",
+  "area": "math",
+  "keywords": [
+   "probability",
+   "random process",
+   "estimation",
+   "statistics",
+   "stochastic",
+   "cramer-rao",
+   "monte carlo",
+   "detection theory"
+  ],
+  "lessons": [
+   {
+    "title": "Statistics 101 (course)",
+    "url": "https://khutwa101.com/courses/stat101/index.html"
+   }
+  ],
+  "labs": []
+ },
+ "linalg": {
+  "name": "Linear algebra for signal processing",
+  "area": "math",
+  "keywords": [
+   "linear algebra",
+   "matrix",
+   "svd",
+   "qr",
+   "eigen",
+   "least squares",
+   "cholesky"
+  ],
+  "lessons": [
+   {
+    "title": "Linear Algebra 101 (course)",
+    "url": "https://khutwa101.com/courses/la101/index.html"
+   }
+  ],
+  "labs": []
+ },
+ "coding_dsp": {
+  "name": "Python and C coding for DSP",
+  "area": "impl",
+  "keywords": [
+   "python",
+   "numpy",
+   "matlab",
+   "c++",
+   " c ",
+   "coding",
+   "algorithms",
+   "data structures",
+   "scipy"
+  ],
+  "lessons": [],
+  "labs": []
+ },
+ "embedded": {
+  "name": "Embedded firmware and real-time systems",
+  "area": "impl",
+  "keywords": [
+   "embedded",
+   "firmware",
+   "rtos",
+   "dsp processor",
+   "ceva",
+   "hexagon",
+   "arm",
+   "cortex",
+   "interrupt",
+   "dma",
+   "cache",
+   "real-time",
+   "bare metal",
+   "linux kernel"
+  ],
+  "lessons": [
+   {
+    "title": "DSP on Embedded Systems",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m12-l1-slides.html"
+   }
+  ],
+  "labs": []
+ },
+ "system_design": {
+  "name": "System design",
+  "area": "design",
+  "keywords": [
+   "system design",
+   "architecture",
+   "sdr",
+   "radar",
+   "gnss",
+   "gps",
+   "o-ran",
+   "baseband",
+   "modem",
+   "receiver chain",
+   "transmitter",
+   "vlc",
+   "visible light"
+  ],
+  "lessons": [
+   {
+    "title": "Putting It All Together — End-to-End Wireless System",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m12-l1-slides.html"
+   },
+   {
+    "title": "DSP in Communications",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m12-l3-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Project: Design a Wireless Link",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m12-lab-slides.html"
+   }
+  ]
+ },
+ "ml_wireless": {
+  "name": "Machine learning for signal processing",
+  "area": "math",
+  "keywords": [
+   "machine learning",
+   "deep learning",
+   "neural network",
+   "ai",
+   "pytorch",
+   "tensorflow",
+   "ml"
+  ],
+  "lessons": [
+   {
+    "title": "Machine Learning Meets DSP",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m12-l4-slides.html"
+   },
+   {
+    "title": "Machine Learning 101 (course)",
+    "url": "https://khutwa101.com/courses/ml101/index.html"
+   }
+  ],
+  "labs": []
+ },
+ "behavioral": {
+  "name": "Behavioral and career",
+  "area": "behavioral",
+  "keywords": [],
+  "lessons": [
+   {
+    "title": "Career Paths in Wireless",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m12-l3-slides.html"
+   }
+  ],
+  "labs": []
+ },
+ "protocol_stack": {
+  "name": "Protocol stack L2/L3 (MAC, RLC, PDCP, RRC, NAS)",
+  "area": "wireless",
+  "keywords": [
+   "protocol stack",
+   "mac",
+   "rlc",
+   "pdcp",
+   "rrc",
+   "nas",
+   "harq",
+   "scheduler",
+   "layer 2",
+   "layer 3",
+   "volte",
+   "ims",
+   "pcap",
+   "wireshark",
+   "log analysis",
+   "بروتوكول"
+  ],
+  "lessons": [
+   {
+    "title": "Cellular — From 2G to 4G LTE",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-l2-slides.html"
+   },
+   {
+    "title": "5G NR — What’s New",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-l3-slides.html"
+   },
+   {
+    "title": "WiFi (802.11) — Architecture and Generations",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-l1-slides.html"
+   },
+   {
+    "title": "Bluetooth, Zigbee and LoRa",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-l4-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Decode a WiFi Frame",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-lab-slides.html"
+   },
+   {
+    "title": "Decode a WiFi (802.11) frame",
+    "url": "https://khutwa101.com/courses/wrl101/demos/wifi-frame.html"
+   }
+  ]
+ },
+ "oran_vran": {
+  "name": "O-RAN, vRAN and base-station software",
+  "area": "wireless",
+  "keywords": [
+   "o-ran",
+   "oran",
+   "fronthaul",
+   "7.2x",
+   "ecpri",
+   "vran",
+   "du",
+   "cu",
+   "ru",
+   "aerial",
+   "cuda",
+   "dpdk",
+   "small cell",
+   "ric",
+   "cloud-native",
+   "شبكة الراديو"
+  ],
+  "lessons": [
+   {
+    "title": "Cellular — From 2G to 4G LTE",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-l2-slides.html"
+   },
+   {
+    "title": "5G NR — What’s New",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-l3-slides.html"
+   },
+   {
+    "title": "OFDM — The Foundation of Modern Wireless",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m10-l2-slides.html"
+   },
+   {
+    "title": "FDMA, TDMA, CDMA",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m10-l1-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Visualize Channel Sharing",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m10-lab-slides.html"
+   },
+   {
+    "title": "OFDM signal generator",
+    "url": "https://khutwa101.com/courses/wrl101/demos/ofdm-generator.html"
+   },
+   {
+    "title": "Project: Design a Wireless Link",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m12-lab-slides.html"
+   }
+  ]
+ },
+ "short_range": {
+  "name": "Bluetooth, UWB and ranging",
+  "area": "wireless",
+  "keywords": [
+   "bluetooth",
+   "ble",
+   "le audio",
+   "lc3",
+   "auracast",
+   "channel sounding",
+   "uwb",
+   "802.15.4z",
+   "ranging",
+   "time of flight",
+   "nfc",
+   "بلوتوث"
+  ],
+  "lessons": [
+   {
+    "title": "WiFi (802.11) — Architecture and Generations",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-l1-slides.html"
+   },
+   {
+    "title": "Bluetooth, Zigbee and LoRa",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-l4-slides.html"
+   },
+   {
+    "title": "ASK, FSK, PSK — Keying a Carrier",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m5-l2-slides.html"
+   },
+   {
+    "title": "Constellation Diagrams",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m5-l3-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Decode a WiFi Frame",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-lab-slides.html"
+   },
+   {
+    "title": "Decode a WiFi (802.11) frame",
+    "url": "https://khutwa101.com/courses/wrl101/demos/wifi-frame.html"
+   },
+   {
+    "title": "Lab: Explore Constellation Diagrams",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m5-lab-slides.html"
+   }
+  ]
+ },
+ "future_6g": {
+  "name": "5G-Advanced and 6G research directions",
+  "area": "wireless",
+  "keywords": [
+   "6g",
+   "5g-advanced",
+   "rel-18",
+   "rel-19",
+   "rel-20",
+   "isac",
+   "ris",
+   "sub-thz",
+   "full duplex",
+   "xl-mimo",
+   "ai-native",
+   "الجيل السادس"
+  ],
+  "lessons": [
+   {
+    "title": "MIMO Basics",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m10-l3-slides.html"
+   },
+   {
+    "title": "Antenna Arrays and Beamforming",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m7-l4-slides.html"
+   },
+   {
+    "title": "Linear Algebra 101 (course)",
+    "url": "https://khutwa101.com/courses/la101/index.html"
+   },
+   {
+    "title": "Cellular — From 2G to 4G LTE",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m11-l2-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Antenna patterns and phased-array beamforming",
+    "url": "https://khutwa101.com/courses/wrl101/demos/antenna-array.html"
+   }
+  ]
+ },
+ "ran_optimization": {
+  "name": "RAN planning, optimization and KPIs",
+  "area": "wireless",
+  "keywords": [
+   "drive test",
+   "kpi",
+   "rf planning",
+   "network optimization",
+   "atoll",
+   "tems",
+   "nemo",
+   "ibwave",
+   "das",
+   "coverage",
+   "interference",
+   "rsrp",
+   "sinr",
+   "تحسين الشبكة"
+  ],
+  "lessons": [
+   {
+    "title": "Thermal Noise and SNR",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-l1-slides.html"
+   },
+   {
+    "title": "Sources of Interference",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-l3-slides.html"
+   },
+   {
+    "title": "Link Budget Analysis",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-l4-slides.html"
+   },
+   {
+    "title": "Thinking in Decibels",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m2-l4-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Build a Link Budget",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-lab-slides.html"
+   },
+   {
+    "title": "Link budget & path-loss explorer",
+    "url": "https://khutwa101.com/courses/wrl101/demos/link-budget.html"
+   },
+   {
+    "title": "Lab: Simulate Signal Propagation",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m8-lab-slides.html"
+   }
+  ]
+ },
+ "satcom_ntn": {
+  "name": "Satellite communications and NTN",
+  "area": "wireless",
+  "keywords": [
+   "satellite",
+   "satcom",
+   "ntn",
+   "leo",
+   "geo",
+   "dvb-s2x",
+   "doppler pre-compensation",
+   "ka band",
+   "ku band",
+   "acm",
+   "user terminal",
+   "gateway",
+   "أقمار صناعية"
+  ],
+  "lessons": [
+   {
+    "title": "Thermal Noise and SNR",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-l1-slides.html"
+   },
+   {
+    "title": "Sources of Interference",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-l3-slides.html"
+   },
+   {
+    "title": "Link Budget Analysis",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-l4-slides.html"
+   },
+   {
+    "title": "Thinking in Decibels",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m2-l4-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Build a Link Budget",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-lab-slides.html"
+   },
+   {
+    "title": "Link budget & path-loss explorer",
+    "url": "https://khutwa101.com/courses/wrl101/demos/link-budget.html"
+   },
+   {
+    "title": "Lab: Simulate Signal Propagation",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m8-lab-slides.html"
+   }
+  ]
+ },
+ "radar": {
+  "name": "Radar signal processing",
+  "area": "dsp",
+  "keywords": [
+   "radar",
+   "fmcw",
+   "range-doppler",
+   "cfar",
+   "mti",
+   "stap",
+   "sar",
+   "clutter",
+   "ambiguity function",
+   "pulse compression",
+   "target tracking",
+   "mimo radar",
+   "رادار"
+  ],
+  "lessons": [
+   {
+    "title": "Auto-correlation & Cross-correlation",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-l1-slides.html"
+   },
+   {
+    "title": "Signal Detection in Noise",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-l2-slides.html"
+   },
+   {
+    "title": "Matched Filtering",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-l3-slides.html"
+   },
+   {
+    "title": "DFT Definition and Interpretation",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m5-l2-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Detect a Signal in Noise",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-lab-slides.html"
+   },
+   {
+    "title": "Detect a signal in noise",
+    "url": "https://khutwa101.com/courses/dsp101/demos/detection.html"
+   },
+   {
+    "title": "Lab: Compute the DFT of Simple Signals",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m5-lab-slides.html"
+   }
+  ]
+ },
+ "ew_sigint_df": {
+  "name": "EW, SIGINT and direction finding",
+  "area": "dsp",
+  "keywords": [
+   "electronic warfare",
+   "ew",
+   "sigint",
+   "elint",
+   "direction finding",
+   "aoa",
+   "tdoa",
+   "geolocation",
+   "music",
+   "esprit",
+   "jamming",
+   "anti-jam",
+   "spoofing",
+   "تحديد الاتجاه"
+  ],
+  "lessons": [
+   {
+    "title": "Auto-correlation & Cross-correlation",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-l1-slides.html"
+   },
+   {
+    "title": "Signal Detection in Noise",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-l2-slides.html"
+   },
+   {
+    "title": "Matched Filtering",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-l3-slides.html"
+   },
+   {
+    "title": "MIMO Basics",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m10-l3-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Detect a Signal in Noise",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-lab-slides.html"
+   },
+   {
+    "title": "Detect a signal in noise",
+    "url": "https://khutwa101.com/courses/dsp101/demos/detection.html"
+   },
+   {
+    "title": "Antenna patterns and phased-array beamforming",
+    "url": "https://khutwa101.com/courses/wrl101/demos/antenna-array.html"
+   }
+  ]
+ },
+ "gnss_nav": {
+  "name": "GNSS, positioning and navigation",
+  "area": "dsp",
+  "keywords": [
+   "gnss",
+   "gps",
+   "galileo",
+   "beidou",
+   "l1",
+   "l5",
+   "acquisition",
+   "tracking loop",
+   "dll",
+   "rtk",
+   "ppp",
+   "ins",
+   "imu",
+   "kalman filter",
+   "ekf",
+   "sensor fusion",
+   "ملاحة"
+  ],
+  "lessons": [
+   {
+    "title": "Auto-correlation & Cross-correlation",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-l1-slides.html"
+   },
+   {
+    "title": "Signal Detection in Noise",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-l2-slides.html"
+   },
+   {
+    "title": "Matched Filtering",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-l3-slides.html"
+   },
+   {
+    "title": "Statistics 101 (course)",
+    "url": "https://khutwa101.com/courses/stat101/index.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Detect a Signal in Noise",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m10-lab-slides.html"
+   },
+   {
+    "title": "Detect a signal in noise",
+    "url": "https://khutwa101.com/courses/dsp101/demos/detection.html"
+   }
+  ]
+ },
+ "audio_speech": {
+  "name": "Audio, speech and acoustic DSP",
+  "area": "dsp",
+  "keywords": [
+   "audio",
+   "speech",
+   "acoustic echo cancellation",
+   "aec",
+   "noise suppression",
+   "microphone array",
+   "beamforming",
+   "codec",
+   "spatial audio",
+   "anc",
+   "loudness",
+   "صوت"
+  ],
+  "lessons": [
+   {
+    "title": "What is an FIR Filter?",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m7-l1-slides.html"
+   },
+   {
+    "title": "Windowed-Sinc Method",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m7-l2-slides.html"
+   },
+   {
+    "title": "Linear Phase Property",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m7-l4-slides.html"
+   },
+   {
+    "title": "Butterworth, Chebyshev & Elliptic",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m8-l2-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Design and Apply FIR Filters",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m7-lab-slides.html"
+   },
+   {
+    "title": "Lab: Compare FIR and IIR Filters",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m8-lab-slides.html"
+   },
+   {
+    "title": "FIR / IIR filter designer",
+    "url": "https://khutwa101.com/courses/dsp101/demos/filter-designer.html"
+   }
+  ]
+ },
+ "biomed_sensor": {
+  "name": "Sensor and biomedical signal processing",
+  "area": "dsp",
+  "keywords": [
+   "ecg",
+   "ppg",
+   "eeg",
+   "biomedical",
+   "vital signs",
+   "motion artifact",
+   "imu",
+   "sensor",
+   "spectral sensor",
+   "إشارات حيوية"
+  ],
+  "lessons": [
+   {
+    "title": "What is an FIR Filter?",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m7-l1-slides.html"
+   },
+   {
+    "title": "Windowed-Sinc Method",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m7-l2-slides.html"
+   },
+   {
+    "title": "Linear Phase Property",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m7-l4-slides.html"
+   },
+   {
+    "title": "Butterworth, Chebyshev & Elliptic",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m8-l2-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Design and Apply FIR Filters",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m7-lab-slides.html"
+   },
+   {
+    "title": "Lab: Compare FIR and IIR Filters",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m8-lab-slides.html"
+   },
+   {
+    "title": "FIR / IIR filter designer",
+    "url": "https://khutwa101.com/courses/dsp101/demos/filter-designer.html"
+   }
+  ]
+ },
+ "fpga_asic": {
+  "name": "FPGA / ASIC DSP design and verification",
+  "area": "impl",
+  "keywords": [
+   "fpga",
+   "asic",
+   "rtl",
+   "verilog",
+   "systemverilog",
+   "vhdl",
+   "uvm",
+   "hls",
+   "cdc",
+   "sta",
+   "timing closure",
+   "rfsoc",
+   "vivado",
+   "pipelining",
+   "تصميم رقمي"
+  ],
+  "lessons": [
+   {
+    "title": "Quantization & Bit Depth",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m2-l3-slides.html"
+   },
+   {
+    "title": "DSP on Embedded Systems",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m12-l1-slides.html"
+   },
+   {
+    "title": "Decimation (Downsampling)",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m11-l1-slides.html"
+   },
+   {
+    "title": "Interpolation (Upsampling)",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m11-l2-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Resample Audio",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m11-lab-slides.html"
+   },
+   {
+    "title": "Resample audio",
+    "url": "https://khutwa101.com/courses/dsp101/demos/resample.html"
+   },
+   {
+    "title": "Lab: Design and Apply FIR Filters",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m7-lab-slides.html"
+   }
+  ]
+ },
+ "dsp_performance": {
+  "name": "DSP performance optimization (SIMD, GPU, multicore)",
+  "area": "impl",
+  "keywords": [
+   "simd",
+   "neon",
+   "avx",
+   "vectorization",
+   "cuda",
+   "gpu",
+   "cache",
+   "profiling",
+   "latency",
+   "throughput",
+   "multicore",
+   "memory bandwidth"
+  ],
+  "lessons": [
+   {
+    "title": "Quantization & Bit Depth",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m2-l3-slides.html"
+   },
+   {
+    "title": "DSP on Embedded Systems",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m12-l1-slides.html"
+   },
+   {
+    "title": "DSP on Embedded Systems",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m12-l1-slides.html"
+   },
+   {
+    "title": "DFT Definition and Interpretation",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m5-l2-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Compute the DFT of Simple Signals",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m5-lab-slides.html"
+   },
+   {
+    "title": "DFT / FFT explorer",
+    "url": "https://khutwa101.com/courses/dsp101/demos/dft-explorer.html"
+   }
+  ]
+ },
+ "sdr": {
+  "name": "Software-defined radio and prototyping",
+  "area": "impl",
+  "keywords": [
+   "sdr",
+   "software defined radio",
+   "usrp",
+   "uhd",
+   "gnu radio",
+   "rfsoc",
+   "rapid prototyping",
+   "over-the-air",
+   "راديو برمجي"
+  ],
+  "lessons": [
+   {
+    "title": "Putting It All Together — End-to-End Wireless System",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m12-l1-slides.html"
+   },
+   {
+    "title": "DSP in Communications",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m12-l3-slides.html"
+   },
+   {
+    "title": "The Sampling Theorem",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m2-l1-slides.html"
+   },
+   {
+    "title": "Aliasing",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m2-l2-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Project: Design a Wireless Link",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m12-lab-slides.html"
+   },
+   {
+    "title": "Lab: Hear and See Aliasing",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m2-lab-slides.html"
+   },
+   {
+    "title": "Sampling & aliasing playground",
+    "url": "https://khutwa101.com/courses/dsp101/demos/sampling-aliasing.html"
+   }
+  ]
+ },
+ "automotive_comms": {
+  "name": "Automotive embedded communications",
+  "area": "impl",
+  "keywords": [
+   "autosar",
+   "can",
+   "can-fd",
+   "lin",
+   "automotive ethernet",
+   "some/ip",
+   "v2x",
+   "c-v2x",
+   "iso 26262",
+   "aspice",
+   "mcal",
+   "misra c",
+   "سيارات"
+  ],
+  "lessons": [
+   {
+    "title": "DSP on Embedded Systems",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m12-l1-slides.html"
+   }
+  ],
+  "labs": []
+ },
+ "rf_test": {
+  "name": "RF measurement, test and validation",
+  "area": "rf",
+  "keywords": [
+   "spectrum analyzer",
+   "signal analyzer",
+   "vna",
+   "signal generator",
+   "evm",
+   "aclr",
+   "call box",
+   "channel emulator",
+   "test automation",
+   "conformance",
+   "ota",
+   "silicon bring-up",
+   "characterization",
+   "قياس"
+  ],
+  "lessons": [
+   {
+    "title": "Sources of Interference (partial)",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-l3-slides.html"
+   },
+   {
+    "title": "Power Spectral Density",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m9-l1-slides.html"
+   },
+   {
+    "title": "Periodogram & Welch's Method",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m9-l2-slides.html"
+   },
+   {
+    "title": "Spectrogram",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m9-l3-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Generate Spectrograms",
+    "url": "https://khutwa101.com/courses/dsp101/lessons/m9-lab-slides.html"
+   },
+   {
+    "title": "Spectrum analyzer",
+    "url": "https://khutwa101.com/courses/dsp101/demos/spectrum-analyzer.html"
+   },
+   {
+    "title": "Lab: Explore Constellation Diagrams",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m5-lab-slides.html"
+   }
+  ]
+ },
+ "rfic_design": {
+  "name": "RF and analog circuit design",
+  "area": "rf",
+  "keywords": [
+   "rfic",
+   "mmic",
+   "lna",
+   "pa design",
+   "mixer",
+   "vco",
+   "frequency synthesizer",
+   "matching network",
+   "s-parameters",
+   "load-pull",
+   "cadence virtuoso",
+   "ads",
+   "emx",
+   "hfss",
+   "تصميم دوائر"
+  ],
+  "lessons": [
+   {
+    "title": "Sources of Interference (partial)",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-l3-slides.html"
+   },
+   {
+    "title": "How Antennas Radiate and Receive",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m7-l1-slides.html"
+   },
+   {
+    "title": "Antenna Parameters",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m7-l2-slides.html"
+   },
+   {
+    "title": "Common Antenna Types",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m7-l3-slides.html"
+   }
+  ],
+  "labs": [
+   {
+    "title": "Lab: Visualize Radiation Patterns",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m7-lab-slides.html"
+   },
+   {
+    "title": "Lab: Build a Link Budget",
+    "url": "https://khutwa101.com/courses/wrl101/lessons/m9-lab-slides.html"
+   },
+   {
+    "title": "Link budget & path-loss explorer",
+    "url": "https://khutwa101.com/courses/wrl101/demos/link-budget.html"
+   }
+  ]
+ }
+}

@@ -1,0 +1,171 @@
+/* Local add-on: the AI interviewer (review, follow-up, chat). Uses the app's tokens (app.css). */
+html[data-local] .beta-fb,html[data-local] .share{display:none}   /* they report to khutwa101.com */
+.lc-setup{display:grid;gap:6px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;background:var(--surface)}
+.lc-fine{font-size:13px;color:var(--muted);margin:0}
+.lc-why{font-style:italic}
+.lc-review pre{font:13px/1.45 'JetBrains Mono',ui-monospace,Menlo,monospace;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:auto;max-height:320px;white-space:pre-wrap;margin:6px 0}
+.lc-review{display:grid;gap:8px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);border-inline-start:4px solid var(--amber);background:var(--surface)}
+.lc-review h3{margin:0;font-size:17px}
+.lc-review p{margin:0}
+.lc-review code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.92em}
+.lc-mistakes ul{margin:4px 0 0;padding-inline-start:20px}
+.lc-mistakes b,.lc-follow b{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--amber-text)}
+.lc-wait{display:flex;gap:10px;align-items:center;color:var(--muted)}
+.lc-err{color:var(--bad)}
+.lc-chat{display:grid;gap:8px}
+.lc-msg{padding:8px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+.lc-msg.user{background:transparent;border-style:dashed}
+.lc-msg>b{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.lc-put{justify-self:start;margin-bottom:4px}
+.lc-ask{display:grid;gap:8px}
+/* Local layout: a wide whiteboard and code pad, and the question bank behind a button */
+@media(min-width:901px){
+  .room.lc-wide{grid-template-columns:minmax(240px,.42fr) minmax(0,1.58fr);max-width:1760px}
+  .room.lc-wide .call{min-height:clamp(320px,48vh,520px)}
+  /* the board is as tall as .56 of its width: keep its tools and all of it in one window */
+  .room.lc-wide .wb-stage{max-width:max(560px,calc((100vh - 330px)/.56));margin-inline:auto}
+}
+.room.lc-wide #wbSrc{min-height:clamp(300px,calc(100vh - 310px),720px)}
+.room.lc-wide .wb-out{max-height:480px}
+.wb-tabs{scroll-margin-top:8px}   /* on top of the page's own scroll-padding for the sticky header */
+/* the three ways to answer are the main choice on the card: make them easy to see and to hit */
+html[data-local] .wb-tabs [role=tab]{min-height:42px;padding:6px 20px;font-size:16px}
+html[data-local] .wb-tabs [role=tab]:not([aria-selected=true]):hover{border-color:var(--amber)}
+/* feedback: the score, the points, the lessons and the next button each get room */
+html[data-local] #feedback:not([hidden]){display:grid;gap:14px}
+html[data-local] #feedback>button{justify-self:start}
+.room.lc-wide.lc-fb #wbSrc{min-height:0}
+/* dark theme: the open tab and the ink pen were navy on navy */
+:root[data-theme=dark] .wb-tabs [aria-selected=true]{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+:root[data-theme=dark] .wb-pen{box-shadow:0 0 0 1px var(--muted)}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .wb-tabs [aria-selected=true]{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+  :root:not([data-theme=light]) .wb-pen{box-shadow:0 0 0 1px var(--muted)}
+}
+.lc-bank-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-block:4px 8px}
+.lc-bank-hint{color:var(--muted);margin:0}
+#bankToggle{font-weight:600}
+#bankToggle[aria-expanded=true]{font-weight:400}
+/* Drop-down menus: still the browser's own <select> (keyboard, phone pickers and screen readers work
+   as before), drawn like the app's other fields, with one arrow on the side the language reads to. */
+html[data-local] select:not([multiple]):not([size]){-webkit-appearance:none;appearance:none;cursor:pointer;
+  border-radius:10px;padding-inline:12px 36px;line-height:1.3;text-overflow:ellipsis;font-weight:500;
+  background-color:var(--paper);background-repeat:no-repeat;background-size:6px 6px,6px 6px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 20px) calc(50% + 1px),calc(100% - 14px) calc(50% + 1px);
+  transition:border-color .12s,box-shadow .12s}
+html[dir=rtl][data-local] select:not([multiple]):not([size]){background-position:14px calc(50% + 1px),20px calc(50% + 1px)}
+html[data-local] select:not(:disabled):hover{border-color:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 22%,transparent)}
+html[data-local] select:focus-visible{border-color:var(--focus)}
+html[data-local] select:disabled{cursor:not-allowed;opacity:.55;background-color:var(--surface)}
+html[data-local] select option,html[data-local] select optgroup{background:var(--paper);color:var(--text);font-weight:400}
+html[data-local] .wb-bar select{padding-inline:10px 32px;max-width:100%}
+/* The interviewer's words are English on the Arabic pages too: each paragraph reads in its own
+   direction (as the question text does), and code is always left to right. */
+html[dir=rtl] .lc-review :is(p,li,h3),html[dir=rtl] .lc-msg>b,html[dir=rtl] #lcMsg,html[dir=rtl] .lc-setup :is(p,span){unicode-bidi:plaintext;text-align:start}
+.lc-review pre{direction:ltr;text-align:left;unicode-bidi:isolate}
+/* Phones: the three tabs share one row, and the "Also: your whiteboard" note keeps a row of its own,
+   so the board does not jump down under the finger when the note appears at the first stroke. */
+@media(max-width:520px){
+  html[data-local] .wb-tabs [role=tab]{flex:1 1 auto;padding:6px 10px;font-size:15px}
+  html[data-local] .wb-attached{flex-basis:100%;min-height:1.4em;margin:0;text-align:end}
+}
+/* Practice exercises (local/exercises.js): a diagram phase and a code phase per question */
+.lc-ex{display:grid;gap:10px;margin:10px 0 14px;padding:14px 16px;border:1px solid var(--line);border-inline-start:4px solid var(--amber);border-radius:14px;background:var(--surface)}
+.lc-ex-head{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.lc-ex-head h3{margin:0;font-size:16px}
+.lc-ex-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.lc-ex-tabs [role=tab]{min-height:36px;padding:4px 14px;border-radius:99px;font-size:14px;font-weight:600}
+.lc-ex-tabs [aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lc-ex-tabs [aria-selected=true]{background:var(--amber);color:var(--ink);border-color:var(--amber)}}
+.lc-ex-body{display:grid;gap:10px}
+.lc-ex-mode{justify-self:start;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--amber-text);border:1px solid currentColor;border-radius:99px;padding:2px 10px}
+.lc-ex-task{margin:0;font-size:15px;line-height:1.5}
+.lc-ex-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lc-ex-row button{min-height:36px;padding:4px 14px;font-size:14px}
+.lc-ex-row .primary-ish{border-color:var(--amber);font-weight:600}
+.lc-ex-svg,.lc-ex-plot{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+.lc-ex-svg{background-image:linear-gradient(#eef2f7 1px,transparent 1px),linear-gradient(90deg,#eef2f7 1px,transparent 1px);background-size:24px 24px}
+.lc-ex-block{fill:#fffdf7;stroke:#0f1b2d;stroke-width:3}
+.lc-ex-label{fill:#0f1b2d;text-anchor:middle;dominant-baseline:central;font-family:system-ui,sans-serif;font-weight:600}
+.lc-ex-link{stroke:#0f1b2d;stroke-width:3}
+.lc-ex-arrow{fill:#0f1b2d}
+.lc-ex-grid{stroke:#e4e1da}
+.lc-ex-tick{font:12px system-ui,sans-serif;fill:#555}
+.lc-ex-title{font:600 14px system-ui,sans-serif;fill:#111}
+.lc-ex-fig{display:grid;gap:8px}
+.lc-ex-note,.lc-ex-fine{margin:0;font-size:13px;color:var(--muted)}
+.lc-ex-tests ul,.lc-ex-key ul{margin:4px 0 0;padding-inline-start:20px}
+.lc-ex-tests li.pass{color:var(--good,#2f6b55)} .lc-ex-tests li.fail{color:var(--bad,#c0392b)}
+.lc-ex-ok{margin:0;font-weight:700;color:var(--good,#2f6b55)} .lc-ex-bad{margin:0;font-weight:700;color:var(--bad,#c0392b)}
+.lc-ex-key{display:grid;gap:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.lc-ex-key h4{margin:6px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--amber-text)}
+.lc-ex-key li{margin:3px 0} .lc-ex-key i{color:var(--muted)}
+.lc-ex-code{font:13px/1.45 'JetBrains Mono',ui-monospace,Menlo,monospace;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:auto;max-height:360px;white-space:pre;margin:0;text-align:left}
+/* Questions asked first (local/pick.js) */
+.lc-forced{display:grid;gap:8px;margin:10px 0;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;background:var(--surface)}
+.lc-forced-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lc-forced-list li{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:14px}
+.lc-forced-list li span{flex:1;min-width:0}
+.lc-forced-list button{min-height:34px;min-width:34px;padding:0 10px;font-size:18px;line-height:1}
+.lc-forced select{max-width:100%}
+.lc-askme{justify-self:start;min-height:34px;padding:4px 12px;font-size:14px;margin-top:6px}
+.lc-askme[aria-pressed=true]{border-color:var(--amber);color:var(--amber-text);font-weight:600}
+/* Chat with the interviewer, and smoother tabs (local/chat.js) */
+.lc-cx{display:grid;gap:10px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px}
+.lc-cx-log{display:flex;flex-direction:column;gap:10px;max-height:min(52vh,520px);min-height:160px;overflow-y:auto;padding:4px 2px;scroll-behavior:smooth;overscroll-behavior:contain}
+.lc-cx-msg{max-width:min(85%,680px);padding:9px 13px;border-radius:16px;line-height:1.5;animation:lcPop .18s ease-out}
+.lc-cx-msg b{display:block;font-size:12px;font-weight:600;opacity:.7;margin-bottom:2px}
+.lc-cx-msg p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.lc-cx-msg.ai{align-self:flex-start;background:var(--paper);border:1px solid var(--line);border-start-start-radius:6px}
+.lc-cx-msg.me{align-self:flex-end;background:var(--ink);color:var(--paper);border-start-end-radius:6px}
+:root[data-theme=dark] .lc-cx-msg.me{background:var(--amber);color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lc-cx-msg.me{background:var(--amber);color:var(--ink)}}
+.lc-cx-msg.typing{padding:12px 16px}
+.lc-cx-box{display:flex;gap:8px;align-items:flex-end}
+.lc-cx-box textarea{flex:1;min-height:52px;max-height:40vh;resize:vertical;margin:0}
+.lc-cx-send{min-height:44px;padding:0 18px;font-weight:600}
+.lc-cx.lc-cx-closed .lc-cx-box{display:none}
+@keyframes lcPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes lcIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.lc-in{animation:lcIn .2s ease-out}
+.wb-tabs [role=tab]{position:relative;transition:background-color .15s,color .15s,border-color .15s}
+.wb-tabs [role=tab][data-has]::after{content:"";position:absolute;top:6px;inset-inline-end:8px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.wb-tabs [role=tab][aria-selected=true][data-has]::after{background:currentColor;opacity:.7}
+@media (prefers-reduced-motion:reduce){.lc-in,.lc-cx-msg{animation:none}.lc-cx-log{scroll-behavior:auto}}
+
+/* The AI's layer on the whiteboard (local/agent.js) */
+.lc-ai-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.4rem .7rem;margin:0 0 .5rem;border:1px dashed #7c3aed;border-radius:10px;background:color-mix(in srgb,#7c3aed 7%,transparent);font-size:.9rem}
+.lc-ai-bar[hidden]{display:none}
+.lc-ai-bar b{font-weight:600}
+.lc-ai-bar .lc-ai-n{opacity:.7}
+.lc-ai-bar button{padding:.2rem .6rem;font-size:.85rem}
+.lc-ai-bar button[hidden]{display:none}
+.lc-ai-dot{width:.6rem;height:.6rem;border-radius:50%;background:#7c3aed}
+
+/* Your own AI (local/byok.js) */
+.lc-byok{margin:.8rem 0;padding:.7rem .9rem;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:12px}
+.lc-byok summary{cursor:pointer;font-weight:600}
+.lc-byok-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.5rem;margin:.6rem 0}
+.lc-byok-pick button{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;padding:.55rem .7rem;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);background:transparent;color:inherit;text-align:start;cursor:pointer}
+.lc-byok-pick button span{font-size:.8rem;opacity:.75}
+.lc-byok-pick button[aria-checked=true]{border-color:#b97708;box-shadow:0 0 0 2px color-mix(in srgb,#b97708 35%,transparent)}
+.lc-byok-row{display:flex;align-items:center;gap:.6rem;margin:.5rem 0;flex-wrap:wrap}
+.lc-byok-row span{min-width:5rem}
+.lc-byok-row input,.lc-byok-row select{flex:1;min-width:12rem}
+.lc-byok-note{min-height:1.2em;font-size:.85rem;margin:.3rem 0 0}
+.lc-byok-note.bad{color:#c0392b}
+.lc-byok summary b{margin-inline-start:.3em}
+.lc-or-status.bad{color:#c0392b}
+
+/* debugging case (local/exercises.js, phase 3) */
+.lc-dbg-pick{display:flex;flex-direction:column;gap:.35em;margin:.6em 0}
+.lc-dbg-pick h4,.lc-dbg-log h4{margin:.4em 0 .2em}
+.lc-dbg-btn{display:flex;justify-content:space-between;gap:1em;text-align:start;width:100%}
+.lc-dbg-btn small{opacity:.7;white-space:nowrap}
+.lc-dbg-log ol{margin:.3em 0;padding-inline-start:1.4em}
+.lc-dbg-log li{margin:.35em 0}
+.lc-dbg-log li span{display:block;margin-top:.15em}
+.lc-dbg-log li small{opacity:.7}
+.lc-ex-key li.lc-dbg-key em{color:#2f8f5b}
+.lc-ex-key li.lc-dbg-waste em{color:#a86f10}

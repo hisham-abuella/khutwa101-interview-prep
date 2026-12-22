@@ -1,0 +1,1522 @@
+[
+ {
+  "id": "rep-001",
+  "topic": "mimo",
+  "level": null,
+  "q": "How would you detect symbols in a MIMO-OFDM receiver? (detection questions for MIMO-OFDM)",
+  "src": "Glassdoor",
+  "date": "2014-02-26"
+ },
+ {
+  "id": "rep-002",
+  "topic": "probability",
+  "level": null,
+  "q": "Compare MMSE and maximum-likelihood estimation/detection: which is better, which is optimal, and how does each behave at high vs. low SNR?",
+  "src": "Glassdoor",
+  "date": "2014-02-26"
+ },
+ {
+  "id": "rep-003",
+  "topic": "fixed_point",
+  "level": null,
+  "q": "Several questions on fixed-point implementation of DSP algorithms.",
+  "src": "Glassdoor",
+  "date": "2014-02-26"
+ },
+ {
+  "id": "rep-004",
+  "topic": "ofdm",
+  "level": null,
+  "q": "Questions on OFDM, FFT-based DSP, and C++.",
+  "src": "Glassdoor",
+  "date": null
+ },
+ {
+  "id": "rep-005",
+  "topic": "mimo",
+  "level": null,
+  "q": "Questions covering OFDM, estimation, quantization, zero-forcing equalization and MIMO.",
+  "src": "Glassdoor",
+  "date": "2023-01"
+ },
+ {
+  "id": "rep-006",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "Explain the initial access procedure and the downlink/uplink physical channels in an OFDM-based cellular system.",
+  "src": "Glassdoor",
+  "date": "2018-02"
+ },
+ {
+  "id": "rep-007",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "Give a high-level overview of a 4G (LTE) system, then go deep into how dynamic spectrum sharing (DSS) works.",
+  "src": "Glassdoor",
+  "date": null
+ },
+ {
+  "id": "rep-008",
+  "topic": "modulation",
+  "level": null,
+  "q": "Questions on the FFT vs. the DFT, modulation, QAM and bit error rate.",
+  "src": "Glassdoor",
+  "date": null
+ },
+ {
+  "id": "rep-009",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Walk me through your projects.",
+  "src": "Glassdoor",
+  "date": null
+ },
+ {
+  "id": "rep-010",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "A chip can only generate uniformly distributed random numbers; how would you build a Gaussian random number generator from it?",
+  "src": "Glassdoor",
+  "date": null
+ },
+ {
+  "id": "rep-011",
+  "topic": "lti_systems",
+  "level": null,
+  "q": "Fundamentals questions on statistics, signal processing and communications (not tied to a specific standard).",
+  "src": "Glassdoor",
+  "date": null
+ },
+ {
+  "id": "rep-012",
+  "topic": "lti_systems",
+  "level": null,
+  "q": "Write the Fourier transform equation and explain convolution; also OS questions on threads and data structures.",
+  "src": "Glassdoor",
+  "date": "2021-01-29"
+ },
+ {
+  "id": "rep-013",
+  "topic": "embedded",
+  "level": null,
+  "q": "A C coding question plus questions about embedded projects on the resume.",
+  "src": "Glassdoor",
+  "date": "2025-10-23"
+ },
+ {
+  "id": "rep-014",
+  "topic": "embedded",
+  "level": null,
+  "q": "Write a short program using assembly instructions.",
+  "src": "Glassdoor",
+  "date": "2012-04-29"
+ },
+ {
+  "id": "rep-015",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Puzzle questions.",
+  "src": "Glassdoor",
+  "date": "2012-04-29"
+ },
+ {
+  "id": "rep-016",
+  "topic": "ofdm",
+  "level": "entry-level",
+  "q": "What is CDMA and why use it? Contrast GSM, CDMA and OFDM.",
+  "src": "Glassdoor",
+  "date": "2011-03-23"
+ },
+ {
+  "id": "rep-017",
+  "topic": "propagation",
+  "level": "entry-level",
+  "q": "How do fading and multipath propagation differ, and how do they affect symbol rate and inter-symbol interference in OFDM?",
+  "src": "Glassdoor",
+  "date": "2011-03-23"
+ },
+ {
+  "id": "rep-018",
+  "topic": "propagation",
+  "level": "entry-level",
+  "q": "Would a mobile user see higher throughput moving at 5 mph or at 50 mph, and why?",
+  "src": "Glassdoor",
+  "date": "2011-03-23"
+ },
+ {
+  "id": "rep-019",
+  "topic": "lti_systems",
+  "level": null,
+  "q": "Topics covered: OFDM, modulation schemes, random processes, linear algebra and digital filter design.",
+  "src": "Glassdoor",
+  "date": "2026-09-20"
+ },
+ {
+  "id": "rep-020",
+  "topic": "ofdm",
+  "level": null,
+  "q": "Draw the block diagram of an OFDM transmitter/receiver.",
+  "src": "Glassdoor",
+  "date": "2024-10-14"
+ },
+ {
+  "id": "rep-021",
+  "topic": "probability",
+  "level": null,
+  "q": "X1 and X2 are independent, zero-mean, with variances sigma1^2 and sigma2^2. What is the variance of X1 + X2?",
+  "src": "Glassdoor",
+  "date": "2024-04-01"
+ },
+ {
+  "id": "rep-022",
+  "topic": "mimo",
+  "level": null,
+  "q": "Describe the mmWave channel. Why is its beamspace channel matrix sparse?",
+  "src": "Glassdoor",
+  "date": "2024-04-01"
+ },
+ {
+  "id": "rep-023",
+  "topic": "ofdm",
+  "level": null,
+  "q": "Describe the OFDM blocks, the cyclic prefix, OFDM's pros and cons, and what changes when subcarrier spacing changes.",
+  "src": "Glassdoor",
+  "date": "2012-07-04"
+ },
+ {
+  "id": "rep-024",
+  "topic": "mimo",
+  "level": null,
+  "q": "How does MIMO work, what kinds are there, and what are its capacity and power considerations?",
+  "src": "Glassdoor",
+  "date": "2012-07-04"
+ },
+ {
+  "id": "rep-025",
+  "topic": "wlan",
+  "level": null,
+  "q": "Two devices at the same location with similar hardware get different throughput. Walk through the OSI layers and list what could cause the difference.",
+  "src": "Glassdoor",
+  "date": "2012-07-04"
+ },
+ {
+  "id": "rep-026",
+  "topic": "ofdm",
+  "level": "staff",
+  "q": "Explain how a RAKE receiver works and how it combines multipath signals.",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-027",
+  "topic": "modulation",
+  "level": "staff",
+  "q": "Draw 16-QAM and 64-QAM constellations and explain the trade-off of moving to higher-order modulation.",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-028",
+  "topic": "ofdm",
+  "level": "staff",
+  "q": "How does OFDM achieve higher data rates than GSM, and what is the trade-off?",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-029",
+  "topic": "wlan",
+  "level": "staff",
+  "q": "How many non-overlapping channels are there in 802.11 (2.4 GHz), and which are they?",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-030",
+  "topic": "chest_eq",
+  "level": "staff",
+  "q": "What is equalization and how is it implemented?",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-031",
+  "topic": "ofdm",
+  "level": "staff",
+  "q": "How are OFDM subcarriers kept orthogonal, and what is the cyclic prefix for?",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-032",
+  "topic": "lte_nr",
+  "level": "staff",
+  "q": "What does an LTE phone do when it is first switched on?",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-033",
+  "topic": "mimo",
+  "level": "staff",
+  "q": "What does MIMO channel capacity depend on, and why are 4x4 or 8x8 MIMO not common in handsets?",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-034",
+  "topic": "mimo",
+  "level": "staff",
+  "q": "Rank SIMO, MISO and MIMO by capacity.",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-035",
+  "topic": "lte_nr",
+  "level": "staff",
+  "q": "Why is soft handoff not used in GSM and LTE?",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-036",
+  "topic": "lte_nr",
+  "level": "staff",
+  "q": "Explain FDD vs. TDD.",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-037",
+  "topic": "ofdm",
+  "level": "staff",
+  "q": "How do frequency-selective fading and multipath affect DSSS vs. OFDM, and how does each mitigate it?",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-038",
+  "topic": "chest_eq",
+  "level": "staff",
+  "q": "What are pilot sequences and how does the receiver use them?",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-039",
+  "topic": "propagation",
+  "level": "staff",
+  "q": "Explain Rayleigh vs. Rician fading, and what a 3 dB gain or loss means.",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-040",
+  "topic": "lte_nr",
+  "level": "staff",
+  "q": "What are pico and femto cells?",
+  "src": "Glassdoor",
+  "date": "2013-05-04"
+ },
+ {
+  "id": "rep-041",
+  "topic": "mimo",
+  "level": null,
+  "q": "What is the capacity of a MIMO channel?",
+  "src": "Glassdoor",
+  "date": "2018-05-07"
+ },
+ {
+  "id": "rep-042",
+  "topic": "mimo",
+  "level": null,
+  "q": "With Nt transmit and Nr receive antennas, what diversity order can a MIMO system achieve?",
+  "src": "Glassdoor",
+  "date": "2018-05-07"
+ },
+ {
+  "id": "rep-043",
+  "topic": "mimo",
+  "level": null,
+  "q": "What is the best detection strategy for a transmitted symbol in a 1x4 (one transmit, four receive antenna) system?",
+  "src": "Glassdoor",
+  "date": "2018-05-07"
+ },
+ {
+  "id": "rep-044",
+  "topic": "ofdm",
+  "level": null,
+  "q": "Explain the OFDM block diagram; for what channels is OFDM used; why add a cyclic prefix; what happens if you append zeros (zero padding) instead?",
+  "src": "Glassdoor",
+  "date": "2018-05-07"
+ },
+ {
+  "id": "rep-045",
+  "topic": "sampling",
+  "level": null,
+  "q": "How should you quantize samples of a Gaussian distribution into 8 levels (optimal quantizer)?",
+  "src": "Glassdoor",
+  "date": "2018-05-07"
+ },
+ {
+  "id": "rep-046",
+  "topic": "rf_impairments",
+  "level": null,
+  "q": "You did MIMO-OFDM phase-noise compensation in a project; how would you implement the same for a CDMA-based system?",
+  "src": "Glassdoor",
+  "date": "2014-04-18"
+ },
+ {
+  "id": "rep-047",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Why should we hire you as a modem system test engineer?",
+  "src": "Glassdoor",
+  "date": "2022-12-19"
+ },
+ {
+  "id": "rep-048",
+  "topic": "coding",
+  "level": "senior",
+  "q": "Find the capacity of parallel Gaussian channels (water-filling).",
+  "src": "Glassdoor",
+  "date": "2015-07-17"
+ },
+ {
+  "id": "rep-049",
+  "topic": "lte_nr",
+  "level": "senior",
+  "q": "Give a one-hour research presentation, then answer technical questions on LTE RAN protocols, OFDM basics and the difference between EPC and 5GC.",
+  "src": "Glassdoor",
+  "date": "2021-06-25"
+ },
+ {
+  "id": "rep-050",
+  "topic": "probability",
+  "level": "senior",
+  "q": "Questions on probability and statistics, queuing theory and optimization applied to wireless networking.",
+  "src": "Glassdoor",
+  "date": "2020-11-27"
+ },
+ {
+  "id": "rep-051",
+  "topic": "ofdm",
+  "level": null,
+  "q": "Compare OFDM and CDMA: how does each mitigate ISI, and how does CDMA use matched filters?",
+  "src": "Glassdoor",
+  "date": "2020-02-17"
+ },
+ {
+  "id": "rep-052",
+  "topic": "ofdm",
+  "level": null,
+  "q": "What is the cyclic prefix in OFDM and how does it remove ISI? How would you counter noise caused by multipath?",
+  "src": "Glassdoor",
+  "date": null
+ },
+ {
+  "id": "rep-053",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "Describe the LTE architecture and call flow, and the authentication protocols used in LTE.",
+  "src": "Glassdoor",
+  "date": null
+ },
+ {
+  "id": "rep-054",
+  "topic": "rf_impairments",
+  "level": null,
+  "q": "State Maxwell's equations.",
+  "src": "Glassdoor",
+  "date": "2026-01-28"
+ },
+ {
+  "id": "rep-055",
+  "topic": "mimo",
+  "level": null,
+  "q": "How can you beamform with N antennas without needing N full transceiver (TRX) chains?",
+  "src": "Glassdoor",
+  "date": "2025-07-24"
+ },
+ {
+  "id": "rep-056",
+  "topic": "link_budget",
+  "level": null,
+  "q": "Basic communication-system questions: link budget, transmitter and receiver chains, and converting between linear and dB scales.",
+  "src": "Glassdoor",
+  "date": "2023-12-20"
+ },
+ {
+  "id": "rep-057",
+  "topic": "ofdm",
+  "level": null,
+  "q": "Questions on OFDM, fading channel models, BER and modulation schemes.",
+  "src": "Glassdoor",
+  "date": "2026-01-28"
+ },
+ {
+  "id": "rep-058",
+  "topic": "ofdm",
+  "level": null,
+  "q": "OFDM questions, the distribution of functions of i.i.d. Gaussian random variables, and coherence time vs. coherence bandwidth.",
+  "src": "Glassdoor",
+  "date": "2026-12-10"
+ },
+ {
+  "id": "rep-059",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "Questions on estimation theory, OFDM and digital filter design.",
+  "src": "Glassdoor",
+  "date": "2024-09-30"
+ },
+ {
+  "id": "rep-060",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Talk about your background and research area (followed by wireless-system and OFDM system-design questions).",
+  "src": "Glassdoor",
+  "date": "2023-06-13"
+ },
+ {
+  "id": "rep-061",
+  "topic": "embedded",
+  "level": null,
+  "q": "Explain the static and volatile keywords in C.",
+  "src": "Glassdoor",
+  "date": "2022-05-20"
+ },
+ {
+  "id": "rep-062",
+  "topic": "embedded",
+  "level": null,
+  "q": "Struct vs. union: compute the memory footprint of an example struct and of the same fields as a union.",
+  "src": "Glassdoor",
+  "date": "2022-05-20"
+ },
+ {
+  "id": "rep-063",
+  "topic": "coding_dsp",
+  "level": null,
+  "q": "Swap the even and odd bits of an integer.",
+  "src": "Glassdoor",
+  "date": "2023-04-06"
+ },
+ {
+  "id": "rep-064",
+  "topic": "embedded",
+  "level": null,
+  "q": "What is priority inversion and how do you solve it?",
+  "src": "Glassdoor",
+  "date": "2023-04-06"
+ },
+ {
+  "id": "rep-065",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Describe a project from your resume (plus theoretical questions on cellular protocols).",
+  "src": "Glassdoor",
+  "date": "2023-04-06"
+ },
+ {
+  "id": "rep-066",
+  "topic": "rf_impairments",
+  "level": null,
+  "q": "How do you calculate interference (e.g., in a link or system-level analysis)?",
+  "src": "Glassdoor",
+  "date": "2026-07-28"
+ },
+ {
+  "id": "rep-067",
+  "topic": "system_design",
+  "level": null,
+  "q": "How did you find the signal mismatch (in your past debugging work)?",
+  "src": "Glassdoor",
+  "date": "2026-07-28"
+ },
+ {
+  "id": "rep-068",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Tell me about a time you came up with a technical solution on a project.",
+  "src": "Glassdoor",
+  "date": "2025-11-24"
+ },
+ {
+  "id": "rep-069",
+  "topic": "rf_impairments",
+  "level": null,
+  "q": "You can access two RF ports on a phone's RF circuit, one at the antenna. Which would you use for testing, and what are the pros and cons of each?",
+  "src": "Glassdoor",
+  "date": "2011-03"
+ },
+ {
+  "id": "rep-070",
+  "topic": "rf_impairments",
+  "level": null,
+  "q": "Explain the TRP (total radiated power) and TIS (total isotropic sensitivity) test procedures for Wi-Fi.",
+  "src": "Glassdoor",
+  "date": "2011-03"
+ },
+ {
+  "id": "rep-071",
+  "topic": "rf_impairments",
+  "level": null,
+  "q": "How do you calculate the path loss of an RF anechoic chamber?",
+  "src": "Glassdoor",
+  "date": "2011-03"
+ },
+ {
+  "id": "rep-072",
+  "topic": "modulation",
+  "level": null,
+  "q": "Explain how AM radio works, then move on to constellation diagrams and digital modulation schemes.",
+  "src": "Glassdoor",
+  "date": "2011-03"
+ },
+ {
+  "id": "rep-073",
+  "topic": "chest_eq",
+  "level": null,
+  "q": "Questions on channel estimation (plus deep dives into resume details).",
+  "src": "Glassdoor",
+  "date": "2020-02-22"
+ },
+ {
+  "id": "rep-074",
+  "topic": "lte_nr",
+  "level": "intern",
+  "q": "What is the difference between FIR and IIR filters?",
+  "src": "Glassdoor",
+  "date": "2021-03-09"
+ },
+ {
+  "id": "rep-075",
+  "topic": "probability",
+  "level": null,
+  "q": "Find the PDF of a random variable defined as a function of several i.i.d. random variables, and derive the MAP estimate for a variable with a given prior distribution.",
+  "src": "Glassdoor",
+  "date": "2013-03-16"
+ },
+ {
+  "id": "rep-076",
+  "topic": "mimo",
+  "level": null,
+  "q": "One transmit antenna and two receive antennas: describe what happens to the combined received signal as the receive antennas are moved close together versus far apart.",
+  "src": "Glassdoor",
+  "date": "2011-06-21"
+ },
+ {
+  "id": "rep-077",
+  "topic": "modulation",
+  "level": null,
+  "q": "Explain the raised-cosine filter and its roll-off factor (plus the classic 100-doors puzzle).",
+  "src": "Glassdoor",
+  "date": "2010-10-18"
+ },
+ {
+  "id": "rep-078",
+  "topic": "lti_systems",
+  "level": null,
+  "q": "General questions on digital communication, probability and random processes, and signal processing.",
+  "src": "Glassdoor",
+  "date": "2016-10-05"
+ },
+ {
+  "id": "rep-079",
+  "topic": "coding",
+  "level": null,
+  "q": "In-depth basics of digital communications, WLAN, LTE, information theory and error-control coding.",
+  "src": "Glassdoor",
+  "date": "2016-06-01"
+ },
+ {
+  "id": "rep-080",
+  "topic": "chest_eq",
+  "level": "intern",
+  "q": "What types of equalizers exist, what goes wrong with a zero-forcing equalizer, and why is MMSE better?",
+  "src": "Glassdoor",
+  "date": "2015-03-14"
+ },
+ {
+  "id": "rep-081",
+  "topic": "propagation",
+  "level": "intern",
+  "q": "Based on your channel-measurement project: explain coherence time, inter-symbol interference and multipath fading.",
+  "src": "Glassdoor",
+  "date": "2015-03-14"
+ },
+ {
+  "id": "rep-082",
+  "topic": "ofdm",
+  "level": "intern",
+  "q": "What problem does OFDM solve? Can you keep increasing the number of subcarriers, and what issues would that cause?",
+  "src": "Glassdoor",
+  "date": "2015-03-14"
+ },
+ {
+  "id": "rep-083",
+  "topic": "fixed_point",
+  "level": "intern",
+  "q": "How many values can an n-bit unsigned number represent, and what range does an n-bit signed number cover?",
+  "src": "Glassdoor",
+  "date": "2015-03-14"
+ },
+ {
+  "id": "rep-084",
+  "topic": "rf_impairments",
+  "level": "intern",
+  "q": "What is the difference between a coaxial line and a microstrip line?",
+  "src": "Glassdoor",
+  "date": "2022-02-23"
+ },
+ {
+  "id": "rep-085",
+  "topic": "coding_dsp",
+  "level": null,
+  "q": "Draw a wireless communication system flow (block) diagram; plus a C program on bitwise search and sort.",
+  "src": "Glassdoor",
+  "date": "2023-05-08"
+ },
+ {
+  "id": "rep-086",
+  "topic": "rf_impairments",
+  "level": null,
+  "q": "Communication-systems questions (OFDM, channel models, digital communication, MIMO) and RF questions (front end, noise, linearity).",
+  "src": "Glassdoor",
+  "date": "2015-02-24"
+ },
+ {
+  "id": "rep-087",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Tell me what you liked and disliked in your current job.",
+  "src": "Glassdoor",
+  "date": "2011-07-06"
+ },
+ {
+  "id": "rep-088",
+  "topic": "behavioral",
+  "level": "senior",
+  "q": "Elaborate on your research/work experience (followed by detailed programming questions).",
+  "src": "Glassdoor",
+  "date": "2021-08-31"
+ },
+ {
+  "id": "rep-089",
+  "topic": "embedded",
+  "level": null,
+  "q": "Convert a value from big-endian to little-endian.",
+  "src": "Glassdoor",
+  "date": "2025-02-24"
+ },
+ {
+  "id": "rep-090",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "MATLAB and C++ basics, then MRC, MMSE, 5G/OFDM, channel estimation, sampling, BER and capacity calculations.",
+  "src": "Glassdoor",
+  "date": "2021-04-04"
+ },
+ {
+  "id": "rep-091",
+  "topic": "ofdm",
+  "level": "senior",
+  "q": "Explain OFDM and the different types of fading in a wireless channel.",
+  "src": "Glassdoor",
+  "date": "2023-03-22"
+ },
+ {
+  "id": "rep-092",
+  "topic": "modulation",
+  "level": "intern",
+  "q": "Compare the bit rates of BPSK, QPSK and QAM.",
+  "src": "Glassdoor",
+  "date": "2012-04-30"
+ },
+ {
+  "id": "rep-093",
+  "topic": "system_design",
+  "level": "intern",
+  "q": "Explain the physical layer of a technology more advanced than the LTE/OFDM PHY.",
+  "src": "Glassdoor",
+  "date": "2013-07-30"
+ },
+ {
+  "id": "rep-094",
+  "topic": "mimo",
+  "level": "senior staff",
+  "q": "Basic comms and DSP: the DFT, OFDM, PAPR reduction, water-filling power allocation, MIMO signalling and space-time codes.",
+  "src": "Glassdoor",
+  "date": null
+ },
+ {
+  "id": "rep-095",
+  "topic": "rf_impairments",
+  "level": "senior staff",
+  "q": "Basic RF, signal processing, communications and probability questions; be ready on WLAN fundamentals.",
+  "src": "Glassdoor",
+  "date": null
+ },
+ {
+  "id": "rep-096",
+  "topic": "lte_nr",
+  "level": "staff",
+  "q": "What is the difference between FIR and IIR filters, and how do you tell if an IIR filter is stable from its transfer function?",
+  "src": "Glassdoor",
+  "date": "2009-09-19"
+ },
+ {
+  "id": "rep-097",
+  "topic": "fixed_point",
+  "level": "staff",
+  "q": "Would the same portable C code give different outputs on an ARM core and on a DSP after cross-compiling? Why?",
+  "src": "Glassdoor",
+  "date": "2009-09-19"
+ },
+ {
+  "id": "rep-098",
+  "topic": "lti_systems",
+  "level": "staff",
+  "q": "Explain DSP processor architecture and pipeline conflicts (hazards) in a DSP.",
+  "src": "Glassdoor",
+  "date": "2009-09-19"
+ },
+ {
+  "id": "rep-099",
+  "topic": "lti_systems",
+  "level": "staff",
+  "q": "Discuss noise suppression, signal fidelity and psychoacoustics.",
+  "src": "Glassdoor",
+  "date": "2009-09-19"
+ },
+ {
+  "id": "rep-100",
+  "topic": "embedded",
+  "level": "staff",
+  "q": "Compare a semaphore and a mutex.",
+  "src": "Glassdoor",
+  "date": "2013-01-07"
+ },
+ {
+  "id": "rep-101",
+  "topic": "mimo",
+  "level": "staff",
+  "q": "How is orthogonality achieved in OFDM, and do subcarriers stay orthogonal after passing through the channel? What is a MIMO system?",
+  "src": "Glassdoor",
+  "date": "2011-09-08"
+ },
+ {
+  "id": "rep-102",
+  "topic": "lti_systems",
+  "level": "staff",
+  "q": "Are sin(t) and sin(t + theta) always orthogonal?",
+  "src": "Glassdoor",
+  "date": "2011-09-08"
+ },
+ {
+  "id": "rep-103",
+  "topic": "system_design",
+  "level": null,
+  "q": "Walk through the signal processing chain at the receiver.",
+  "src": "Glassdoor",
+  "date": "2024-07-24"
+ },
+ {
+  "id": "rep-104",
+  "topic": "mimo",
+  "level": "staff",
+  "q": "What are open-loop and closed-loop MIMO systems?",
+  "src": "Glassdoor",
+  "date": "2012-09-05"
+ },
+ {
+  "id": "rep-105",
+  "topic": "chest_eq",
+  "level": null,
+  "q": "Describe different equalization techniques.",
+  "src": "Glassdoor",
+  "date": "2015-11-21"
+ },
+ {
+  "id": "rep-106",
+  "topic": "mimo",
+  "level": null,
+  "q": "Basic MIMO and OFDM questions: space-time coding, beamforming and receive diversity.",
+  "src": "Glassdoor",
+  "date": "2015-11-21"
+ },
+ {
+  "id": "rep-107",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Tell me about a situation where you influenced a decision.",
+  "src": "Glassdoor",
+  "date": "2010-01-20"
+ },
+ {
+  "id": "rep-108",
+  "topic": "rf_impairments",
+  "level": null,
+  "q": "How would you generate I/Q (quadrature) signals on chip?",
+  "src": "Glassdoor",
+  "date": "2015-09-09"
+ },
+ {
+  "id": "rep-109",
+  "topic": "chest_eq",
+  "level": null,
+  "q": "Explain the algorithm you used for channel estimation in your research.",
+  "src": "Glassdoor",
+  "date": "2017-02-04"
+ },
+ {
+  "id": "rep-110",
+  "topic": "embedded",
+  "level": null,
+  "q": "Write a strlen function and explain why a small pointer exercise does not work.",
+  "src": "Glassdoor",
+  "date": "2022-01-16"
+ },
+ {
+  "id": "rep-111",
+  "topic": "behavioral",
+  "level": null,
+  "q": "What is your simulation experience (link/system-level wireless simulation)?",
+  "src": "Glassdoor",
+  "date": "2018-08-19"
+ },
+ {
+  "id": "rep-112",
+  "topic": "modulation",
+  "level": null,
+  "q": "Explain offset QPSK and other digital-communication basics (C/C++ questions followed).",
+  "src": "Glassdoor",
+  "date": "2022-04-15"
+ },
+ {
+  "id": "rep-113",
+  "topic": "ofdm",
+  "level": "staff",
+  "q": "What are OFDM's advantages and disadvantages, and how can the disadvantages be mitigated?",
+  "src": "Glassdoor",
+  "date": "2021-05-17"
+ },
+ {
+  "id": "rep-114",
+  "topic": "behavioral",
+  "level": "staff",
+  "q": "Describe the module you are currently working on.",
+  "src": "Glassdoor",
+  "date": "2023-03-18"
+ },
+ {
+  "id": "rep-115",
+  "topic": "behavioral",
+  "level": "staff",
+  "q": "What is the most difficult thing you have faced in your work experience?",
+  "src": "Glassdoor",
+  "date": "2022-06-19"
+ },
+ {
+  "id": "rep-116",
+  "topic": "coding_dsp",
+  "level": "senior",
+  "q": "C coding plus basics of wireless communication, then an HR round.",
+  "src": "Glassdoor",
+  "date": "2023-10-18"
+ },
+ {
+  "id": "rep-117",
+  "topic": "system_design",
+  "level": null,
+  "q": "Walk through the end-to-end testing process flow you would use.",
+  "src": "Glassdoor",
+  "date": "2025-07-12"
+ },
+ {
+  "id": "rep-118",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Why did you choose this company?",
+  "src": "Glassdoor",
+  "date": "2025-02-05"
+ },
+ {
+  "id": "rep-119",
+  "topic": "behavioral",
+  "level": null,
+  "q": "How do you approach problems?",
+  "src": "Glassdoor",
+  "date": "2024-09-29"
+ },
+ {
+  "id": "rep-120",
+  "topic": "behavioral",
+  "level": null,
+  "q": "How do you handle challenges and conflict within a team?",
+  "src": "Glassdoor",
+  "date": "2025-02-05"
+ },
+ {
+  "id": "rep-121",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "Take-home: write a short paper on 5G technology and submit it after the onsite interview.",
+  "src": "Glassdoor",
+  "date": "2025-07-11"
+ },
+ {
+  "id": "rep-122",
+  "topic": "lti_systems",
+  "level": null,
+  "q": "Do you have DSP experience?",
+  "src": "Glassdoor",
+  "date": "2026-03-08"
+ },
+ {
+  "id": "rep-123",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "Questions on the gNB and 5G.",
+  "src": "Glassdoor",
+  "date": "2024-09-03"
+ },
+ {
+  "id": "rep-124",
+  "topic": "system_design",
+  "level": null,
+  "q": "PHY-layer signal-processing algorithms and their optimization.",
+  "src": "Glassdoor",
+  "date": "2026-05-03"
+ },
+ {
+  "id": "rep-125",
+  "topic": "coding_dsp",
+  "level": null,
+  "q": "Basic wireless-communications and C-programming questions, mostly drawn from previous work and the MS thesis.",
+  "src": "Glassdoor",
+  "date": "2017-05-04"
+ },
+ {
+  "id": "rep-126",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "Questions covering the basics of signal transmission.",
+  "src": "Glassdoor",
+  "date": "2019-04-01"
+ },
+ {
+  "id": "rep-127",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "How does a cell-phone tower (base station) work?",
+  "src": "Glassdoor",
+  "date": "2026-11-01"
+ },
+ {
+  "id": "rep-128",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Tell me about a project you did with a team.",
+  "src": "Glassdoor",
+  "date": "2026-11-01"
+ },
+ {
+  "id": "rep-129",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Why do you want to work at this company?",
+  "src": "Glassdoor",
+  "date": "2026-06-09"
+ },
+ {
+  "id": "rep-130",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "What is 5G from a networking perspective?",
+  "src": "Glassdoor",
+  "date": "2024-10-31"
+ },
+ {
+  "id": "rep-131",
+  "topic": "embedded",
+  "level": null,
+  "q": "Explain storage classes in C and the volatile qualifier.",
+  "src": "Glassdoor",
+  "date": "2020-10-02"
+ },
+ {
+  "id": "rep-132",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "Describe the 5G NR physical channels and how their processing maps onto a DSP.",
+  "src": "Glassdoor",
+  "date": "2020-11-30"
+ },
+ {
+  "id": "rep-133",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Why do you want to change jobs? Convince us with a good reason.",
+  "src": "Glassdoor",
+  "date": "2020-11-30"
+ },
+ {
+  "id": "rep-134",
+  "topic": "ofdm",
+  "level": null,
+  "q": "Domain questions on wireless communication and DSP implementation: DSP, OFDM and optimization.",
+  "src": "Glassdoor",
+  "date": null
+ },
+ {
+  "id": "rep-135",
+  "topic": "spectral",
+  "level": null,
+  "q": "Given a plotted frequency spectrum, is the underlying signal real or complex? How can you tell?",
+  "src": "Glassdoor",
+  "date": "2023-02-03"
+ },
+ {
+  "id": "rep-136",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "Concepts related to 5G Layer 1 (PHY).",
+  "src": "Glassdoor",
+  "date": "2020-12-20"
+ },
+ {
+  "id": "rep-137",
+  "topic": "system_design",
+  "level": null,
+  "q": "Describe a communication receiver end to end, from the antenna to the decoded packet.",
+  "src": "Glassdoor",
+  "date": "2019-01-15"
+ },
+ {
+  "id": "rep-138",
+  "topic": "lti_systems",
+  "level": null,
+  "q": "Questions on linear algebra, impulse response and probability.",
+  "src": "Glassdoor",
+  "date": "2016-08-24"
+ },
+ {
+  "id": "rep-139",
+  "topic": "lte_nr",
+  "level": "senior",
+  "q": "LTE call processing, debugging uplink and downlink throughput, radio procedures and SON features; Python post-processing of logs.",
+  "src": "Glassdoor",
+  "date": "2020-12-12"
+ },
+ {
+  "id": "rep-140",
+  "topic": "rf_impairments",
+  "level": "staff",
+  "q": "What is IQ imbalance and what effect does it have on the received signal?",
+  "src": "Glassdoor",
+  "date": "2021-05-04"
+ },
+ {
+  "id": "rep-141",
+  "topic": "rf_impairments",
+  "level": null,
+  "q": "What oscillator frequency stability is typical/required in a mobile phone?",
+  "src": "Glassdoor",
+  "date": "2010-06-24"
+ },
+ {
+  "id": "rep-142",
+  "topic": "rf_impairments",
+  "level": null,
+  "q": "Questions on RC filters, op-amps and noise, plus a discussion of the graduation project.",
+  "src": "Glassdoor",
+  "date": null
+ },
+ {
+  "id": "rep-143",
+  "topic": "rf_impairments",
+  "level": null,
+  "q": "Extract the poles and zeros of a simple five-transistor OTA.",
+  "src": "Glassdoor",
+  "date": null
+ },
+ {
+  "id": "rep-144",
+  "topic": "behavioral",
+  "level": null,
+  "q": "What is your weakness?",
+  "src": "Glassdoor",
+  "date": "2021-05-06"
+ },
+ {
+  "id": "rep-145",
+  "topic": "embedded",
+  "level": "intern",
+  "q": "Explain the ASIC design flow, the buses used in embedded systems and how they differ, the FPGA flow, and the emulators/tools used in your past projects.",
+  "src": "Glassdoor",
+  "date": "2025-07-14"
+ },
+ {
+  "id": "rep-146",
+  "topic": "rf_impairments",
+  "level": null,
+  "q": "What are the reasons for (and ways to improve) paging success rate in a radio network?",
+  "src": "Glassdoor",
+  "date": "2016-08-17"
+ },
+ {
+  "id": "rep-147",
+  "topic": "modulation",
+  "level": null,
+  "q": "Explain the common digital modulation techniques.",
+  "src": "Glassdoor",
+  "date": "2016-07-22"
+ },
+ {
+  "id": "rep-148",
+  "topic": "embedded",
+  "level": null,
+  "q": "Explain interrupts, microcontroller vs. microprocessor, and EEPROM vs. flash memory.",
+  "src": "Glassdoor",
+  "date": "2015-08-07"
+ },
+ {
+  "id": "rep-149",
+  "topic": "embedded",
+  "level": null,
+  "q": "How do you set up a cross-compilation toolchain and create custom BitBake recipes in Yocto for an embedded Linux target?",
+  "src": "Glassdoor",
+  "date": "2024-10-30"
+ },
+ {
+  "id": "rep-150",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Tell us about your past projects and how you collaborated with your team.",
+  "src": "Glassdoor",
+  "date": "2024-10-30"
+ },
+ {
+  "id": "rep-151",
+  "topic": "embedded",
+  "level": null,
+  "q": "Write a program that builds a packet from a given specification (helper methods provided as hints).",
+  "src": "GeeksforGeeks",
+  "date": "2016-06-15"
+ },
+ {
+  "id": "rep-152",
+  "topic": "embedded",
+  "level": null,
+  "q": "Explain the difference between \"const int *p\" and \"int * const p\", and the register storage qualifier.",
+  "src": "GeeksforGeeks",
+  "date": "2016-06-15"
+ },
+ {
+  "id": "rep-153",
+  "topic": "embedded",
+  "level": null,
+  "q": "Write a program that can overflow the stack, and explain stack corruption.",
+  "src": "GeeksforGeeks",
+  "date": "2016-06-15"
+ },
+ {
+  "id": "rep-154",
+  "topic": "embedded",
+  "level": null,
+  "q": "Implement your own memcpy(), including the case of overlapping source and destination buffers.",
+  "src": "GeeksforGeeks",
+  "date": "2013-10-28"
+ },
+ {
+  "id": "rep-155",
+  "topic": "embedded",
+  "level": null,
+  "q": "Define big- and little-endian, show how each is stored, and write code to swap between them.",
+  "src": "GeeksforGeeks",
+  "date": "2013-10-28"
+ },
+ {
+  "id": "rep-156",
+  "topic": "embedded",
+  "level": null,
+  "q": "Explain priority inversion in an RTOS and how to solve it.",
+  "src": "GeeksforGeeks",
+  "date": "2013-10-28"
+ },
+ {
+  "id": "rep-157",
+  "topic": "embedded",
+  "level": null,
+  "q": "Describe a program's memory map and how storage classes map onto it.",
+  "src": "GeeksforGeeks",
+  "date": "2013-10-28"
+ },
+ {
+  "id": "rep-158",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Where do you see yourself after a year, and what are your aspirations at this company?",
+  "src": "GeeksforGeeks",
+  "date": "2013-10-28"
+ },
+ {
+  "id": "rep-159",
+  "topic": "probability",
+  "level": null,
+  "q": "If you convolve a positive signal with itself many times, what shape does the result approach (and why)?",
+  "src": "Glassdoor",
+  "date": "2018-04-07"
+ },
+ {
+  "id": "rep-160",
+  "topic": "system_design",
+  "level": null,
+  "q": "Describe a receiver architecture.",
+  "src": "Glassdoor",
+  "date": "2014-08-30"
+ },
+ {
+  "id": "rep-161",
+  "topic": "link_budget",
+  "level": null,
+  "q": "How do you calculate antenna noise (noise temperature / noise power at the antenna)?",
+  "src": "Glassdoor",
+  "date": "2018-11-09"
+ },
+ {
+  "id": "rep-162",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "Basic knowledge of random processes and DSP, plus resume questions.",
+  "src": "Glassdoor",
+  "date": "2018-08-14"
+ },
+ {
+  "id": "rep-163",
+  "topic": "coding",
+  "level": null,
+  "q": "Take a random bit sequence and source-code it with a Huffman code.",
+  "src": "Glassdoor",
+  "date": "2012-10-25"
+ },
+ {
+  "id": "rep-164",
+  "topic": "modulation",
+  "level": null,
+  "q": "Derive the bit error rate of BPSK (in AWGN).",
+  "src": "Glassdoor",
+  "date": "2012-10-25"
+ },
+ {
+  "id": "rep-165",
+  "topic": "system_design",
+  "level": null,
+  "q": "Field reports say phones are not working: how would you test the modem, and what test cases would you write?",
+  "src": "Glassdoor",
+  "date": "2012-10-25"
+ },
+ {
+  "id": "rep-166",
+  "topic": "mimo",
+  "level": null,
+  "q": "Phone screen on CDMA basics, OFDM principles and how orthogonality is achieved, the cyclic prefix, MIMO basics and antenna diversity.",
+  "src": "Glassdoor",
+  "date": "2013-03-08"
+ },
+ {
+  "id": "rep-167",
+  "topic": "mimo",
+  "level": null,
+  "q": "Compare the benefits of a 2Tx/1Rx configuration with a 1Tx/2Rx configuration.",
+  "src": "Glassdoor",
+  "date": "2016-04-20"
+ },
+ {
+  "id": "rep-168",
+  "topic": "sampling",
+  "level": null,
+  "q": "A complex baseband signal occupies -1 kHz to +1 kHz: what is the Nyquist rate, and under what conditions does aliasing occur?",
+  "src": "Glassdoor",
+  "date": "2016-04-20"
+ },
+ {
+  "id": "rep-169",
+  "topic": "fixed_point",
+  "level": null,
+  "q": "Restructure a datapath to use a single MAC unit fed serially, then pipeline the multiplies (and write a 4x4 multiplier in Verilog).",
+  "src": "Glassdoor",
+  "date": "2026-01-25"
+ },
+ {
+  "id": "rep-170",
+  "topic": "sampling",
+  "level": null,
+  "q": "What is the MDAC gain of a 2.5-bit-per-stage pipelined ADC?",
+  "src": "Glassdoor",
+  "date": "2015-01-29"
+ },
+ {
+  "id": "rep-171",
+  "topic": "sampling",
+  "level": null,
+  "q": "In a continuous-time sigma-delta modulator, can the gain-boosting amplifier be designed with lower bandwidth?",
+  "src": "Glassdoor",
+  "date": "2015-01-29"
+ },
+ {
+  "id": "rep-172",
+  "topic": "sampling",
+  "level": null,
+  "q": "What are the noise design considerations for a DAC?",
+  "src": "Glassdoor",
+  "date": "2015-09-25"
+ },
+ {
+  "id": "rep-173",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "Many questions on LTE RAN basics.",
+  "src": "Glassdoor",
+  "date": "2018-10-17"
+ },
+ {
+  "id": "rep-174",
+  "topic": "system_design",
+  "level": "junior",
+  "q": "Discuss FPGA vs. ASIC vs. SoC choices for modem development.",
+  "src": "Glassdoor",
+  "date": "2015-06-17"
+ },
+ {
+  "id": "rep-175",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "Explain the LTE attach procedure.",
+  "src": "Glassdoor",
+  "date": "2020-11-24"
+ },
+ {
+  "id": "rep-176",
+  "topic": "sampling",
+  "level": null,
+  "q": "State and explain the Kotelnikov (Nyquist-Shannon) sampling theorem.",
+  "src": "Glassdoor",
+  "date": "2015-08-23"
+ },
+ {
+  "id": "rep-177",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Why this company? Which techniques from your research could be used in the company's products?",
+  "src": "Glassdoor",
+  "date": "2017-10-09"
+ },
+ {
+  "id": "rep-178",
+  "topic": "mimo",
+  "level": null,
+  "q": "After presenting your past research to a panel: how do WiMAX and LTE differ, and how does MIMO detection work?",
+  "src": "Glassdoor",
+  "date": "2016-05-23"
+ },
+ {
+  "id": "rep-179",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "How are phone calls routed through 2G, 3G and LTE networks?",
+  "src": "Glassdoor",
+  "date": "2015-11-21"
+ },
+ {
+  "id": "rep-180",
+  "topic": "coding",
+  "level": "senior",
+  "q": "General questions on wireless communication, information theory and channel coding.",
+  "src": "Glassdoor",
+  "date": "2022-06-21"
+ },
+ {
+  "id": "rep-181",
+  "topic": "filters",
+  "level": null,
+  "q": "Choose a suitable window function to mitigate banding noise in image data.",
+  "src": "Glassdoor",
+  "date": "2021-11-05"
+ },
+ {
+  "id": "rep-182",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "How would you reduce on-chip memory for HARQ buffers while still supporting the maximum number of HARQ processes?",
+  "src": "Glassdoor",
+  "date": "2013-03-13"
+ },
+ {
+  "id": "rep-183",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "What is the Gibbs phenomenon in filter design?",
+  "src": "Glassdoor",
+  "date": "2010-04-02"
+ },
+ {
+  "id": "rep-184",
+  "topic": "embedded",
+  "level": null,
+  "q": "When is the static keyword used in C? (Plus sampling, interpolation and aliasing discussion.)",
+  "src": "Glassdoor",
+  "date": "2010-04-02"
+ },
+ {
+  "id": "rep-185",
+  "topic": "lte_nr",
+  "level": null,
+  "q": "Explain practical implementations of different digital filters.",
+  "src": "Glassdoor",
+  "date": "2021-01-14"
+ },
+ {
+  "id": "rep-186",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Talk about your relevant projects.",
+  "src": "Glassdoor",
+  "date": "2021-01-14"
+ },
+ {
+  "id": "rep-187",
+  "topic": "fixed_point",
+  "level": null,
+  "q": "Describe fixed-point arithmetic operations on a DSP.",
+  "src": "Glassdoor",
+  "date": "2010-02-15"
+ },
+ {
+  "id": "rep-188",
+  "topic": "embedded",
+  "level": null,
+  "q": "Given code using a mutex in a multithreaded DSP context, explain how it works and what its limitations are.",
+  "src": "Glassdoor",
+  "date": "2025-09-04"
+ },
+ {
+  "id": "rep-189",
+  "topic": "spectral",
+  "level": null,
+  "q": "How do you read the DC component of a signal from its spectrum?",
+  "src": "Glassdoor",
+  "date": "2023-10-03"
+ },
+ {
+  "id": "rep-190",
+  "topic": "behavioral",
+  "level": null,
+  "q": "Why is there a three-month gap in your resume?",
+  "src": "Glassdoor",
+  "date": "2022-05-16"
+ }
+]
