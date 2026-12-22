@@ -41,7 +41,7 @@
     const where = m?.local ? 'to the model on this computer (nothing leaves it)' : 'to ' + esc(m?.label || '') + ' online';
     box.innerHTML = m
       ? `<label class="check"><input type="checkbox" id="lcOn"${C.on ? ' checked' : ''}> <span>AI interviewer: <b>${esc(m.label)}</b> reviews my answers, asks follow-ups and answers my questions</span></label>
-         <p class="lc-fine">When this is on, each answer you submit sends <b>the question, its strong-answer points, your answer text${m.vision ? ', your whiteboard drawing' : ''} and your code</b> ${where}. Your CV, the job post and your voice are never sent: speech is turned into text in this browser. ${m.vision ? '' : 'This model cannot read images, so your whiteboard stays here. '}Off: everything stays on this computer, as on khutwa101.com.</p>`
+         <p class="lc-fine">When this is on, each answer you submit sends <b>the question, its strong-answer points, your answer text, your whiteboard (its blocks, arrows and notes as text${m.vision ? ', and the drawing as an image' : ''}) and your code</b> ${where}. Your CV, the job post and your voice are never sent: speech is turned into text in this browser. ${m.vision ? '' : 'This model cannot read images, so your whiteboard stays here. '}Off: everything stays on this computer, as on khutwa101.com.</p>`
       : `<p class="lc-fine"><b>No AI interviewer</b>${s ? '' : ' (this page is not served by server/serve.py)'}. The whiteboard and code pad still work, and the in-browser models still grade by points. To add one, start the app with <code>python3 server/serve.py --ai ollama:&lt;model&gt;</code> (on this computer), <code>--ai anthropic</code> or <code>--ai claude-code</code> (Claude), or any provider in docs/ai-models.md.${s?.why ? ' <span class="lc-why">(' + esc(s.why) + ')</span>' : ''}</p>`;
     $('device').after(box);
     $('lcOn')?.addEventListener('change', e => { C.on = e.target.checked; try { localStorage.setItem('k101-local-ai', JSON.stringify(C.on)); } catch (x) {} });
@@ -51,9 +51,10 @@
   function pythonRunner(){
     if (!C.status?.run_python || !B()) return;
     const via = lang => async code => {
-      // code the AI put in the pad runs on this computer only after the person has read it (one more press of Run)
+      // code the AI put in the pad runs on this computer only after the person has read it (one more press of Run,
+      // or of Run tests: the tests are appended after the pad's code)
       const w = B().work();
-      if (w.fromAI && w.fromAI === code) { w.fromAI = null; return 'This code came from the AI interviewer and runs on this computer, outside the browser. Read it first; press Run again to run it.'; }
+      if (w.fromAI && code.startsWith(w.fromAI)) { w.fromAI = null; return 'This code came from the AI interviewer and runs on this computer, outside the browser. Read it first; press Run again to run it.'; }
       const r = await (await api('/api/run', {lang, code})).json();
       return r.error || ((r.stdout || '') + (r.stderr ? '\n' + r.stderr : '') + `\n[exit ${r.code}, ${r.ms} ms]`).trim();
     };

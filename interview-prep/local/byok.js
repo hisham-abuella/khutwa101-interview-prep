@@ -304,7 +304,7 @@
     const conn = cfg?.kind === kind && (cfg.key || kind === 'ollama');
     if (kind === 'openrouter') return conn
       ? `<p class="lc-fine">Signed in to OpenRouter. <span class="lc-or-status"></span></p>${modelPick()}
-         <p class="lc-fine">A model marked "reads images" can see your whiteboard. The key lives only in this page: reloading forgets it.</p>
+         <p class="lc-fine">Each review sends your whiteboard's blocks, arrows and notes as text; a model marked "reads images" also sees the drawing. The key lives only in this page: reloading forgets it.</p>
          <div class="row"><button type="button" class="ghost" data-act="off">Sign out</button></div>`
       : `<p class="lc-fine"><b>The safest choice.</b> On OpenRouter you approve a key just for this page, with a spending limit and an expiry. You never paste a key, it is never saved, and it stops working by itself. You pay OpenRouter for what you use; Khutwa101 never sees your account or the key.</p>
          <div class="lc-byok-row"><span>Spending limit</span><select id="lcOrLimit">${OR_LIMITS.map(v => `<option value="${v}"${v === '5' ? ' selected' : ''}>$${v}</option>`).join('')}</select></div>
