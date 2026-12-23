@@ -1,5 +1,5 @@
 {
-"note": "Per-question hints (en, ar, eg) and one outside reference each, from a model review in December 2026. Only references the reviewer was sure of are listed; the ones still to check are in docs/refs-to-check.md.",
+"note": "Per-question hints (en, ar, eg) and one outside reference each, from a model review in December 2026. Every reference was then checked against Crossref, library catalogues, publisher tables of contents or the standard itself; details that could not be confirmed were removed. Behavioral questions have no reference.",
 "notes": {
 "antennas-001": {
 "hint": {
@@ -39,6 +39,10 @@
 "en": "Start from the phase step, treat the rounding as uniform random error, then see how it averages over N elements.",
 "ar": "ابدأ من خطوة الطور، واعتبر خطأ التقريب خطأً عشوائياً منتظماً، ثم انظر كيف يتوسط على N عنصراً.",
 "eg": "ابدأ بخطوة الـ phase، واعتبر خطأ التقريب خطأ عشوائي uniform، وبعدين شوف بيتوسط إزاي على N عنصر."
+},
+"ref": {
+"text": "R. J. Mailloux, Phased Array Antenna Handbook, 2nd ed., 2005, ch. 7 (Array Error Effects: phase quantization)",
+"kind": "textbook"
 }
 },
 "antennas-005": {
@@ -46,6 +50,10 @@
 "en": "Count two separate effects of adding elements: more total power, and a narrower beam.",
 "ar": "احسب أثرين منفصلين لزيادة عدد العناصر: قدرة كلية أكبر، وحزمة أضيق.",
 "eg": "احسب تأثيرين منفصلين لزيادة عدد العناصر: power كلية أكبر، و beam أضيق."
+},
+"ref": {
+"text": "Mailloux, Phased Array Antenna Handbook, 2nd ed.",
+"kind": "textbook"
 }
 },
 "antennas-006": {
@@ -53,6 +61,10 @@
 "en": "Consider what each element's driver sees when its neighbours are also radiating, and how that changes with scan.",
 "ar": "فكّر في ما يراه مصدر تغذية كل عنصر عندما تشع العناصر المجاورة أيضاً، وكيف يتغير ذلك مع زاوية المسح.",
 "eg": "فكّر كل عنصر بيشوف إيه عند الـ feed بتاعه لما العناصر اللي جنبه بتشع كمان، وده بيتغير إزاي مع زاوية الـ scan."
+},
+"ref": {
+"text": "R. J. Mailloux, Phased Array Antenna Handbook, 2nd ed., 2005, ch. 6 (Summary of Element Pattern and Mutual Impedance Effects)",
+"kind": "textbook"
 }
 },
 "antennas-007": {
@@ -126,6 +138,10 @@
 "en": "Start from the phase step size, then ask what a periodic error across the aperture does to the pattern.",
 "ar": "ابدأ من مقدار خطوة الـ phase، ثم اسأل ماذا يفعل خطأ دوري عبر الـ aperture بالـ pattern.",
 "eg": "ابدأ من حجم خطوة الـ phase، وبعدين فكر الخطأ الدوري على الـ aperture بيعمل إيه في الـ pattern."
+},
+"ref": {
+"text": "R. J. Mailloux, Phased Array Antenna Handbook, 2nd ed., 2005, ch. 7 (Array Error Effects: phase quantization)",
+"kind": "textbook"
 }
 },
 "antennas-014": {
@@ -166,6 +182,10 @@
 "en": "Adding elements helps twice: think about what happens to total power and to array gain separately.",
 "ar": "زيادة عدد الـ elements تفيد مرتين: فكر في أثرها على القدرة الكلية وعلى الـ array gain كل على حدة.",
 "eg": "زيادة الـ elements بتفيد مرتين: فكر في تأثيرها على القدرة الكلية وعلى الـ array gain كل واحدة لوحدها."
+},
+"ref": {
+"text": "R. J. Mailloux, Phased Array Antenna Handbook, 2nd ed., 2005, ch. 1 (Phased Arrays in Radar and Communication Systems)",
+"kind": "textbook"
 }
 },
 "antennas-018": {
@@ -173,6 +193,10 @@
 "en": "Separate two effects: power reflected back at the antenna port versus power absorbed after it is radiated.",
 "ar": "افصل بين أثرين: القدرة المنعكسة عند منفذ الهوائي والقدرة الممتصة بعد إشعاعها.",
 "eg": "افصل بين حاجتين: القدرة اللي بترجع عند مدخل الهوائي والقدرة اللي بتتمتص بعد ما تتشع."
+},
+"ref": {
+"text": "3GPP TS 37.544, UTRA and E-UTRA; User Equipment (UE) Over The Air (OTA) performance; Conformance testing (TRP and TRS with head and hand phantoms)",
+"kind": "standard"
 }
 },
 "antennas-019": {
@@ -202,6 +226,10 @@
 "en": "Ask what aperture phase distribution would put a null where the peak should be, then separate array faults from measurement faults.",
 "ar": "اسأل أي توزيع phase على الـ aperture يضع null مكان القمة، ثم افصل أعطال الـ array عن أخطاء القياس.",
 "eg": "اسأل أنهي توزيع phase على الـ aperture يحط null مكان القمة، وبعدين افصل عيوب الـ array عن عيوب القياس."
+},
+"ref": {
+"text": "R. J. Mailloux, Phased Array Antenna Handbook, 2nd ed., 2005, ch. 7 (Array Error Effects)",
+"kind": "textbook"
 }
 },
 "antennas-022": {
@@ -308,6 +336,10 @@
 "en": "Ask what the near-end talker looks like to the adaptive filter, then how to notice it and protect the filter.",
 "ar": "اسأل كيف يبدو المتحدث القريب بالنسبة إلى الـ adaptive filter، ثم كيف تكتشفه وتحمي المرشح.",
 "eg": "اسأل نفسك المتكلم القريب شكله إيه بالنسبة للـ adaptive filter، وبعدين تكتشفه إزاي وتحمي الفلتر."
+},
+"ref": {
+"text": "E. Hänsler and G. Schmidt, Acoustic Echo and Noise Control: A Practical Approach, 2004",
+"kind": "textbook"
 }
 },
 "audio_speech-008": {
@@ -315,6 +347,10 @@
 "en": "List every assumption a linear, time-invariant echo model makes, and test which ones this phone breaks.",
 "ar": "اذكر كل افتراض يقوم عليه نموذج الصدى الخطي الثابت زمنيًا، واختبر أيّها يكسره هذا الهاتف.",
 "eg": "اكتب كل افتراض بيعتمد عليه نموذج الصدى الـ linear time-invariant، وشوف الموبايل ده بيكسر أنهي واحد."
+},
+"ref": {
+"text": "E. Hänsler and G. Schmidt, Acoustic Echo and Noise Control: A Practical Approach, 2004",
+"kind": "textbook"
 }
 },
 "audio_speech-009": {
@@ -399,6 +435,10 @@
 "en": "Follow the signal from the playback reference to the wake-word detector and name what breaks at high volume.",
 "ar": "تتبّع الإشارة من مرجع التشغيل حتى كاشف كلمة التنبيه، واذكر ما يتعطل عند الصوت العالي.",
 "eg": "امشي مع الإشارة من الـ reference بتاع التشغيل لحد كاشف الـ wake word، وقول إيه اللي بيبوظ مع الصوت العالي."
+},
+"ref": {
+"text": "E. Hänsler and G. Schmidt, Acoustic Echo and Noise Control: A Practical Approach, 2004",
+"kind": "textbook"
 }
 },
 "audio_speech-017": {
@@ -417,6 +457,10 @@
 "en": "Write a latency budget first, stage by stage, and see how much is left for retransmissions and buffering.",
 "ar": "اكتب أولًا ميزانية التأخير مرحلةً بمرحلة، ثم انظر كم يتبقى لإعادة الإرسال والـ buffering.",
 "eg": "اكتب الأول ميزانية الـ latency مرحلة مرحلة، وشوف فاضل قد إيه للـ retransmissions والـ buffering."
+},
+"ref": {
+"text": "Bluetooth SIG, Bluetooth Core Specification v5.2, and Low Complexity Communication Codec (LC3) specification v1.0",
+"kind": "standard"
 }
 },
 "audio_speech-019": {
@@ -446,6 +490,10 @@
 "en": "Separate two suspects: the model seeing unfamiliar input, and the real-time pipeline dropping or corrupting frames.",
 "ar": "افصل بين مشتبهَين: نموذج يرى دخلًا غير مألوف، ومسار real-time يُسقط الإطارات أو يفسدها.",
 "eg": "افصل بين احتمالين: الموديل بيشوف دخل مش متعود عليه، والـ pipeline الـ real-time بيوقع frames أو بيبوظها."
+},
+"ref": {
+"text": "Wang & Chen, \"Supervised Speech Separation Based on Deep Learning: An Overview\", IEEE/ACM Trans. Audio, Speech, and Language Processing, vol. 26, no. 10, 2018",
+"kind": "paper"
 }
 },
 "automotive_comms-001": {
@@ -508,6 +556,10 @@
 "en": "Decide how to view the 8 bytes as one number first, then think about shifts, widths and scaling type.",
 "ar": "حدّد أولاً كيف ترى الـ 8 bytes كعدد واحد، ثم فكّر في الـ shift وعرض الأنواع ونوع الـ scaling.",
 "eg": "حدّد الأول هتشوف الـ 8 bytes كرقم واحد إزاي، وبعدين فكّر في الـ shift وعرض الـ types ونوع الـ scaling."
+},
+"ref": {
+"text": "ISO/IEC 9899:2011 (C11), §6.5.7 (bitwise shift operators)",
+"kind": "standard"
 }
 },
 "automotive_comms-007": {
@@ -603,6 +655,10 @@
 "en": "First prove whether the frame is late on the wire or lost inside the receiver; each case has different suspects.",
 "ar": "أثبت أولاً هل الإطار متأخر على الـ bus أم ضائع داخل المستقبِل؛ لكل حالة أسباب مختلفة.",
 "eg": "اثبت الأول الـ frame متأخر على الـ bus ولا بيضيع جوه الـ receiver؛ كل حالة ليها أسبابها."
+},
+"ref": {
+"text": "AUTOSAR Classic Platform, Specification of Communication (SWS COM), §7.3.6 (Deadline Monitoring)",
+"kind": "standard"
 }
 },
 "automotive_comms-016": {
@@ -1100,6 +1156,10 @@
 "en": "Fix each channel's raw reading first, then think about how few broad channels map to a full spectrum.",
 "ar": "صحّح القراءة الخام لكل قناة أولًا، ثم فكّر كيف تتحوّل قنوات قليلة عريضة إلى طيف كامل.",
 "eg": "صحّح القراءة الخام لكل قناة الأول، وبعدين فكّر إزاي كام قناة عريضة يتحوّلوا لطيف كامل."
+},
+"ref": {
+"text": "J. Y. Hardeberg, Acquisition and Reproduction of Color Images: Colorimetric and Multispectral Approaches, 2001",
+"kind": "textbook"
 }
 },
 "biomed_sensor-009": {
@@ -1118,6 +1178,10 @@
 "en": "Find the most power-hungry part first, then decide what cheap signal may switch it on.",
 "ar": "حدّد أولًا الجزء الأكثر استهلاكًا للطاقة، ثم قرّر أي إشارة رخيصة تسمح بتشغيله.",
 "eg": "حدّد الأول أكتر جزء بيسحب طاقة، وبعدين قرّر أنهي إشارة رخيصة تشغّله."
+},
+"ref": {
+"text": "O. Walch et al., \"Sleep stage prediction with raw acceleration and photoplethysmography heart rate data derived from a consumer wearable device,\" Sleep, vol. 42, no. 12, 2019",
+"kind": "paper"
 }
 },
 "biomed_sensor-011": {
@@ -1213,6 +1277,10 @@
 "en": "List what Shannon's proof assumes about the code, the input signal and the receiver, then see which a real modem breaks.",
 "ar": "اذكر ما يفترضه برهان Shannon عن الكود وإشارة الدخل والمستقبل، ثم حدّد أيّها لا يتحقق في modem حقيقي.",
 "eg": "اكتب افتراضات Shannon عن الكود وإشارة الدخل والمستقبل، وشوف أنهي منها الـ modem الحقيقي مش بيحققه."
+},
+"ref": {
+"text": "Forney & Ungerboeck, \"Modulation and coding for linear Gaussian channels\", IEEE Transactions on Information Theory, 1998",
+"kind": "paper"
 }
 },
 "capacity-009": {
@@ -1374,6 +1442,10 @@
 "en": "Look for places in the grid where you know what the signal should be, or that it is absent.",
 "ar": "ابحث عن مواضع في الـ grid تعرف فيها الإشارة المتوقعة أو تعلم أنها غائبة.",
 "eg": "دوّر على أماكن في الـ grid انت عارف الإشارة فيها المفروض تبقى إيه، أو إنها مش موجودة أصلًا."
+},
+"ref": {
+"text": "Pauluzzi & Beaulieu, \"A comparison of SNR estimation techniques for the AWGN channel\", IEEE Trans. Commun., 2000",
+"kind": "paper"
 }
 },
 "chest_eq-008": {
@@ -1381,6 +1453,10 @@
 "en": "Compare how fast the channel changes within a slot with how often the estimator refreshes.",
 "ar": "قارن سرعة تغيّر القناة داخل الـ slot بمعدل تحديث الـ estimator.",
 "eg": "قارن القناة بتتغير بسرعة قد إيه جوه الـ slot مع الـ estimator بيتحدّث كل قد إيه."
+},
+"ref": {
+"text": "E. Dahlman, S. Parkvall, J. Sköld, 5G NR: The Next Generation Wireless Access Technology, 2018",
+"kind": "textbook"
 }
 },
 "chest_eq-009": {
@@ -1432,6 +1508,10 @@
 "en": "Convert dB to linear first, then recall how averaging independent noise samples scales variance.",
 "ar": "حوّل من dB إلى القيمة الخطية أولًا، ثم تذكّر أثر متوسط عينات ضوضاء مستقلة على الـ variance.",
 "eg": "حوّل من dB للـ linear الأول، وافتكر الـ averaging لعينات noise مستقلة بيعمل إيه في الـ variance."
+},
+"ref": {
+"text": "S. M. Kay, Fundamentals of Statistical Signal Processing, Vol. I: Estimation Theory, ch. 3 (Cramer-Rao Lower Bound)",
+"kind": "textbook"
 }
 },
 "chest_eq-014": {
@@ -1505,6 +1585,10 @@
 "en": "Each subcarrier is a one-tap problem. Ask what gain the equalizer leaves on the symbol and how reliable each output is.",
 "ar": "كل subcarrier مسألة بمعامل واحد. اسأل: ما الـ gain الذي يتركه الـ equalizer على الرمز، وما مدى موثوقية كل خرج؟",
 "eg": "كل subcarrier مسألة tap واحد. اسأل نفسك: الـ equalizer بيسيب gain قد إيه على الرمز، وكل خرج موثوق فيه قد إيه؟"
+},
+"ref": {
+"text": "Tse & Viswanath, Fundamentals of Wireless Communication, ch. 8 (linear MMSE receiver)",
+"kind": "textbook"
 }
 },
 "chest_eq-021": {
@@ -1534,6 +1618,10 @@
 "en": "Look at what the equalizer does to the noise where the channel is very small, and how the decoder is told about it.",
 "ar": "انظر ماذا يفعل الـ equalizer بالضوضاء حيث تكون القناة صغيرة جدًا، وكيف يُبلَّغ الـ decoder بذلك.",
 "eg": "شوف الـ equalizer بيعمل إيه في الـ noise لما القناة تبقى صغيرة جدًا، والـ decoder بيعرف ده إزاي."
+},
+"ref": {
+"text": "J. G. Proakis and M. Salehi, Digital Communications, 5th ed. (linear equalization: zero-forcing and MSE criteria)",
+"kind": "textbook"
 }
 },
 "chest_eq-024": {
@@ -1684,6 +1772,10 @@
 "en": "Draw the parity-check matrix as a graph with two kinds of nodes, then think about what flows along the edges.",
 "ar": "ارسم مصفوفة الـ parity-check كرسم بياني بنوعين من العقد، ثم فكّر فيما ينتقل على الحواف.",
 "eg": "ارسم مصفوفة الـ parity-check كـ graph فيه نوعين من الـ nodes، وفكّر إيه اللي بيتنقل على الـ edges."
+},
+"ref": {
+"text": "Ryan & Lin, Channel Codes: Classical and Modern, ch. 5 (Low-Density Parity-Check Codes)",
+"kind": "textbook"
 }
 },
 "coding-005": {
@@ -1748,7 +1840,7 @@
 "eg": "اسأل إعادة الإرسال فيها إيه في كل طريقة، والمستقبِل لازم يخزّن إيه عشان يستفيد منها."
 },
 "ref": {
-"text": "Dahlman, Parkvall & Skold, 4G: LTE/LTE-Advanced for Mobile Broadband, chapter on hybrid ARQ with soft combining",
+"text": "Dahlman, Parkvall & Skold, 4G: LTE/LTE-Advanced for Mobile Broadband, ch. 12 (Retransmission Protocols), §12.1 (Hybrid ARQ with soft combining)",
 "kind": "textbook"
 }
 },
@@ -1922,6 +2014,10 @@
 "en": "Compare the two channel types by block length and by how fast the decoder must run, then match each code's strength.",
 "ar": "قارن نوعي القنوات من حيث طول الـ block وسرعة الـ decoder المطلوبة، ثم طابق نقطة قوة كل code.",
 "eg": "قارن نوعين القنوات من ناحية طول الـ block وسرعة الـ decoder المطلوبة، وشوف كل code قوته فين."
+},
+"ref": {
+"text": "T. Richardson and S. Kudekar, \"Design of low-density parity check codes for 5G New Radio,\" IEEE Communications Magazine, 2018",
+"kind": "paper"
 }
 },
 "coding-027": {
@@ -1997,7 +2093,7 @@
 "eg": "حدّد الأول طول الـ mother code من عدد الـ coded bits وأقل rate مسموح، وبعدين قارنه بعدد الـ bits اللي هتتبعت."
 },
 "ref": {
-"text": "3GPP TS 38.212 §5.3.1 (Polar coding, mother code length) and §5.4.1.1 (Sub-block interleaving and bit selection)",
+"text": "3GPP TS 38.212 §5.3.1 (Polar coding, mother code length), §5.4.1.1 (Sub-block interleaving) and §5.4.1.2 (Bit selection)",
 "kind": "standard"
 }
 },
@@ -2050,6 +2146,10 @@
 "en": "Avoid shifting the whole delay line each sample; think about how the index wraps cheaply.",
 "ar": "تجنب إزاحة خط التأخير كله مع كل عينة؛ فكّر كيف يلتف المؤشر بتكلفة قليلة.",
 "eg": "ما تزحزحش الـ delay line كله مع كل عينة؛ فكّر إزاي الـ index يلف بأرخص طريقة."
+},
+"ref": {
+"text": "S. M. Kuo, B. H. Lee, W. Tian, Real-Time Digital Signal Processing: Fundamentals, Implementations and Applications, 3rd ed., 2013",
+"kind": "textbook"
 }
 },
 "coding_dsp-005": {
@@ -2057,6 +2157,10 @@
 "en": "Think about what the inner loop costs per tap and how wide the running sum must be.",
 "ar": "فكّر في تكلفة الحلقة الداخلية لكل معامل، وفي عرض المجمّع اللازم للمجموع.",
 "eg": "فكّر الـ inner loop بتكلف قد إيه لكل tap، والـ accumulator لازم يبقى عرضه كام bit."
+},
+"ref": {
+"text": "S. M. Kuo, B. H. Lee, W. Tian, Real-Time Digital Signal Processing: Fundamentals, Implementations and Applications, 3rd ed., 2013",
+"kind": "textbook"
 }
 },
 "coding_dsp-006": {
@@ -2086,6 +2190,10 @@
 "en": "Correlation is a convolution with a reversed, conjugated sequence; which transform makes convolution cheap?",
 "ar": "الارتباط هو التفاف مع تسلسل معكوس ومرافق؛ أي تحويل يجعل الالتفاف رخيصاً؟",
 "eg": "الـ correlation هو convolution مع sequence معكوس و conjugate؛ أنهي transform بيخلي الـ convolution رخيص؟"
+},
+"ref": {
+"text": "A. V. Oppenheim and R. W. Schafer, Discrete-Time Signal Processing, 3rd ed., 2010 (implementing linear convolution with the DFT)",
+"kind": "textbook"
 }
 },
 "coding_dsp-009": {
@@ -2093,6 +2201,10 @@
 "en": "Find candidates first, then decide which one wins when two are too close.",
 "ar": "أوجد المرشحين أولاً، ثم قرّر من يفوز عندما يكون اثنان متقاربين جداً.",
 "eg": "طلّع الـ candidates الأول، وبعدين قرّر مين يكسب لما اتنين يبقوا قريبين من بعض."
+},
+"ref": {
+"text": "SciPy reference documentation, scipy.signal.find_peaks (height and distance conditions)",
+"kind": "standard"
 }
 },
 "coding_dsp-010": {
@@ -2144,6 +2256,10 @@
 "en": "Look for a product of sums that contains two of the four cross terms you need.",
 "ar": "ابحث عن حاصل ضرب مجموعين يحتوي على حدّين من الحدود الأربعة المطلوبة.",
 "eg": "دوّر على حاصل ضرب مجموعين جواه اتنين من الأربع حدود اللي محتاجهم."
+},
+"ref": {
+"text": "R. G. Lyons, Understanding Digital Signal Processing, 3rd ed., §13.4 (Fast Multiplication of Complex Numbers)",
+"kind": "textbook"
 }
 },
 "coding_dsp-015": {
@@ -2173,6 +2289,10 @@
 "en": "Think about byte order, pointer alignment and buffer sizes before you write the loop.",
 "ar": "فكّر في ترتيب البايتات ومحاذاة المؤشرات وأحجام المخازن قبل كتابة الحلقة.",
 "eg": "فكّر في ترتيب الـ bytes والـ alignment بتاع الـ pointers وأحجام الـ buffers قبل ما تكتب الـ loop."
+},
+"ref": {
+"text": "ISO/IEC 9899:2011 (C11), §6.3.2.3 (pointer conversions and alignment) and §6.5 (effective type / aliasing rule)",
+"kind": "standard"
 }
 },
 "coding_dsp-018": {
@@ -2180,6 +2300,10 @@
 "en": "Ask what differs between y and x besides noise: timing, amplitude, phase. Remove those first.",
 "ar": "فكّر فيما يختلف بين y و x غير الضوضاء: التوقيت والسعة والـ phase، وأزل ذلك أولاً.",
 "eg": "فكّر إيه اللي مختلف بين y و x غير الـ noise: التوقيت والـ gain والـ phase، وشيلهم الأول."
+},
+"ref": {
+"text": "Kay, Fundamentals of Statistical Signal Processing, Vol. I: Estimation Theory (least-squares estimation)",
+"kind": "textbook"
 }
 },
 "coding_dsp-019": {
@@ -2387,7 +2511,7 @@
 "eg": "حوّل الفرق من dB لنسبة خطية وقارنها بحجم الـ FFT."
 },
 "ref": {
-"text": "Oppenheim & Schafer, Discrete-Time Signal Processing, 3rd ed., ch. 8 (The Discrete Fourier Transform; Parseval's relation)",
+"text": "Oppenheim & Schafer, Discrete-Time Signal Processing, 3rd ed., ch. 8 (The Discrete Fourier Transform)",
 "kind": "textbook"
 }
 },
@@ -2418,6 +2542,10 @@
 "en": "Decide what you count per MCS, and what you do with lines that do not fit the pattern.",
 "ar": "حدّد ما الذي تعدّه لكل MCS، وماذا تفعل بالأسطر التي لا تطابق النمط.",
 "eg": "حدّد هتعدّ إيه لكل MCS، وهتعمل إيه في السطور اللي مش ماشية على النمط."
+},
+"ref": {
+"text": "Beazley & Jones, Python Cookbook, 3rd ed. (strings and text; regular expressions)",
+"kind": "textbook"
 }
 },
 "coding_dsp-041": {
@@ -2480,6 +2608,10 @@
 "en": "Think about what must stay identical between runs, and how a failure should point you to the cause.",
 "ar": "فكّر فيما يجب أن يبقى ثابتا بين التشغيلات، وكيف يدلّك الفشل على السبب.",
 "eg": "فكّر إيه اللي لازم يفضل ثابت بين كل تشغيلة والتانية، وإزاي الفشل يدلّك على السبب."
+},
+"ref": {
+"text": "B. Okken, Python Testing with pytest, 2nd ed., 2022 (fixtures and parametrization)",
+"kind": "textbook"
 }
 },
 "coding_dsp-047": {
@@ -2498,6 +2630,10 @@
 "en": "Look for work that is done and then undone, and for memory that is allocated only to be thrown away.",
 "ar": "ابحث عن عمل يُنجز ثم يُلغى، وعن ذاكرة تُحجز ثم تُهمل فورا.",
 "eg": "دوّر على شغل بيتعمل وبعدين بيتلغي، وعلى memory بتتحجز وتترمي على طول."
+},
+"ref": {
+"text": "M. Gorelick and I. Ozsvald, High Performance Python, 2nd ed., 2020, ch. 6 (Matrix and Vector Computation)",
+"kind": "textbook"
 }
 },
 "coding_dsp-049": {
@@ -2518,7 +2654,7 @@
 "eg": "ابدأ من عدد حالات الـ encoder، وبعدين اسأل لازم تحفظ إيه لكل حالة بعد كل زوج بيوصل."
 },
 "ref": {
-"text": "Lin & Costello, Error Control Coding, 2nd ed., ch. 12 (Optimum Decoding of Convolutional Codes)",
+"text": "Lin & Costello, Error Control Coding, 2nd ed., ch. 12 (decoding of convolutional codes)",
 "kind": "textbook"
 }
 },
@@ -2549,6 +2685,10 @@
 "en": "Ask what each new gain value depends on, and whether working in dB changes the picture.",
 "ar": "اسأل نفسك: على ماذا تعتمد كل قيمة جديدة للـ gain، وهل العمل بالـ dB يغيّر الصورة؟",
 "eg": "اسأل نفسك كل قيمة gain جديدة بتعتمد على إيه، وهل الشغل بالـ dB بيغيّر الموضوع؟"
+},
+"ref": {
+"text": "Lyons, Understanding Digital Signal Processing, 3rd ed., ch. 13 (automatic gain control)",
+"kind": "textbook"
 }
 },
 "coding_dsp-054": {
@@ -2556,6 +2696,10 @@
 "en": "Decide what 'equal' means at each step of the chain, and where you would look first when they differ.",
 "ar": "حدّد معنى «التطابق» في كل مرحلة من السلسلة، وأين تبحث أولاً عند ظهور اختلاف.",
 "eg": "حدّد يعني إيه «متطابق» في كل مرحلة، وهتبص فين الأول لما يطلع فرق."
+},
+"ref": {
+"text": "Bergeron, Writing Testbenches: Functional Verification of HDL Models, 2nd ed.",
+"kind": "textbook"
 }
 },
 "coding_dsp-055": {
@@ -2563,6 +2707,10 @@
 "en": "Think about who owns the sample memory, and what happens when a downstream block is slower.",
 "ar": "فكّر في من يملك ذاكرة العينات، وماذا يحدث عندما يكون الـ block التالي أبطأ.",
 "eg": "فكّر مين اللي مالك memory العينات، وإيه اللي يحصل لو الـ block اللي بعده أبطأ."
+},
+"ref": {
+"text": "Stroustrup & Sutter (eds.), C++ Core Guidelines, sections on Interfaces and Performance",
+"kind": "standard"
 }
 },
 "coding_dsp-056": {
@@ -2570,6 +2718,10 @@
 "en": "Ask which results you really need to keep at the end, and estimate the bytes before you run.",
 "ar": "اسأل ما النتائج التي تحتاج فعلاً إلى الاحتفاظ بها في النهاية، وقدّر عدد الـ bytes قبل التشغيل.",
 "eg": "اسأل نفسك محتاج تحتفظ بإيه فعلاً في الآخر، واحسب الـ bytes قبل ما تشغّل."
+},
+"ref": {
+"text": "Harris et al., \"Array programming with NumPy\", Nature 585, 2020",
+"kind": "paper"
 }
 },
 "coding_dsp-057": {
@@ -2577,6 +2729,10 @@
 "en": "The glitch period matches some size in the system. What must survive from one block to the next?",
 "ar": "فترة تكرار الخلل تطابق حجماً ما في النظام. ما الذي يجب أن ينتقل من block إلى الذي يليه؟",
 "eg": "فترة الـ glitch بتساوي حجم معيّن في السيستم. إيه اللي لازم يتنقل من block للي بعده؟"
+},
+"ref": {
+"text": "A. V. Oppenheim and R. W. Schafer, Discrete-Time Signal Processing, 3rd ed., 2010",
+"kind": "textbook"
 }
 },
 "coding_dsp-058": {
@@ -2595,6 +2751,10 @@
 "en": "Count real multiplies per output sample first, then compare the per-second total with what the processor offers.",
 "ar": "احسب أولاً عدد عمليات الضرب الحقيقية لكل عينة خرج، ثم قارن الإجمالي في الثانية بما يوفره المعالج.",
 "eg": "عدّ الأول عمليات الضرب الحقيقية لكل عينة خرج، وبعدين قارن الإجمالي في الثانية باللي المعالج يقدر عليه."
+},
+"ref": {
+"text": "harris, Multirate Signal Processing for Communication Systems (polyphase decimation filters)",
+"kind": "textbook"
 }
 },
 "coding_dsp-060": {
@@ -2631,6 +2791,10 @@
 "en": "A BLER point is noisy. Choose a metric measured in dB and know its statistical spread first.",
 "ar": "نقطة الـ BLER الواحدة مشوّشة إحصائياً. اختر مقياساً بالـ dB واعرف تشتته الإحصائي أولاً.",
 "eg": "نقطة BLER لوحدها فيها noise إحصائي. اختار مقياس بالـ dB واعرف الـ spread بتاعه الأول."
+},
+"ref": {
+"text": "Jeruchim, Balaban & Shanmugan, Simulation of Communication Systems, 2nd ed. (Monte Carlo error-rate estimation and confidence intervals)",
+"kind": "textbook"
 }
 },
 "coding_dsp-064": {
@@ -2693,6 +2857,10 @@
 "en": "Ask what the offset does to the phase across the preamble, and how long you can sum before it hurts.",
 "ar": "اسأل نفسك ماذا يفعل الـ offset بالـ phase على طول الـ preamble، وكم يمكن أن تجمع قبل أن يضرّ ذلك.",
 "eg": "اسأل نفسك الـ offset بيعمل إيه في الـ phase على طول الـ preamble، وتقدر تجمع قد إيه قبل ما يبوّظ الدنيا."
+},
+"ref": {
+"text": "T. M. Schmidl and D. C. Cox, \"Robust frequency and timing synchronization for OFDM\", IEEE Trans. Communications, 1997",
+"kind": "paper"
 }
 },
 "detection-005": {
@@ -2810,6 +2978,10 @@
 "en": "Work out how much the phase rotates from the first preamble sample to the last at that offset.",
 "ar": "احسب مقدار دوران الـ phase من أول عينة في الـ preamble إلى آخر عينة عند هذا الـ offset.",
 "eg": "احسب الـ phase بيلف قد إيه من أول sample في الـ preamble لآخر sample عند الـ offset ده."
+},
+"ref": {
+"text": "M. A. Richards, Fundamentals of Radar Signal Processing, 2nd ed. (matched filter Doppler mismatch and noncoherent integration)",
+"kind": "textbook"
 }
 },
 "detection-016": {
@@ -2828,6 +3000,10 @@
 "en": "Recall the closed-form link between Pfa, the number of reference cells and the scale factor, then invert it.",
 "ar": "تذكّر العلاقة المغلقة بين Pfa وعدد الـ reference cells ومعامل الـ threshold، ثم اعكسها.",
 "eg": "افتكر العلاقة اللي بتربط Pfa بعدد الـ reference cells ومعامل الـ threshold، واعكسها."
+},
+"ref": {
+"text": "M. A. Richards, J. A. Scheer, W. A. Holm, Principles of Modern Radar: Basic Principles, 2010 (constant false alarm rate detectors)",
+"kind": "textbook"
 }
 },
 "detection-018": {
@@ -2835,6 +3011,10 @@
 "en": "Ask what is different between lab and field at the detector input, and what your threshold assumed.",
 "ar": "اسأل ما الذي يختلف بين المعمل والميدان عند دخل الـ detector، وما الذي افترضه الـ threshold.",
 "eg": "اسأل نفسك إيه اللي اختلف بين المعمل والـ field عند دخل الـ detector، والـ threshold كان مفترض إيه."
+},
+"ref": {
+"text": "S. M. Kay, Fundamentals of Statistical Signal Processing, Vol. II: Detection Theory",
+"kind": "textbook"
 }
 },
 "detection-019": {
@@ -2985,6 +3165,10 @@
 "en": "A complex FFT input has two slots, real and imaginary; then recall the symmetry of a real signal's spectrum.",
 "ar": "دخل الـ FFT المركّب له خانتان: حقيقية وتخيلية؛ ثم تذكّر تماثل طيف الإشارة الحقيقية.",
 "eg": "دخل الـ FFT الـ complex فيه خانتين: real و imaginary؛ وافتكر تماثل طيف الإشارة الـ real."
+},
+"ref": {
+"text": "R. G. Lyons, Understanding Digital Signal Processing, 3rd ed., ch. 13 (Digital Signal Processing Tricks)",
+"kind": "textbook"
 }
 },
 "dft_fft-007": {
@@ -3344,6 +3528,10 @@
 "en": "The product of two 16-bit values needs more bits; think about widening, several running sums, and leftovers.",
 "ar": "حاصل ضرب قيمتين 16-bit يحتاج بتات أكثر؛ فكّر في التوسيع، وعدة مجاميع مستقلة، والعناصر المتبقية.",
 "eg": "ضرب قيمتين 16-bit محتاج bits أكتر؛ فكّر في التوسيع، وكذا مجموع مستقل، والعناصر اللي بتفضل في الآخر."
+},
+"ref": {
+"text": "J. L. Hennessy and D. A. Patterson, Computer Architecture: A Quantitative Approach, 6th ed., ch. 4 (Data-Level Parallelism in Vector, SIMD, and GPU Architectures)",
+"kind": "textbook"
 }
 },
 "dsp_performance-005": {
@@ -3351,6 +3539,10 @@
 "en": "Expand the complex product into real operations first, then ask where the I and Q samples should sit in the registers.",
 "ar": "افرد حاصل الضرب المركّب إلى عمليات حقيقية أولاً، ثم اسأل أين يجب أن تقع عينات I و Q داخل الـ registers.",
 "eg": "فُك الضرب المركّب لعمليات حقيقية الأول، وبعدين اسأل نفسك عينات I و Q المفروض تبقى فين جوه الـ registers."
+},
+"ref": {
+"text": "J. L. Hennessy and D. A. Patterson, Computer Architecture: A Quantitative Approach, 6th ed., ch. 4 (Data-Level Parallelism in Vector, SIMD, and GPU Architectures)",
+"kind": "textbook"
 }
 },
 "dsp_performance-006": {
@@ -3358,6 +3550,10 @@
 "en": "The compiler can tell you its reason; then think about what it cannot prove about your pointers and loop iterations.",
 "ar": "يستطيع الـ compiler أن يخبرك بالسبب؛ ثم فكّر فيما لا يستطيع إثباته عن المؤشرات وتكرارات الحلقة.",
 "eg": "الـ compiler يقدر يقولك السبب؛ وبعدين فكّر إيه اللي مش قادر يثبته عن الـ pointers ولفّات الـ loop."
+},
+"ref": {
+"text": "LLVM documentation, \"Auto-Vectorization in LLVM\" (loop vectorizer diagnostics); GCC manual, \"Options That Control Optimization\"",
+"kind": "standard"
 }
 },
 "dsp_performance-007": {
@@ -3376,6 +3572,10 @@
 "en": "First find who is calling it and why; the best copy is the one you never make.",
 "ar": "اعرف أولاً من يستدعيه ولماذا؛ أفضل نسخ هو الذي لا تقوم به أصلاً.",
 "eg": "اعرف الأول مين اللي بيناديه وليه؛ أحسن copy هو اللي متعملوش أصلاً."
+},
+"ref": {
+"text": "Brendan Gregg, Systems Performance: Enterprise and the Cloud, 2nd ed., 2020, ch. 6 (CPUs)",
+"kind": "textbook"
 }
 },
 "dsp_performance-009": {
@@ -3383,6 +3583,10 @@
 "en": "Think about fixed costs per launch and per transfer, and whether the whole round trip fits in one slot.",
 "ar": "فكّر في التكاليف الثابتة لكل تشغيل ولكل نقل بيانات، وهل تتسع الرحلة كاملة داخل slot واحد.",
 "eg": "فكّر في التكلفة الثابتة لكل launch ولكل نقل داتا، وهل الرحلة كلها تدخل في slot واحد."
+},
+"ref": {
+"text": "David B. Kirk and Wen-mei W. Hwu, Programming Massively Parallel Processors: A Hands-on Approach",
+"kind": "textbook"
 }
 },
 "dsp_performance-010": {
@@ -3401,6 +3605,10 @@
 "en": "Ask what could make one run differ from the next, and how you know both versions really did the same work.",
 "ar": "اسأل ما الذي قد يجعل تشغيلاً يختلف عن الآخر، وكيف تتأكد أن النسختين أدّتا العمل نفسه فعلاً.",
 "eg": "اسأل إيه اللي ممكن يخلّي تشغيلة تختلف عن التانية، وإزاي تتأكد إن النسختين عملوا نفس الشغل فعلاً."
+},
+"ref": {
+"text": "Brendan Gregg, Systems Performance: Enterprise and the Cloud, 2nd ed., 2020, ch. 12 (Benchmarking)",
+"kind": "textbook"
 }
 },
 "dsp_performance-012": {
@@ -3415,6 +3623,10 @@
 "en": "Find the natural independent units of work in a slot, then think about where each thread's data lives.",
 "ar": "حدّد وحدات العمل المستقلة طبيعياً داخل الـ slot، ثم فكّر أين تقع بيانات كل thread.",
 "eg": "شوف وحدات الشغل المستقلة جوه الـ slot، وبعدين فكّر داتا كل thread موجودة فين."
+},
+"ref": {
+"text": "3GPP TS 38.211, NR; Physical channels and modulation, clause 4 (Frame structure and physical resources: numerologies, frames, slots)",
+"kind": "standard"
 }
 },
 "dsp_performance-014": {
@@ -3422,6 +3634,10 @@
 "en": "Averages hide the cause; trace one slow event and look at everything outside the kernel itself.",
 "ar": "المتوسطات تخفي السبب؛ تتبّع حدثاً بطيئاً واحداً وانظر إلى كل ما هو خارج الـ kernel نفسه.",
 "eg": "المتوسط بيخبّي السبب؛ تتبّع حدث بطيء واحد وبُص على كل حاجة بره الـ kernel نفسه."
+},
+"ref": {
+"text": "David B. Kirk and Wen-mei W. Hwu, Programming Massively Parallel Processors: A Hands-on Approach",
+"kind": "textbook"
 }
 },
 "dsp_performance-015": {
@@ -3440,6 +3656,10 @@
 "en": "Same arithmetic, different addresses: think about how addresses map onto cache sets and pages.",
 "ar": "الحساب نفسه لكن العناوين مختلفة: فكّر كيف تُسقَط العناوين على الـ cache sets والصفحات.",
 "eg": "نفس الحساب بس العناوين مختلفة: فكّر العناوين بتتوزع إزاي على الـ cache sets والـ pages."
+},
+"ref": {
+"text": "Ulrich Drepper, \"What Every Programmer Should Know About Memory\", 2007 (section 3, CPU caches, incl. associativity; section 4, virtual memory and TLB)",
+"kind": "paper"
 }
 },
 "dsp_performance-017": {
@@ -3449,7 +3669,7 @@
 "eg": "اسأل كل thread شغال فين، والميموري بتاعته اتحجزت فين، وكارت الشبكة متوصل بأنهي socket."
 },
 "ref": {
-"text": "Drepper, \"What Every Programmer Should Know About Memory\", 2007 (NUMA support)",
+"text": "Ulrich Drepper, \"What Every Programmer Should Know About Memory\", 2007, section 5 (NUMA support)",
 "kind": "paper"
 }
 },
@@ -3467,7 +3687,7 @@
 "eg": "فكّر إزاي تحسب أسوأ حالة للوقت مش المتوسط، وإيه اللي بيخلّي التوقيت مش مضمون."
 },
 "ref": {
-"text": "Liu & Layland, \"Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment\", Journal of the ACM, 1973",
+"text": "C. L. Liu and J. W. Layland, \"Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment\", Journal of the ACM, vol. 20, no. 1, pp. 46-61, 1973",
 "kind": "paper"
 }
 },
@@ -3476,6 +3696,10 @@
 "en": "Ask who moves each sample, how often the CPU is interrupted, and what happens while the CPU is busy.",
 "ar": "اسأل: من ينقل كل عيّنة، وكم مرة يُقاطَع الـ CPU، وماذا يحدث أثناء انشغاله؟",
 "eg": "اسأل نفسك: مين بينقل كل sample، والـ CPU بيتقاطع كل قد إيه، وإيه اللي بيحصل وهو مشغول؟"
+},
+"ref": {
+"text": "T. B. Welch, C. H. G. Wright and M. G. Morrow, Real-Time Digital Signal Processing from MATLAB to C with the TMS320C6x DSPs",
+"kind": "textbook"
 }
 },
 "embedded-003": {
@@ -3483,6 +3707,10 @@
 "en": "Cycle estimates assume ideal memory and an ideal pipeline. List what the real target adds, then measure.",
 "ar": "تقدير الـ cycles يفترض ذاكرة و pipeline مثاليين. عدّد ما يضيفه الـ target الحقيقي ثم قِس.",
 "eg": "تقدير الـ cycles بيفترض memory و pipeline مثاليين. شوف الـ target الحقيقي بيزوّد إيه وبعدين قيس."
+},
+"ref": {
+"text": "Robert Oshana, DSP Software Development Techniques for Embedded and Real-Time Systems, 2006, chapter \"Optimizing DSP Software\"",
+"kind": "textbook"
 }
 },
 "embedded-004": {
@@ -3490,6 +3718,10 @@
 "en": "Compare blocks by how fixed their algorithm is, how heavy the computation is, and the cost of changing them later.",
 "ar": "قارن الـ blocks حسب ثبات الخوارزمية، وحجم الحسابات، وتكلفة تعديلها لاحقاً.",
 "eg": "قارن الـ blocks من ناحية الخوارزمية ثابتة قد إيه، والحسابات تقيلة قد إيه، وتكلفة تغييرها بعدين."
+},
+"ref": {
+"text": "Wayne Wolf, Computers as Components: Principles of Embedded Computing System Design",
+"kind": "textbook"
 }
 },
 "embedded-005": {
@@ -3508,6 +3740,10 @@
 "en": "Split power into switching and leakage, then ask when the modem can simply do less or be off.",
 "ar": "قسّم القدرة إلى switching و leakage، ثم اسأل متى يمكن للـ modem أن يعمل أقل أو يتوقف.",
 "eg": "قسّم الـ power لـ switching و leakage، وبعدين اسأل إمتى الـ modem يقدر يشتغل أقل أو يقفل خالص."
+},
+"ref": {
+"text": "Jan Rabaey, Low Power Design Essentials, 2009",
+"kind": "textbook"
 }
 },
 "embedded-007": {
@@ -3515,6 +3751,10 @@
 "en": "While the ISR runs, other work is blocked. What is the minimum it must do right now?",
 "ar": "أثناء تنفيذ الـ ISR يتعطّل باقي العمل. ما أقل ما يجب فعله الآن؟",
 "eg": "طول ما الـ ISR شغّال باقي الشغل واقف. إيه أقل حاجة لازم تتعمل دلوقتي؟"
+},
+"ref": {
+"text": "Michael Barr and Anthony Massa, Programming Embedded Systems, 2nd ed., 2006",
+"kind": "textbook"
 }
 },
 "embedded-008": {
@@ -3533,6 +3773,10 @@
 "en": "You cannot wait and watch. How do you capture the moment of failure and replay it in the lab?",
 "ar": "لا يمكنك الانتظار والمراقبة. كيف تلتقط لحظة الفشل وتعيد إنتاجها في المعمل؟",
 "eg": "مش هتقعد تستنّى وتتفرّج. إزاي تمسك لحظة الـ failure وتعيدها في المعمل؟"
+},
+"ref": {
+"text": "David J. Agans, Debugging: The 9 Indispensable Rules for Finding Even the Most Elusive Software and Hardware Problems, 2002",
+"kind": "textbook"
 }
 },
 "embedded-010": {
@@ -3540,6 +3784,10 @@
 "en": "Decide where the two implementations are compared, what counts as a match, and how the comparison is repeated.",
 "ar": "حدّد أين تُقارَن النسختان، وما الذي يُعدّ تطابقاً، وكيف تتكرر المقارنة.",
 "eg": "حدّد هتقارن النسختين فين، وإيه اللي يتحسب تطابق، والمقارنة هتتكرر إزاي."
+},
+"ref": {
+"text": "Wayne T. Padgett and David V. Anderson, Fixed-Point Signal Processing, Synthesis Lectures on Signal Processing, 2009",
+"kind": "textbook"
 }
 },
 "embedded-011": {
@@ -3580,6 +3828,10 @@
 "en": "Compare the cost per event with the cost of waiting, at very low and very high event rates.",
 "ar": "قارن تكلفة كل event بتكلفة الانتظار، عند معدلات events منخفضة جداً ومرتفعة جداً.",
 "eg": "قارن تكلفة كل event بتكلفة الانتظار، لمّا الـ events تبقى قليلة قوي ولمّا تبقى كتيرة قوي."
+},
+"ref": {
+"text": "David A. Patterson and John L. Hennessy, Computer Organization and Design: The Hardware/Software Interface, 1st ed., 1994, ch. 8 (Interfacing Processors and Peripherals)",
+"kind": "textbook"
 }
 },
 "embedded-015": {
@@ -3587,6 +3839,10 @@
 "en": "Ask what failure it must catch, and whether a hung system could still feed it by accident.",
 "ar": "اسأل ما العطل الذي يجب أن يكتشفه، وهل يمكن لنظام متوقف أن يغذّيه بالخطأ؟",
 "eg": "اسأل هو المفروض يمسك أنهي عطل، وهل سيستم معلّق ممكن يفضل يغذّيه بالغلط؟"
+},
+"ref": {
+"text": "Philip Koopman, Better Embedded System Software, 2010",
+"kind": "textbook"
 }
 },
 "embedded-016": {
@@ -3605,6 +3861,10 @@
 "en": "Think about how many machine instructions the read takes, and what can run between them.",
 "ar": "فكّر في عدد تعليمات الآلة اللازمة لقراءة العدّاد، وما الذي قد يُنفَّذ بينها.",
 "eg": "فكّر القراءة دي بتاخد كام instruction، وإيه اللي ممكن يشتغل في النص بينهم."
+},
+"ref": {
+"text": "David E. Simon, An Embedded Software Primer, 1999",
+"kind": "textbook"
 }
 },
 "embedded-018": {
@@ -3625,7 +3885,7 @@
 "eg": "ابدأ بقاعدة priorities ثابتة على حسب الـ period، وبعدين اسأل: اختبار الـ utilisation ده دقيق ولا كافي بس؟"
 },
 "ref": {
-"text": "C. L. Liu and J. W. Layland, \"Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment\", Journal of the ACM, vol. 20, no. 1, 1973 (response-time analysis: Joseph & Pandya, The Computer Journal, 1986)",
+"text": "C. L. Liu and J. W. Layland, \"Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment\", Journal of the ACM, vol. 20, no. 1, pp. 46-61, 1973; response-time analysis: M. Joseph and P. Pandya, \"Finding Response Times in a Real-Time System\", The Computer Journal, vol. 29, no. 5, pp. 390-395, 1986",
 "kind": "paper"
 }
 },
@@ -3634,6 +3894,10 @@
 "en": "Count samples per slot, then bytes per sample; then ask when DMA comes back to the buffer you are reading.",
 "ar": "احسب عدد العينات في كل slot ثم عدد البايتات لكل عينة، ثم اسأل: متى يعود الـ DMA إلى الـ buffer الذي تقرؤه؟",
 "eg": "احسب عدد الـ samples في الـ slot وبعدين البايتات لكل sample، واسأل: الـ DMA هيرجع للـ buffer اللي بتقراه إمتى؟"
+},
+"ref": {
+"text": "Elecia White, Making Embedded Systems",
+"kind": "textbook"
 }
 },
 "embedded-021": {
@@ -3641,6 +3905,10 @@
 "en": "DMA and the CPU see the same memory through different paths. Which copy does the CPU read?",
 "ar": "الـ DMA والـ CPU يصلان إلى الذاكرة نفسها عبر مسارين مختلفين. أي نسخة يقرؤها الـ CPU؟",
 "eg": "الـ DMA والـ CPU بيوصلوا لنفس الميموري من طريقين مختلفين. الـ CPU بيقرا أنهي نسخة؟"
+},
+"ref": {
+"text": "Linux kernel documentation, Dynamic DMA mapping Guide (Documentation/core-api/dma-api-howto.rst)",
+"kind": "standard"
 }
 },
 "embedded-022": {
@@ -3659,6 +3927,10 @@
 "en": "Compare average-case speed with worst-case predictability. Which one does a hard deadline care about?",
 "ar": "قارن بين السرعة في الحالة المتوسطة وإمكانية التنبؤ بأسوأ حالة. أيهما يهمّ الـ deadline الصارم؟",
 "eg": "قارن بين السرعة في المتوسط وإنك تقدر تتوقع أسوأ حالة. الـ deadline الصارم يهمّه أنهي واحدة؟"
+},
+"ref": {
+"text": "R. Wilhelm et al., \"The Worst-Case Execution-Time Problem: Overview of Methods and Survey of Tools\", ACM Transactions on Embedded Computing Systems, 2008",
+"kind": "paper"
 }
 },
 "embedded-024": {
@@ -3677,6 +3949,10 @@
 "en": "How could you see, after the fact, how deep a stack has ever grown?",
 "ar": "كيف تعرف، بعد التشغيل، أقصى عمق وصل إليه الـ stack؟",
 "eg": "إزاي تعرف بعد التشغيل الـ stack وصل لأقصى عمق قد إيه؟"
+},
+"ref": {
+"text": "Jean J. Labrosse, MicroC/OS-II: The Real-Time Kernel, 2nd ed., 2002",
+"kind": "textbook"
 }
 },
 "embedded-026": {
@@ -3684,6 +3960,10 @@
 "en": "List everything that can delay the first instruction of your ISR after the hardware event.",
 "ar": "عدّد كل ما قد يؤخّر أول تعليمة في الـ ISR بعد وقوع الحدث في الـ hardware.",
 "eg": "اكتب كل حاجة ممكن تأخّر أول instruction في الـ ISR بعد ما الحدث يحصل في الـ hardware."
+},
+"ref": {
+"text": "Jean J. Labrosse, MicroC/OS-II: The Real-Time Kernel, 2nd ed., 2002",
+"kind": "textbook"
 }
 },
 "embedded-027": {
@@ -3691,6 +3971,10 @@
 "en": "The outlier is periodic. What else in the system runs on that period, and how would you see it?",
 "ar": "الحالة الشاذة دورية. ما الذي يعمل في النظام بالدورة نفسها، وكيف ترصده؟",
 "eg": "التأخير ده بيتكرر بانتظام. إيه تاني في السيستم بيشتغل بنفس الفترة، وإزاي تشوفه؟"
+},
+"ref": {
+"text": "Brendan Gregg, Systems Performance: Enterprise and the Cloud, 2nd ed., 2020, ch. 2 (Methodology) and chs. 13-15 (perf, Ftrace, BPF)",
+"kind": "textbook"
 }
 },
 "embedded-028": {
@@ -3698,6 +3982,10 @@
 "en": "Where can you store the bookkeeping for free blocks without using any extra memory?",
 "ar": "أين يمكن تخزين معلومات الـ blocks الحرة دون استخدام ذاكرة إضافية؟",
 "eg": "ممكن تخزّن معلومات الـ blocks الفاضية فين من غير ما تستخدم ميموري زيادة؟"
+},
+"ref": {
+"text": "Jean J. Labrosse, MicroC/OS-II: The Real-Time Kernel, 2nd ed., 2002",
+"kind": "textbook"
 }
 },
 "embedded-029": {
@@ -3718,7 +4006,7 @@
 "eg": "الـ hardware ده مش بيتعرف لوحده، فلازم حاجة توصفه للـ kernel وقت الـ boot."
 },
 "ref": {
-"text": "Devicetree Specification (devicetree.org), ch. 2, standard properties (compatible, reg, interrupts)",
+"text": "Devicetree Specification (devicetree.org), ch. 2: §2.3 Standard Properties (compatible, reg) and §2.4 Interrupts and Interrupt Mapping (interrupts)",
 "kind": "standard"
 }
 },
@@ -3734,6 +4022,10 @@
 "en": "What is the most expensive part of a printf call, and does it have to happen on the target?",
 "ar": "ما أكثر جزء مكلف في استدعاء printf، وهل يجب أن يُنفَّذ على الـ target نفسه؟",
 "eg": "إيه أغلى جزء في printf، وهل لازم يتعمل على الـ target نفسه؟"
+},
+"ref": {
+"text": "Zephyr Project documentation, Logging subsystem (deferred and dictionary-based logging)",
+"kind": "standard"
 }
 },
 "embedded-033": {
@@ -3777,6 +4069,10 @@
 "en": "With a hard per-slot deadline, think about what makes timing predictable rather than fast on average.",
 "ar": "مع deadline صارم لكل slot، فكّر فيما يجعل التوقيت متوقعا لا سريعا في المتوسط فقط.",
 "eg": "مع deadline صارم لكل slot، فكّر إيه اللي يخلي التوقيت متوقع، مش بس سريع في المتوسط."
+},
+"ref": {
+"text": "Giorgio Buttazzo, Hard Real-Time Computing Systems: Predictable Scheduling Algorithms and Applications, 3rd ed.",
+"kind": "textbook"
 }
 },
 "embedded-038": {
@@ -3784,6 +4080,10 @@
 "en": "Ask what logging and optimization level change besides the code itself: timing, memory layout, compiler assumptions.",
 "ar": "اسأل: ما الذي يغيّره الـ logging ومستوى الـ optimization غير الكود نفسه؟ التوقيت، توزيع الذاكرة، افتراضات الـ compiler.",
 "eg": "اسأل: الـ logging ومستوى الـ optimization بيغيّروا إيه غير الكود نفسه؟ التوقيت، شكل الذاكرة، افتراضات الـ compiler."
+},
+"ref": {
+"text": "Philip Koopman, Better Embedded System Software, 2010",
+"kind": "textbook"
 }
 },
 "embedded-039": {
@@ -3791,6 +4091,10 @@
 "en": "Two independent CPUs see the same memory: think ownership of indices, visibility order, and what happens if one side reboots.",
 "ar": "معالجان مستقلان يريان الذاكرة نفسها: فكّر في ملكية الـ indices، وترتيب ظهور البيانات، وماذا يحدث إذا أعاد أحدهما التشغيل.",
 "eg": "اتنين CPU مستقلين شايفين نفس الذاكرة: فكّر مين يملك الـ indices، وترتيب ظهور البيانات، ولو واحد فيهم عمل restart."
+},
+"ref": {
+"text": "OASIS, Virtual I/O Device (VIRTIO) Version 1.2, 2022, section 2.7 (Split Virtqueues)",
+"kind": "standard"
 }
 },
 "embedded-040": {
@@ -3800,7 +4104,7 @@
 "eg": "ابدأ قارن الـ utilization الكلي بالحد المعروف؛ ولو ما حسمش، احسب أسوأ response time لكل task."
 },
 "ref": {
-"text": "C. L. Liu and J. W. Layland, 'Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment', Journal of the ACM, 1973 (utilization bound); response-time iteration: M. Joseph and P. Pandya, 'Finding Response Times in a Real-Time System', The Computer Journal, 1986",
+"text": "C. L. Liu and J. W. Layland, \"Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment\", Journal of the ACM, vol. 20, no. 1, pp. 46-61, 1973 (utilization bound); response-time iteration: M. Joseph and P. Pandya, \"Finding Response Times in a Real-Time System\", The Computer Journal, vol. 29, no. 5, pp. 390-395, 1986",
 "kind": "paper"
 }
 },
@@ -3820,6 +4124,10 @@
 "en": "A watchdog reset is a symptom: ask who feeds it and why that code did not run in time.",
 "ar": "إعادة التشغيل من الـ watchdog عَرَض وليست السبب: اسأل من يغذّيه ولماذا لم يعمل ذلك الكود في وقته.",
 "eg": "الـ reset من الـ watchdog عَرَض مش السبب: اسأل مين بيغذّيه وليه الكود ده ما اشتغلش في وقته."
+},
+"ref": {
+"text": "Philip Koopman, Better Embedded System Software, 2010",
+"kind": "textbook"
 }
 },
 "embedded-043": {
@@ -3827,6 +4135,10 @@
 "en": "List everything that can interrupt or slow a thread on a general-purpose server, then remove each one.",
 "ar": "عدّد كل ما قد يقاطع أو يبطّئ الـ thread على خادم عام، ثم أزل كل واحد منها.",
 "eg": "اكتب كل حاجة ممكن تقاطع أو تبطّأ الـ thread على سيرفر عادي، وبعدين شيلهم واحدة واحدة."
+},
+"ref": {
+"text": "Linux kernel documentation: Real-time preemption (PREEMPT_RT) and The kernel's command-line parameters (isolcpus, nohz_full, irqaffinity)",
+"kind": "standard"
 }
 },
 "embedded-044": {
@@ -3848,6 +4160,10 @@
 "en": "Assume power can fail and the image can be malicious at any step: the unit must still boot something trusted.",
 "ar": "افترض أن الطاقة قد تنقطع وأن الـ image قد يكون خبيثا في أي خطوة: يجب أن يقلع الجهاز دائما بنسخة موثوقة.",
 "eg": "افترض إن الكهربا ممكن تقطع والـ image ممكن يكون خبيث في أي خطوة: الجهاز لازم برضه يقوم بنسخة موثوقة."
+},
+"ref": {
+"text": "UN Regulation No. 156, Uniform provisions concerning the approval of vehicles with regards to software update and software updates management system",
+"kind": "standard"
 }
 },
 "embedded-047": {
@@ -3877,6 +4193,10 @@
 "en": "Think about the extra path length to the second antenna, and what happens when a phase exceeds half a cycle.",
 "ar": "فكّر في فرق المسار الإضافي إلى الهوائي الثاني، وماذا يحدث عندما يتجاوز الـ phase نصف دورة.",
 "eg": "فكّر في فرق المسافة الزيادة للهوائي التاني، وإيه اللي بيحصل لما الـ phase يعدّي نص دورة."
+},
+"ref": {
+"text": "Stephen E. Lipsky, Microwave Passive Direction Finding",
+"kind": "textbook"
 }
 },
 "ew_sigint_df-002": {
@@ -3886,7 +4206,7 @@
 "eg": "إيه المنحنى اللي كل نقطه ليها نفس فرق المسافة عن نقطتين ثابتين؟"
 },
 "ref": {
-"text": "Torrieri, \"Statistical Theory of Passive Location Systems\", IEEE Trans. Aerospace and Electronic Systems, 1984",
+"text": "D. J. Torrieri, \"Statistical Theory of Passive Location Systems\", IEEE Transactions on Aerospace and Electronic Systems, vol. AES-20, no. 2, pp. 183-198, 1984",
 "kind": "paper"
 }
 },
@@ -3895,6 +4215,10 @@
 "en": "Compare how far the jammer's signal travels with how far the radar's echo travels.",
 "ar": "قارن المسافة التي تقطعها إشارة الـ jammer بالمسافة التي يقطعها صدى الرادار.",
 "eg": "قارن المسافة اللي بتمشيها إشارة الـ jammer بالمسافة اللي بيمشيها صدى الرادار."
+},
+"ref": {
+"text": "David Adamy, EW 101: A First Course in Electronic Warfare, 2001",
+"kind": "textbook"
 }
 },
 "ew_sigint_df-004": {
@@ -3926,7 +4250,7 @@
 "eg": "بص على الـ rank بتاع covariance المصادر لما الإشارتين يبقوا نسخ من بعض."
 },
 "ref": {
-"text": "Shan, Wax and Kailath, \"On Spatial Smoothing for Direction-of-Arrival Estimation of Coherent Signals\", IEEE Trans. ASSP, 1985",
+"text": "T.-J. Shan, M. Wax and T. Kailath, \"On Spatial Smoothing for Direction-of-Arrival Estimation of Coherent Signals\", IEEE Transactions on Acoustics, Speech, and Signal Processing, vol. 33, no. 4, pp. 806-811, 1985",
 "kind": "paper"
 }
 },
@@ -3981,7 +4305,7 @@
 "eg": "قارن الإحصاءات المعمولة بالإيد بالـ features المتعلَّمة: البيانات المطلوبة، التكلفة، والأداء في ظروف جديدة."
 },
 "ref": {
-"text": "O'Shea, Roy and Clancy, \"Over-the-Air Deep Learning Based Radio Signal Classification\", IEEE Journal of Selected Topics in Signal Processing, 2018",
+"text": "T. J. O'Shea, T. Roy and T. C. Clancy, \"Over-the-Air Deep Learning Based Radio Signal Classification\", IEEE Journal of Selected Topics in Signal Processing, vol. 12, no. 1, pp. 168-179, 2018",
 "kind": "paper"
 }
 },
@@ -3990,6 +4314,10 @@
 "en": "List what differs between the chamber and the real installation, from the environment to the array itself.",
 "ar": "عدّد ما يختلف بين الغرفة والتركيب الفعلي، من البيئة إلى المصفوفة نفسها.",
 "eg": "اكتب إيه اللي بيختلف بين الـ chamber والتركيب الحقيقي، من البيئة لحد الـ array نفسها."
+},
+"ref": {
+"text": "Engin Tuncer and Benjamin Friedlander (eds.), Classical and Modern Direction-of-Arrival Estimation, 2009, chapter \"Calibration in Array Processing\" (Viberg, Lanne and Lundgren)",
+"kind": "textbook"
 }
 },
 "ew_sigint_df-013": {
@@ -4063,6 +4391,10 @@
 "en": "Think of a vernier scale: one coarse reading you can trust, one fine reading that repeats.",
 "ar": "فكّر في مقياس vernier: قراءة خشنة موثوقة وقراءة دقيقة تتكرر.",
 "eg": "فكّر في الـ vernier: قراءة خشنة تثق فيها وقراءة دقيقة بتتكرر."
+},
+"ref": {
+"text": "E. Jacobs and E. W. Ralston, \"Ambiguity Resolution in Interferometry\", IEEE Transactions on Aerospace and Electronic Systems, vol. AES-17, no. 6, pp. 766-780, 1981",
+"kind": "paper"
 }
 },
 "filters-001": {
@@ -4092,6 +4424,10 @@
 "en": "A rule of thumb links tap count to stopband attenuation and the transition width as a fraction of Fs.",
 "ar": "توجد قاعدة تقريبية تربط عدد الـ taps بتوهين الـ stopband وعرض الـ transition band كنسبة من Fs.",
 "eg": "فيه قاعدة تقريبية بتربط عدد الـ taps بتوهين الـ stopband وعرض الـ transition band كنسبة من Fs."
+},
+"ref": {
+"text": "fredric j. harris, Multirate Signal Processing for Communication Systems, 2004, ch. 3 (Digital Filters)",
+"kind": "textbook"
 }
 },
 "filters-004": {
@@ -4143,6 +4479,10 @@
 "en": "Look at the impulse response of an ideal lowpass with its cutoff at a quarter of the sample rate.",
 "ar": "انظر إلى الـ impulse response لمرشح lowpass مثالي تردد قطعه عند ربع معدل العينات.",
 "eg": "بص على الـ impulse response لفلتر lowpass مثالي الـ cutoff بتاعه عند ربع الـ sample rate."
+},
+"ref": {
+"text": "fredric j. harris, Multirate Signal Processing for Communication Systems, 2004, ch. 8 (Half-band Filters)",
+"kind": "textbook"
 }
 },
 "filters-009": {
@@ -4163,7 +4503,7 @@
 "eg": "فين على الـ unit circle لازم الاستجابة تبقى صفر بالظبط، وإيه اللي يتحط جنبه عشان الباقي يفضل مسطح؟"
 },
 "ref": {
-"text": "Proakis & Manolakis, Digital Signal Processing: Principles, Algorithms, and Applications, 4th ed., ch. 5 (pole-zero placement, notch filters)",
+"text": "Proakis & Manolakis, Digital Signal Processing: Principles, Algorithms, and Applications, 4th ed., ch. 5 (Frequency-Domain Analysis of LTI Systems)",
 "kind": "textbook"
 }
 },
@@ -4218,7 +4558,7 @@
 "eg": "الأول احسب الـ transition band كنسبة من الـ sample rate؛ عدد الـ taps بيتناسب مع التوهين على النسبة دي."
 },
 "ref": {
-"text": "J. F. Kaiser, \"Nonrecursive digital filter design using the I0-sinh window function,\" Proc. IEEE Int. Symp. Circuits and Systems, 1974",
+"text": "J. F. Kaiser, \"Nonrecursive Digital Filter Design Using the I0-sinh Window Function\", Proc. IEEE International Symposium on Circuits and Systems, April 1974, pp. 20-23",
 "kind": "paper"
 }
 },
@@ -4449,7 +4789,7 @@
 "eg": "حوّل الـ latency المسموح لعدد samples، وبعدين شوف أنهي أنواع فلاتر التأخير بتاعها مربوط بطولها."
 },
 "ref": {
-"text": "W. G. Gardner, \"Efficient convolution without input-output delay\", Journal of the Audio Engineering Society, 1995",
+"text": "W. G. Gardner, \"Efficient Convolution without Input-Output Delay\", Journal of the Audio Engineering Society, vol. 43, no. 3, pp. 127-136, 1995",
 "kind": "paper"
 }
 },
@@ -4469,6 +4809,10 @@
 "en": "Look at what the error signal contains in that moment, and at what the update divides by.",
 "ar": "انظر إلى ما تحتويه إشارة الخطأ في تلك اللحظة، وإلى ما يقسم عليه التحديث.",
 "eg": "بص الـ error signal فيها إيه في اللحظة دي، والـ update بيقسم على إيه."
+},
+"ref": {
+"text": "J. Benesty, T. Gänsler, D. R. Morgan, M. M. Sondhi and S. L. Gay, Advances in Network and Acoustic Echo Cancellation, 2001 (double-talk detection)",
+"kind": "textbook"
 }
 },
 "filters-039": {
@@ -4476,6 +4820,10 @@
 "en": "Compare where the critical path sits in each form, then use the ratio of clock rate to sample rate.",
 "ar": "قارن موضع الـ critical path في كل بنية، ثم استفد من نسبة الـ clock إلى معدل العينات.",
 "eg": "قارن الـ critical path فين في كل شكل، وبعدين استغل النسبة بين الـ clock والـ sample rate."
+},
+"ref": {
+"text": "Uwe Meyer-Baese, Digital Signal Processing with Field Programmable Gate Arrays (FIR filter structures)",
+"kind": "textbook"
 }
 },
 "filters-040": {
@@ -4505,6 +4853,10 @@
 "en": "Think about how wide the product is, where the binary point lands, and which single input pair cannot fit.",
 "ar": "فكّر في عرض ناتج الضرب، وأين تقع الفاصلة الثنائية، وأي زوج مدخلات لا يمكن تمثيل ناتجه.",
 "eg": "فكّر ناتج الضرب عرضه كام بت، والفاصلة بتقع فين، وأنهي قيمتين ناتجهم مش هيدخل."
+},
+"ref": {
+"text": "Sen M. Kuo, Bob H. Lee and Wenshun Tian, Real-Time Digital Signal Processing, 2nd ed., 2006, ch. 3 (DSP Fundamentals and Implementation Considerations)",
+"kind": "textbook"
 }
 },
 "fixed_point-003": {
@@ -4545,6 +4897,10 @@
 "en": "Start from what you would compare against, and how you would know the conversion lost too much.",
 "ar": "ابدأ بما ستقارن به، وكيف ستعرف أن التحويل أفقدك أكثر من المسموح.",
 "eg": "ابدأ بإنت هتقارن بإيه، وهتعرف إزاي إن التحويل خسّرك أكتر من اللازم."
+},
+"ref": {
+"text": "Wayne T. Padgett and David V. Anderson, Fixed-Point Signal Processing, Synthesis Lectures on Signal Processing, 2009",
+"kind": "textbook"
 }
 },
 "fixed_point-007": {
@@ -4563,6 +4919,10 @@
 "en": "Ask what happens if a whole group of samples shares one scale factor instead of each having its own.",
 "ar": "اسأل: ماذا يحدث لو اشتركت مجموعة كاملة من العينات في معامل تقييس واحد بدل معامل لكل عينة؟",
 "eg": "اسأل نفسك: إيه اللي يحصل لو مجموعة samples كلها مشتركة في scale واحد بدل ما كل واحدة لها بتاعها؟"
+},
+"ref": {
+"text": "O-RAN Alliance WG4, O-RAN Fronthaul Control, User and Synchronization Plane Specification (O-RAN.WG4.CUS.0), Annex A (Compression methods), A.1 Block floating point compression",
+"kind": "standard"
 }
 },
 "fixed_point-009": {
@@ -4570,6 +4930,10 @@
 "en": "Uncorrelated impairments combine in power, not in dB; work out the total first, then divide.",
 "ar": "التشويشات غير المترابطة تُجمع بالقدرة لا بالـ dB؛ احسب الإجمالي أولاً ثم قسّمه.",
 "eg": "الـ impairments اللي مش مرتبطة بتتجمع power مش dB؛ احسب الإجمالي الأول وبعدين قسّمه."
+},
+"ref": {
+"text": "Qizheng Gu, RF System Design of Transceivers for Wireless Communications, 2005, ch. 4 (Receiver System Analysis and Design)",
+"kind": "textbook"
 }
 },
 "fixed_point-010": {
@@ -4577,6 +4941,10 @@
 "en": "At high SNR the channel noise is no longer the largest error; ask what the model itself adds.",
 "ar": "عند SNR مرتفع لم يعد ضجيج القناة أكبر خطأ؛ اسأل ماذا يضيف النموذج نفسه.",
 "eg": "في الـ SNR العالي ضوضاء القناة مبقتش أكبر غلط؛ اسأل الموديل نفسه بيضيف إيه."
+},
+"ref": {
+"text": "Wayne T. Padgett and David V. Anderson, Fixed-Point Signal Processing, Synthesis Lectures on Signal Processing, 2009",
+"kind": "textbook"
 }
 },
 "fixed_point-011": {
@@ -4595,6 +4963,10 @@
 "en": "Fraction bits add when you multiply; then check the one corner where the result leaves the range.",
 "ar": "بتات الكسر تُجمع عند الضرب؛ ثم افحص الحالة الطرفية التي يخرج فيها الناتج عن المدى.",
 "eg": "بتات الكسر بتتجمع في الضرب؛ وبعدين شوف الحالة اللي الناتج فيها بيطلع برّه المدى."
+},
+"ref": {
+"text": "Sen M. Kuo, Bob H. Lee and Wenshun Tian, Real-Time Digital Signal Processing, 2nd ed., 2006, ch. 3 (DSP Fundamentals and Implementation Considerations)",
+"kind": "textbook"
 }
 },
 "fixed_point-013": {
@@ -4602,6 +4974,10 @@
 "en": "Ask how large the sum of N worst-case terms can get compared with a single term.",
 "ar": "اسأل: كم يمكن أن يبلغ مجموع N حداً في أسوأ حالة مقارنة بحد واحد؟",
 "eg": "اسأل: مجموع N term في أسوأ حالة ممكن يوصل لكام مرة قد term واحد؟"
+},
+"ref": {
+"text": "Richard G. Lyons, Understanding Digital Signal Processing, 3rd ed., ch. 12 (Digital Data Formats and Their Effects)",
+"kind": "textbook"
 }
 },
 "fixed_point-014": {
@@ -4620,6 +4996,10 @@
 "en": "Model the error as uniform over one step, get its power, and compare it with the sine's power.",
 "ar": "اعتبر الخطأ موزعاً بانتظام على خطوة واحدة، احسب قدرته، ثم قارنها بقدرة الموجة الجيبية.",
 "eg": "اعتبر الغلط uniform على خطوة واحدة، احسب الـ power بتاعه، وقارنه بـ power الـ sine."
+},
+"ref": {
+"text": "Alan V. Oppenheim and Ronald W. Schafer, Discrete-Time Signal Processing, 3rd ed., 2010",
+"kind": "textbook"
 }
 },
 "fixed_point-016": {
@@ -4660,6 +5040,10 @@
 "en": "Look at the average of the error each method makes, especially what happens at exact ties.",
 "ar": "انظر إلى متوسط الخطأ في كل طريقة، وخصوصًا ما يحدث عند حالات التعادل تمامًا.",
 "eg": "بص على متوسط الخطأ في كل طريقة، وخصوصًا لما القيمة تبقى في النص بالظبط."
+},
+"ref": {
+"text": "Richard G. Lyons, Understanding Digital Signal Processing, 3rd ed., ch. 12 (Digital Data Formats and Their Effects)",
+"kind": "textbook"
 }
 },
 "fixed_point-020": {
@@ -4667,6 +5051,10 @@
 "en": "One method measures the peaks you happened to see; the other bounds the peaks that could ever occur.",
 "ar": "إحدى الطريقتين تقيس القمم التي ظهرت فعلًا، والأخرى تضع حدًّا للقمم الممكنة نظريًا.",
 "eg": "طريقة بتقيس الـ peaks اللي ظهرت فعلًا، والتانية بتحط حد لأي peak ممكن يحصل."
+},
+"ref": {
+"text": "Alan V. Oppenheim and Ronald W. Schafer, Discrete-Time Signal Processing, 3rd ed., 2010",
+"kind": "textbook"
 }
 },
 "fixed_point-021": {
@@ -4696,6 +5084,10 @@
 "en": "Bring x into a narrow range first, then use an iteration that needs only multiplies and subtracts.",
 "ar": "ضع x في مدى ضيق أولًا، ثم استخدم طريقة تكرارية تحتاج إلى الضرب والطرح فقط.",
 "eg": "حط x في مدى ضيق الأول، وبعدين استخدم iteration محتاجة ضرب وطرح بس."
+},
+"ref": {
+"text": "Miloš D. Ercegovac and Tomás Lang, Digital Arithmetic, 2004, chapter \"Reciprocal, Division, Reciprocal Square Root, and Square Root by Iterative Approximation\"",
+"kind": "textbook"
 }
 },
 "fixed_point-024": {
@@ -4703,6 +5095,10 @@
 "en": "Think about where NumPy integers silently wrap, and what the hardware does after the accumulator.",
 "ar": "فكّر أين تلتف أعداد NumPy الصحيحة دون تحذير، وماذا يفعل الـ hardware بعد الـ accumulator.",
 "eg": "فكّر فين أرقام NumPy الصحيحة بتعمل wrap من غير تحذير، والـ hardware بيعمل إيه بعد الـ accumulator."
+},
+"ref": {
+"text": "Richard G. Lyons, Understanding Digital Signal Processing, 3rd ed., ch. 12 (Digital Data Formats and Their Effects)",
+"kind": "textbook"
 }
 },
 "fixed_point-025": {
@@ -4710,6 +5106,10 @@
 "en": "Start from how much performance loss you can afford, then find which signals are most expensive per bit.",
 "ar": "ابدأ من مقدار الخسارة المسموح بها في الأداء، ثم حدّد الإشارات الأعلى تكلفة لكل bit.",
 "eg": "ابدأ من الخسارة اللي تقدر تستحملها في الأداء، وبعدين شوف أنهي إشارات أغلى في كل bit."
+},
+"ref": {
+"text": "C. Studer, S. Fateh and D. Seethaler, \"ASIC Implementation of Soft-Input Soft-Output MIMO Detection Using MMSE Parallel Interference Cancellation\", IEEE Journal of Solid-State Circuits, vol. 46, no. 7, pp. 1754-1765, 2011",
+"kind": "paper"
 }
 },
 "fixed_point-026": {
@@ -4717,6 +5117,10 @@
 "en": "Compare the signal's peak-to-average ratio with the headroom the AGC leaves below ADC full scale.",
 "ar": "قارن نسبة القمة إلى المتوسط للإشارة بالهامش الذي يتركه الـ AGC تحت الـ full scale للـ ADC.",
 "eg": "قارن نسبة الـ peak للمتوسط في الإشارة بالـ headroom اللي الـ AGC سايبه تحت الـ full scale بتاع الـ ADC."
+},
+"ref": {
+"text": "Y. S. Cho, J. Kim, W. Y. Yang and C. G. Kang, MIMO-OFDM Wireless Communications with MATLAB, 2010, ch. 7 (PAPR Reduction)",
+"kind": "textbook"
 }
 },
 "fixed_point-027": {
@@ -4735,6 +5139,10 @@
 "en": "Think about what a group of neighbouring samples can share, and what the weakest sample in the group pays.",
 "ar": "فكّر فيما يمكن أن تشترك فيه مجموعة عينات متجاورة، وما الثمن الذي تدفعه أضعف عينة فيها.",
 "eg": "فكّر مجموعة samples جنب بعض ممكن يشتركوا في إيه، وأضعف sample فيهم بتدفع تمن إيه."
+},
+"ref": {
+"text": "O-RAN Alliance WG4, O-RAN Fronthaul Control, User and Synchronization Plane Specification (O-RAN.WG4.CUS.0), Annex A (Compression methods), A.1 Block floating point compression",
+"kind": "standard"
 }
 },
 "fixed_point-029": {
@@ -4799,7 +5207,7 @@
 "eg": "اسأل أنهي registers محتاجة فعلاً قيمة بداية معروفة، وإيه اللي بيحصل لما الـ reset يتشال."
 },
 "ref": {
-"text": "Cummings, Mills & Golson, \"Asynchronous & Synchronous Reset Design Techniques - Part Deux\", SNUG Boston 2003",
+"text": "C. E. Cummings, D. Mills and S. Golson, \"Asynchronous & Synchronous Reset Design Techniques - Part Deux\", SNUG Boston 2003",
 "kind": "paper"
 }
 },
@@ -4810,7 +5218,7 @@
 "eg": "فكّر الـ simulator اللي من غير delay بيفترض إيه والـ hardware الحقيقي مش كده."
 },
 "ref": {
-"text": "Mills & Cummings, \"RTL Coding Styles That Yield Simulation and Synthesis Mismatches\", SNUG San Jose 1999",
+"text": "D. Mills and C. E. Cummings, \"RTL Coding Styles That Yield Simulation and Synthesis Mismatches\", SNUG San Jose 1999",
 "kind": "paper"
 }
 },
@@ -4819,6 +5227,10 @@
 "en": "Compare a dedicated hard block with general fabric logic on speed, area and power.",
 "ar": "قارن بين hard block مخصص ومنطق الـ fabric العام من حيث السرعة والمساحة والقدرة.",
 "eg": "قارن بين hard block مخصوص ومنطق الـ fabric العادي في السرعة والمساحة والـ power."
+},
+"ref": {
+"text": "Uwe Meyer-Baese, Digital Signal Processing with Field Programmable Gate Arrays",
+"kind": "textbook"
 }
 },
 "fpga_asic-007": {
@@ -4859,6 +5271,10 @@
 "en": "Do the addition one bit wider and look at what the extra bit tells you.",
 "ar": "نفّذ الجمع بعرض أكبر بـ bit واحد وانظر ماذا يخبرك الـ bit الإضافي.",
 "eg": "اعمل الجمع بعرض أكبر بـ bit واحد وشوف الـ bit الزيادة بيقولك إيه."
+},
+"ref": {
+"text": "Uwe Meyer-Baese, Digital Signal Processing with Field Programmable Gate Arrays, ch. 2 (Computer Arithmetic)",
+"kind": "textbook"
 }
 },
 "fpga_asic-011": {
@@ -4928,10 +5344,6 @@
 "en": "One directive overlaps iterations in time, the other copies hardware; ask what limits each.",
 "ar": "إحدى الـ directives تُداخل الـ iterations زمنياً والأخرى تُكرّر الـ hardware؛ اسأل ما الذي يحدّ كلاً منهما.",
 "eg": "واحدة بتدخّل الـ iterations في بعض في الوقت والتانية بتكرر الـ hardware؛ اسأل إيه اللي بيحد كل واحدة."
-},
-"ref": {
-"text": "Vitis High-Level Synthesis User Guide (UG1399), pragma HLS pipeline and pragma HLS unroll",
-"kind": "standard"
 }
 },
 "fpga_asic-018": {
@@ -4939,6 +5351,10 @@
 "en": "Think about where the expected values come from and how they line up in time with the DUT output.",
 "ar": "فكّر من أين تأتي القيم المتوقعة وكيف تُحاذى زمنياً مع مخرج الـ DUT.",
 "eg": "فكّر القيم المتوقعة بتيجي منين وإزاي تتظبط في الوقت مع خرج الـ DUT."
+},
+"ref": {
+"text": "Bergeron, Writing Testbenches: Functional Verification of HDL Models, 2nd ed.",
+"kind": "textbook"
 }
 },
 "fpga_asic-019": {
@@ -5033,6 +5449,10 @@
 "en": "Start from the two rates: their ratio gives the decimation, and samples per clock gives the fabric clock.",
 "ar": "ابدأ من المعدّلين: نسبتهما تعطي الـ decimation، وعدد العينات في كل clock يعطي تردد الـ fabric.",
 "eg": "ابدأ من الـ rates الاتنين: النسبة بينهم هي الـ decimation، وعدد الـ samples في الـ clock بيطلّع الـ fabric clock."
+},
+"ref": {
+"text": "f. j. harris, Multirate Signal Processing for Communication Systems",
+"kind": "textbook"
 }
 },
 "fpga_asic-029": {
@@ -5047,6 +5467,10 @@
 "en": "List the checks that prove completeness, clock and reset safety, and that the netlist equals the RTL.",
 "ar": "عدّد الفحوص التي تثبت الاكتمال، وسلامة الـ clock والـ reset، وتطابق الـ netlist مع الـ RTL.",
 "eg": "عدّد الـ checks اللي بتثبت إن الشغل كامل، وإن الـ clock والـ reset سليمين، وإن الـ netlist زي الـ RTL."
+},
+"ref": {
+"text": "A. B. Mehta, ASIC/SoC Functional Design Verification, Springer, 2018",
+"kind": "textbook"
 }
 },
 "fpga_asic-031": {
@@ -5054,6 +5478,10 @@
 "en": "Ask what the FPGA gave you for free: hard blocks, initial values, memories, test and power.",
 "ar": "اسأل ما الذي كان الـ FPGA يمنحه مجاناً: hard blocks والقيم الابتدائية والذاكرات والاختبار والطاقة.",
 "eg": "اسأل الـ FPGA كان بيديك إيه ببلاش: hard blocks وقيم ابتدائية وذاكرات واختبار وpower."
+},
+"ref": {
+"text": "Weste & Harris, CMOS VLSI Design: A Circuits and Systems Perspective, 4th ed.",
+"kind": "textbook"
 }
 },
 "fpga_asic-032": {
@@ -5072,6 +5500,10 @@
 "en": "Rare and board-dependent: list bug classes that depend on timing margin, then find a way to catch the event.",
 "ar": "نادر ويعتمد على اللوحة: عدّد أصناف الأخطاء المرتبطة بهامش التوقيت، ثم جد طريقة لالتقاط الحدث.",
 "eg": "نادر وبيفرق من board للتانية: عدّد أنواع الـ bugs اللي بتعتمد على الـ timing margin، وشوف هتصطاد الحدث إزاي."
+},
+"ref": {
+"text": "C. E. Cummings, \"Clock Domain Crossing (CDC) Design & Verification Techniques Using SystemVerilog\", SNUG Boston 2008",
+"kind": "paper"
 }
 },
 "fpga_asic-034": {
@@ -5079,6 +5511,10 @@
 "en": "Every bit must match: think about word lengths, what happens to dropped bits, and alignment in time.",
 "ar": "كل bit يجب أن يطابق: فكّر في أطوال الكلمات، ومصير الـ bits المحذوفة، والمحاذاة الزمنية.",
 "eg": "كل bit لازم يطابق: فكّر في الـ word lengths، والـ bits اللي بتترمي بيحصل فيها إيه، والمحاذاة في الزمن."
+},
+"ref": {
+"text": "Padgett & Anderson, Fixed-Point Signal Processing, Morgan & Claypool, 2009",
+"kind": "textbook"
 }
 },
 "fpga_asic-035": {
@@ -5128,7 +5564,7 @@
 "eg": "اسأل إيه الـ state اللي الـ power cycle بيمسحها والـ soft reset مش بيمسحها."
 },
 "ref": {
-"text": "Cummings, Mills & Golson, \"Asynchronous & Synchronous Reset Design Techniques - Part Deux\", SNUG Boston 2003",
+"text": "Cummings et al., \"Asynchronous & Synchronous Reset Design Techniques - Part Deux\", SNUG Boston 2003",
 "kind": "paper"
 }
 },
@@ -5148,6 +5584,10 @@
 "en": "Think in release numbers: which ones evolve 5G, and where 6G study and specification work start.",
 "ar": "فكّر بأرقام الإصدارات: أيّها يطوّر 5G، وأين تبدأ دراسة 6G ثم مواصفاتها.",
 "eg": "فكّر في أرقام الـ releases: أنهي فيهم بيطوّر 5G، وفين بتبدأ دراسة 6G وبعدها المواصفات."
+},
+"ref": {
+"text": "3GPP TR 21.918, Release 18 Description; Summary of Rel-18 Work Items",
+"kind": "standard"
 }
 },
 "future_6g-002": {
@@ -5199,6 +5639,10 @@
 "en": "Walk the chain: oscillator, power amplifier, data converters, mixers. What gets worse as carrier and bandwidth grow?",
 "ar": "تتبّع السلسلة: المذبذب، مضخّم القدرة، المحوّلات، الخلّاطات. ما الذي يسوء مع ارتفاع التردد واتساع النطاق؟",
 "eg": "امشِ على السلسلة: الـ oscillator، الـ PA، الـ ADC/DAC، الـ mixers. إيه اللي بيسوء لما التردد والـ bandwidth يكبروا؟"
+},
+"ref": {
+"text": "Rappaport et al., \"Wireless Communications and Applications Above 100 GHz: Opportunities and Challenges for 6G and Beyond\", IEEE Access, 2019",
+"kind": "paper"
 }
 },
 "future_6g-007": {
@@ -5261,6 +5705,10 @@
 "en": "The phase shifts are fixed, but the electrical spacing changes with frequency. Compare the shift with the beamwidth.",
 "ar": "إزاحات الطور ثابتة، لكن التباعد الكهربائي يتغيّر مع التردد. قارن الانحراف بعرض الحزمة.",
 "eg": "الـ phase shifts ثابتة، بس التباعد الكهربي بيتغيّر مع التردد. قارن الانحراف بعرض الـ beam."
+},
+"ref": {
+"text": "Mailloux, Phased Array Antenna Handbook, 2nd ed., Artech House, 2005",
+"kind": "textbook"
 }
 },
 "future_6g-013": {
@@ -5279,6 +5727,10 @@
 "en": "Contrast patching a terrestrial design with designing for delay and Doppler from the start, across radio, core and payload.",
 "ar": "قارن بين ترقيع تصميم أرضي وبين التصميم منذ البداية للتأخير و Doppler، في الراديو والـ core والحمولة.",
 "eg": "قارن بين ترقيع تصميم أرضي وبين تصميم من الأول للتأخير والـ Doppler، في الراديو والـ core والـ payload."
+},
+"ref": {
+"text": "3GPP TR 38.821, Solutions for NR to support non-terrestrial networks (NTN)",
+"kind": "standard"
 }
 },
 "future_6g-015": {
@@ -5495,6 +5947,10 @@
 "en": "Take the partial derivatives of the predicted pseudorange with respect to the four unknowns.",
 "ar": "احسب المشتقات الجزئية للـ pseudorange المتوقَّع بالنسبة إلى المجاهيل الأربعة.",
 "eg": "اشتق الـ pseudorange المتوقع بالنسبة للأربع مجاهيل."
+},
+"ref": {
+"text": "Misra & Enge, Global Positioning System: Signals, Measurements, and Performance, 2nd ed., chapter on PVT estimation",
+"kind": "textbook"
 }
 },
 "gnss_nav-019": {
@@ -5524,6 +5980,10 @@
 "en": "Ask which attitude error leaves the GNSS velocity unchanged when there is no horizontal acceleration.",
 "ar": "اسأل أي خطأ في الـ attitude لا يغيّر سرعة الـ GNSS عند غياب التسارع الأفقي.",
 "eg": "اسأل أنهي خطأ في الـ attitude مش بيبان في سرعة الـ GNSS لما مفيش عجلة أفقية."
+},
+"ref": {
+"text": "Groves, Principles of GNSS, Inertial, and Multisensor Integrated Navigation Systems, 2nd ed., ch. 14 (INS/GNSS Integration)",
+"kind": "textbook"
 }
 },
 "gnss_nav-022": {
@@ -5564,6 +6024,10 @@
 "en": "Cover three things: more measurements, other sensors, and how to distrust bad GNSS signals.",
 "ar": "غطِّ ثلاثة أمور: قياسات أكثر، حساسات أخرى، وكيف تقلّل الثقة في إشارات الـ GNSS الرديئة.",
 "eg": "غطّي تلات حاجات: قياسات أكتر، sensors تانية، وإزاي ما تثقش في إشارات الـ GNSS الوحشة."
+},
+"ref": {
+"text": "Groves, Principles of GNSS, Inertial, and Multisensor Integrated Navigation Systems, 2nd ed.",
+"kind": "textbook"
 }
 },
 "gnss_nav-026": {
@@ -5582,6 +6046,10 @@
 "en": "Difference the two carrier phases in cycles and ask what frequency the result behaves like.",
 "ar": "اطرح الـ carrier phase للترددين بوحدة الـ cycles واسأل: كأي تردد يتصرف الناتج؟",
 "eg": "اطرح الـ carrier phase بتاع الترددين بالـ cycles واسأل الناتج بيتصرف كأنه تردد كام."
+},
+"ref": {
+"text": "Teunissen & Montenbruck (eds.), Springer Handbook of Global Navigation Satellite Systems, Springer, 2017, ch. 20 (Hauschild, Combinations of Observations)",
+"kind": "textbook"
 }
 },
 "gnss_nav-028": {
@@ -5666,6 +6134,10 @@
 "en": "Think about what you gain by keeping only the largest singular values, or by splitting signal from noise.",
 "ar": "فكّر فيما تكسبه عند الإبقاء على أكبر الـ singular values فقط، أو عند فصل الإشارة عن الضوضاء.",
 "eg": "فكّر هتكسب إيه لو سبت أكبر singular values بس، أو لو فصلت الإشارة عن الـ noise."
+},
+"ref": {
+"text": "Moon & Stirling, Mathematical Methods and Algorithms for Signal Processing, Prentice Hall, 2000",
+"kind": "textbook"
 }
 },
 "linalg-006": {
@@ -5827,6 +6299,10 @@
 "en": "Follow the word length through each stage and find where the dynamic range grows the most.",
 "ar": "تتبّع طول الكلمة عبر كل مرحلة وحدّد أين يتسع الـ dynamic range أكثر.",
 "eg": "امشي ورا الـ word length في كل مرحلة وشوف الـ dynamic range بيكبر أكتر فين."
+},
+"ref": {
+"text": "Wu, Yin, Wang, Dick, Cavallaro & Studer, \"Large-scale MIMO detection for 3GPP LTE: algorithms and FPGA implementations,\" IEEE J. Sel. Topics Signal Process., 2014",
+"kind": "paper"
 }
 },
 "linalg-021": {
@@ -5911,6 +6387,10 @@
 "en": "Go through the uplink budget term by term: transmit side, waveform, time, frequency band, and the base station receiver.",
 "ar": "راجع ميزانية الـ uplink بندًا بندًا: جهة الإرسال، شكل الموجة، الزمن، نطاق التردد، ومستقبل المحطة القاعدية.",
 "eg": "عدّي على ميزانية الـ uplink بند بند: ناحية الإرسال، الـ waveform، الوقت، الـ band، ومستقبل المحطة."
+},
+"ref": {
+"text": "3GPP TR 38.830, Study on NR coverage enhancements",
+"kind": "standard"
 }
 },
 "link_budget-006": {
@@ -5918,6 +6398,10 @@
 "en": "Compute kTB for the tone, then compare the same transmit power packed into a narrow versus a wide bandwidth.",
 "ar": "احسب kTB للنغمة، ثم قارن القدرة نفسها عند تركيزها في نطاق ضيق مقابل نطاق عريض.",
 "eg": "احسب kTB للـ tone، وبعدين قارن نفس القدرة لما تتركز في bandwidth ضيق قصاد bandwidth واسع."
+},
+"ref": {
+"text": "Liberg, Sundberg, Wang, Bergman, Sachs, Cellular Internet of Things: Technologies, Standards, and Performance (NB-IoT chapters)",
+"kind": "textbook"
 }
 },
 "link_budget-007": {
@@ -5960,7 +6444,7 @@
 "eg": "الجزء الـ passive اللي فيه loss بيضيف noise حراري من عنده وكمان بيكبّر noise كل اللي بعده."
 },
 "ref": {
-"text": "Pratt, Bostian, Allnutt, Satellite Communications, 2nd ed., ch. 4 (Satellite Link Design)",
+"text": "Pratt, Bostian, Allnutt, Satellite Communications, 2nd ed.",
 "kind": "textbook"
 }
 },
@@ -6015,7 +6499,7 @@
 "eg": "احسب الأول gain الطبق من القطر وطول الموجة، وبعدين حوّل حرارة الضوضاء لـ dB."
 },
 "ref": {
-"text": "Pratt, Bostian & Allnutt, Satellite Communications, 2nd ed., ch. 4 (Satellite Link Design)",
+"text": "Pratt, Bostian & Allnutt, Satellite Communications, 2nd ed.",
 "kind": "textbook"
 }
 },
@@ -6026,7 +6510,7 @@
 "eg": "احسب الأول C/N0 بثابت Boltzmann بالـ dB، وبعدين دخّل الـ bandwidth."
 },
 "ref": {
-"text": "Pratt, Bostian & Allnutt, Satellite Communications, 2nd ed., ch. 4 (Satellite Link Design)",
+"text": "Pratt, Bostian & Allnutt, Satellite Communications, 2nd ed.",
 "kind": "textbook"
 }
 },
@@ -6035,6 +6519,10 @@
 "en": "Doubt the measurement before the design, then walk the chain from the antenna port towards the decoder.",
 "ar": "شكّك في القياس قبل التصميم، ثم تتبّع السلسلة من منفذ الهوائي حتى الـ decoder.",
 "eg": "شك في القياس نفسه قبل التصميم، وبعدين امشي في السلسلة من بورت الهوائي لحد الـ decoder."
+},
+"ref": {
+"text": "Pozar, Microwave Engineering, 4th ed., ch. 10 (Noise and Nonlinear Distortion)",
+"kind": "textbook"
 }
 },
 "link_budget-018": {
@@ -6053,6 +6541,10 @@
 "en": "Build the receiver noise floor from kTB and noise figure, then compare it with the claimed sensitivity.",
 "ar": "احسب أرضية ضوضاء المستقبل من kTB والـ noise figure، ثم قارنها بالحساسية المذكورة.",
 "eg": "احسب noise floor المستقبل من kTB والـ noise figure، وقارنه بالحساسية المذكورة."
+},
+"ref": {
+"text": "Augustin, Yi, Clausen & Townsley, \"A Study of LoRa: Long Range & Low Power Networks for the Internet of Things\", Sensors, 2016",
+"kind": "paper"
 }
 },
 "link_budget-020": {
@@ -6082,6 +6574,10 @@
 "en": "Ask how gain and radiated power each scale with element count, then what the atmosphere adds per kilometre.",
 "ar": "اسأل كيف يتغير الكسب والقدرة المشعة مع عدد العناصر، ثم ماذا يضيف الجو لكل كيلومتر.",
 "eg": "شوف الـ gain والقدرة المشعة بيتغيروا إزاي مع عدد العناصر، وبعدين الجو بيضيف كام لكل كيلومتر."
+},
+"ref": {
+"text": "Rappaport et al., \"Millimeter Wave Mobile Communications for 5G Cellular: It Will Work!\", IEEE Access, 2013",
+"kind": "paper"
 }
 },
 "link_budget-023": {
@@ -6133,6 +6629,10 @@
 "en": "Ask what the radiated test includes that the conducted one bypasses, and whether the chamber itself is trustworthy.",
 "ar": "اسأل ما الذي يتضمنه الاختبار الإشعاعي ويتجاوزه الاختبار الموصَّل، وهل الغرفة نفسها موثوقة.",
 "eg": "اسأل الاختبار الـ radiated فيه إيه الـ conducted بيعدّيه، وهل الـ chamber نفسها مضمونة."
+},
+"ref": {
+"text": "3GPP TS 37.544, UTRA and E-UTRA; User Equipment (UE) Over The Air (OTA) performance; Conformance testing",
+"kind": "standard"
 }
 },
 "lte_nr-001": {
@@ -6162,6 +6662,10 @@
 "en": "Think about how long one transmission waits for its feedback, and what the transmitter does in the meantime.",
 "ar": "فكّر في المدة التي ينتظرها الإرسال الواحد حتى يصله الرد، وماذا يفعل المرسل خلال ذلك.",
 "eg": "فكّر الإرسال الواحد بيستنى قد إيه لحد ما الرد يرجع، والمرسل بيعمل إيه في الوقت ده."
+},
+"ref": {
+"text": "Dahlman, Parkvall & Skold, 4G: LTE/LTE-Advanced for Mobile Broadband, 2nd ed., ch. 12 (Retransmission Protocols); see also 3GPP TS 36.213 §7",
+"kind": "textbook"
 }
 },
 "lte_nr-004": {
@@ -6246,6 +6750,10 @@
 "en": "Go in time order: what the UE measures, what it reports, what command it receives, and how it reaches the new cell.",
 "ar": "اتبع الترتيب الزمني: ماذا يقيس الـ UE، ماذا يبلّغ، أي أمر يستلمه، وكيف يصل إلى الخلية الجديدة.",
 "eg": "امشي بالترتيب: الـ UE بيقيس إيه، بيبلّغ بإيه، بيجيله أمر إيه، وبيوصل للخلية الجديدة إزاي."
+},
+"ref": {
+"text": "3GPP TS 36.300 §10.1.2 (Mobility management in ECM-CONNECTED, handover); measurement events in TS 36.331 §5.5.4",
+"kind": "standard"
 }
 },
 "lte_nr-012": {
@@ -6253,6 +6761,10 @@
 "en": "After the definition, think about the radio hardware: several carriers at once, possibly in different bands, one power budget.",
 "ar": "بعد التعريف، فكّر في عتاد الراديو: عدة carriers معاً، ربما في نطاقات مختلفة، وميزانية قدرة واحدة.",
 "eg": "بعد التعريف، فكّر في هاردوير الراديو: كذا carrier مع بعض، ممكن في bands مختلفة، وقدرة واحدة تتقسم."
+},
+"ref": {
+"text": "Dahlman, Parkvall & Skold, 4G: LTE-Advanced Pro and The Road to 5G, 3rd ed., chapter on carrier aggregation",
+"kind": "textbook"
 }
 },
 "lte_nr-013": {
@@ -6271,6 +6783,10 @@
 "en": "Go in order: synchronise, read system information, get uplink access, set up signalling and security, then get configured.",
 "ar": "اتبع الترتيب: التزامن، قراءة معلومات النظام، الحصول على وصول uplink، إنشاء الإشارات والأمان، ثم استلام الإعدادات.",
 "eg": "امشي بالترتيب: sync، اقرا معلومات النظام، خُد وصول uplink، اعمل الـ signalling والـ security، وبعدين الإعدادات."
+},
+"ref": {
+"text": "Dahlman, Parkvall & Skold, 5G NR: The Next Generation Wireless Access Technology, ch. 16 (Initial Access); 3GPP TS 38.213 §4.1 and §13",
+"kind": "textbook"
 }
 },
 "lte_nr-015": {
@@ -6278,6 +6794,10 @@
 "en": "Coverage is energy per bit at the receiver: think of ways to gain it when rate and delay do not matter.",
 "ar": "التغطية هي الطاقة لكل بت عند المستقبِل: فكّر في طرق زيادتها عندما لا يهم المعدل ولا التأخير.",
 "eg": "التغطية يعني طاقة لكل بت عند الـ receiver: فكّر إزاي تزودها لما السرعة والتأخير مش مهمين."
+},
+"ref": {
+"text": "3GPP TR 45.820 (Cellular system support for ultra-low complexity and low throughput Internet of Things); Liberg et al., Cellular Internet of Things",
+"kind": "standard"
 }
 },
 "lte_nr-016": {
@@ -6340,6 +6860,10 @@
 "en": "Organise the answer as a table, then ask what higher carrier frequency does to path loss and phase noise.",
 "ar": "رتّب الإجابة في جدول، ثم فكّر في أثر ارتفاع تردد الحامل على path loss و phase noise.",
 "eg": "رتّب الإجابة في جدول، وبعدين فكّر التردد العالي بيعمل إيه في الـ path loss والـ phase noise."
+},
+"ref": {
+"text": "3GPP TS 38.104 (frequency ranges, operating bands and BS channel bandwidths, clause 5)",
+"kind": "standard"
 }
 },
 "lte_nr-022": {
@@ -6380,6 +6904,10 @@
 "en": "List the jobs CRS did in LTE, then assign each job to an NR signal that is sent only when needed.",
 "ar": "عدّد وظائف CRS في LTE، ثم حدّد لكل وظيفة إشارة في NR تُرسل عند الحاجة فقط.",
 "eg": "اكتب الـ CRS كان بيعمل إيه في LTE، وبعدين شوف كل شغلانة مين اللي بيعملها في NR وبيتبعت وقت الحاجة بس."
+},
+"ref": {
+"text": "Dahlman, Parkvall & Skold, 5G NR: The Next Generation Wireless Access Technology; 3GPP TS 38.211 §7.4.1 (Reference signals)",
+"kind": "textbook"
 }
 },
 "lte_nr-026": {
@@ -6398,6 +6926,10 @@
 "en": "Convert ppm to Hz, compare it with the subcarrier spacing, then think about searching in frequency as well as time.",
 "ar": "حوّل ppm إلى Hz وقارن الناتج بالـ subcarrier spacing، ثم فكّر في البحث في التردد كما في الزمن.",
 "eg": "حوّل الـ ppm لـ Hz وقارنه بالـ subcarrier spacing، وبعدين فكّر إنك تدوّر في التردد زي ما بتدوّر في الوقت."
+},
+"ref": {
+"text": "Dahlman, Parkvall & Skold, 5G NR: The Next Generation Wireless Access Technology, ch. 16 (Initial Access); 3GPP TS 38.211 §7.4.2.2 (PSS)",
+"kind": "textbook"
 }
 },
 "lte_nr-028": {
@@ -6407,7 +6939,7 @@
 "eg": "الـ preamble المتأخر شكله زي نسخة معمول لها cyclic shift. القمة بتاعة أبعد UE ممكن تتحرك قد إيه؟"
 },
 "ref": {
-"text": "3GPP TS 38.211 §6.3.3.1 (PRACH sequence generation and N_CS); Sesia, Toufik & Baker, LTE - The UMTS Long Term Evolution, random access chapter",
+"text": "3GPP TS 38.211 §6.3.3.1 (PRACH sequence generation and N_CS); Sesia, Toufik & Baker (eds.), LTE - The UMTS Long Term Evolution: From Theory to Practice, 2nd ed., ch. 17 (Random Access)",
 "kind": "standard"
 }
 },
@@ -6493,6 +7025,10 @@
 "en": "Write the balance condition: average drift of the offset must be zero at the target error rate.",
 "ar": "اكتب شرط التوازن: متوسط انحراف الـ offset يجب أن يساوي صفراً عند معدل الخطأ المستهدف.",
 "eg": "اكتب شرط التوازن: متوسط حركة الـ offset لازم يبقى صفر عند نسبة الخطأ المطلوبة."
+},
+"ref": {
+"text": "A. Sampath, P. S. Kumar, J. M. Holtzman, \"On setting reverse link target SIR in a CDMA system\", IEEE VTC 1997 (jump algorithm for the outer loop)",
+"kind": "paper"
 }
 },
 "lte_nr-037": {
@@ -6678,7 +7214,7 @@
 "eg": "التأخير هو المسافة على سرعة الضوء، والDoppler هو السرعة في اتجاه الخط على سرعة الضوء في تردد الcarrier."
 },
 "ref": {
-"text": "3GPP TR 38.821, Solutions for NR to support non-terrestrial networks (NTN), reference scenario delay and Doppler tables",
+"text": "3GPP TR 38.821, Solutions for NR to support non-terrestrial networks (NTN)",
 "kind": "standard"
 }
 },
@@ -6709,6 +7245,10 @@
 "en": "The UE has one total power limit; think about what happens when both legs want more than it allows.",
 "ar": "لدى الـ UE حد واحد للقدرة الكلية؛ فكّر فيما يحدث عندما يطلب المساران معاً أكثر مما يسمح به.",
 "eg": "الUE عنده حد واحد للقدرة الكلية؛ فكّر إيه اللي يحصل لما الاتنين legs يطلبوا أكتر منه."
+},
+"ref": {
+"text": "3GPP TS 38.213 §7.6.1 (Dual connectivity: EN-DC power control)",
+"kind": "standard"
 }
 },
 "lte_nr-057": {
@@ -6760,6 +7300,10 @@
 "en": "Find the receiver noise floor first, then the sensitivity, then work back from the transmit power and gains.",
 "ar": "احسب أولاً أرضية الضوضاء في المستقبِل، ثم الحساسية، ثم ارجع من قدرة الإرسال والكسب.",
 "eg": "احسب الأول الnoise floor عند الreceiver، بعدين الsensitivity، وبعدين ارجع من قدرة الإرسال والgain."
+},
+"ref": {
+"text": "Holma, Toskala & Nakamura (eds.), 5G Technology: 3GPP New Radio, Wiley",
+"kind": "textbook"
 }
 },
 "lte_nr-062": {
@@ -6811,6 +7355,10 @@
 "en": "Ask why subcarriers of one spacing are orthogonal to each other, and whether that still holds across two spacings.",
 "ar": "اسأل لماذا تتعامد الـ subcarriers ذات التباعد الواحد، وهل يبقى ذلك صحيحاً بين تباعدين مختلفين.",
 "eg": "اسأل ليه الsubcarriers اللي ليها نفس الspacing متعامدة، وهل ده لسه صح بين اتنين spacing مختلفين."
+},
+"ref": {
+"text": "Dahlman, Parkvall & Sköld, 5G NR: The Next Generation Wireless Access Technology, Academic Press, chapter on overall transmission structure",
+"kind": "textbook"
 }
 },
 "lte_nr-067": {
@@ -6930,7 +7478,7 @@
 "eg": "اكتب الـ unit step بدلالة الـ impulse وطبّق الـ linearity."
 },
 "ref": {
-"text": "Oppenheim & Willsky, Signals and Systems, 2nd ed., ch. 2 (LTI systems, unit step response)",
+"text": "Oppenheim & Willsky, Signals and Systems, 2nd ed., ch. 2 (LTI systems)",
 "kind": "textbook"
 }
 },
@@ -6950,6 +7498,10 @@
 "en": "Ask what the first output of a new block needs from the previous block.",
 "ar": "اسأل: ماذا يحتاج أول خرج في الـ block الجديد من الـ block السابق؟",
 "eg": "اسأل نفسك: أول خرج في الـ block الجديد محتاج إيه من الـ block اللي قبله؟"
+},
+"ref": {
+"text": "Lyons, Understanding Digital Signal Processing, 3rd ed., ch. 5 (Finite Impulse Response Filters)",
+"kind": "textbook"
 }
 },
 "lti_systems-013": {
@@ -6968,6 +7520,10 @@
 "en": "Ask what data the filter sees when its window hangs past the ends of the vector.",
 "ar": "اسأل: ما البيانات التي يراها المرشح عندما تتجاوز نافذته طرفَي المتجه؟",
 "eg": "اسأل: الفلتر بيشوف إيه لما الشباك بتاعه يطلع برّه أطراف الـ vector؟"
+},
+"ref": {
+"text": "Oppenheim & Schafer, Discrete-Time Signal Processing, 3rd ed., ch. 2 (Discrete-Time Signals and Systems) and ch. 8 §8.7 (Linear Convolution Using the DFT)",
+"kind": "textbook"
 }
 },
 "lti_systems-015": {
@@ -7096,6 +7652,10 @@
 "en": "The air channel is the same both ways; ask what else sits in the signal path.",
 "ar": "القناة الهوائية متماثلة في الاتجاهين؛ اسأل ما الذي يوجد أيضاً في مسار الإشارة.",
 "eg": "القناة في الهوا واحدة في الاتجاهين؛ اسأل إيه تاني موجود في مسار الإشارة."
+},
+"ref": {
+"text": "Marzetta, Larsson, Yang & Ngo, Fundamentals of Massive MIMO, Cambridge University Press, 2016",
+"kind": "textbook"
 }
 },
 "mimo-009": {
@@ -7114,6 +7674,10 @@
 "en": "Follow a beam's life: found by sweeping, refined at each end, reported, indicated, and recovered when lost.",
 "ar": "تتبّع دورة حياة الـ beam: يُكتشف بالمسح، يُحسَّن عند كل طرف، يُبلَّغ عنه، يُشار إليه، ويُستعاد عند فقدانه.",
 "eg": "امشي مع حياة الـ beam: بيتلاقى بالمسح، بيتظبط عند كل طرف، بيتبلّغ عنه، بيتحدد، وبيترجّع لما يضيع."
+},
+"ref": {
+"text": "3GPP TR 38.802 (beam management procedures P-1, P-2, P-3); 3GPP TS 38.213 §6 (Link recovery procedures)",
+"kind": "standard"
 }
 },
 "mimo-011": {
@@ -7275,6 +7839,10 @@
 "en": "Ask what the UE assumed when it computed the report, and what was different at transmission time.",
 "ar": "اسأل عمّا افترضه الـ UE عند حساب التقرير، وما الذي اختلف وقت الإرسال.",
 "eg": "اسأل الـ UE افترض إيه وهو بيحسب الـ report، وإيه اللي اتغيّر وقت الإرسال."
+},
+"ref": {
+"text": "3GPP TS 38.214 §5.2.2 (channel state information: CQI and PMI definitions)",
+"kind": "standard"
 }
 },
 "mimo-026": {
@@ -7458,6 +8026,10 @@
 "en": "Think about what two transmission points can do together when their carrier phases are not aligned.",
 "ar": "فكّر فيما يمكن أن تفعله نقطتا إرسال معاً عندما لا تكون أطوار الـ carrier لديهما متوافقة.",
 "eg": "فكّر نقطتين إرسال يقدروا يعملوا إيه مع بعض لما الـ phase بتاعهم مش مظبوط على بعض."
+},
+"ref": {
+"text": "3GPP TS 38.214 §5.1 (UE procedure for receiving the PDSCH; multi-TRP operation with two TCI states, Rel-16)",
+"kind": "standard"
 }
 },
 "mimo-043": {
@@ -7520,6 +8092,10 @@
 "en": "Compare the two as function approximators, then count operations per sample at the DAC rate.",
 "ar": "قارن بين الاثنين كمقرِّبات للدوال، ثم احسب عدد العمليات لكل عيّنة عند معدّل الـ DAC.",
 "eg": "قارن الاتنين كـ function approximators، وبعدين عدّ العمليات لكل sample عند سرعة الـ DAC."
+},
+"ref": {
+"text": "D. Wang, M. Aziz, M. Helaoui, F. M. Ghannouchi, \"Augmented Real-Valued Time-Delay Neural Network for Compensation of Distortions and Impairments in Wireless Transmitters\", IEEE Trans. Neural Networks and Learning Systems, 2019",
+"kind": "paper"
 }
 },
 "ml_wireless-006": {
@@ -7527,6 +8103,10 @@
 "en": "Think about what a slot deadline, a fixed-point accelerator and a battery each demand from the model.",
 "ar": "فكّر فيما يفرضه كلٌّ من موعد الـ slot، ومعالج fixed-point، والبطارية على النموذج.",
 "eg": "فكّر الـ slot deadline والـ fixed-point hardware والبطارية كل واحد فيهم بيطلب إيه من الموديل."
+},
+"ref": {
+"text": "B. Jacob et al., \"Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference\", CVPR 2018",
+"kind": "paper"
 }
 },
 "ml_wireless-007": {
@@ -7633,6 +8213,10 @@
 "en": "Think about how these technologies differ in bandwidth and time behaviour, and which representation shows that best.",
 "ar": "فكّر كيف تختلف هذه التقنيات في عرض النطاق والسلوك الزمني، وأي تمثيل يُظهر ذلك بوضوح.",
 "eg": "فكّر التقنيات دي بتختلف إزاي في الـ bandwidth والسلوك مع الوقت، وأنهي تمثيل بيبيّن ده أحسن."
+},
+"ref": {
+"text": "T. O'Shea, T. Roy, T. C. Clancy, \"Over-the-Air Deep Learning Based Radio Signal Classification\", IEEE Journal of Selected Topics in Signal Processing, 2018",
+"kind": "paper"
 }
 },
 "ml_wireless-017": {
@@ -7640,6 +8224,10 @@
 "en": "Ask what differs between the simulated world and the real radio, from the input samples to the deployed model.",
 "ar": "اسأل عمّا يختلف بين عالم المحاكاة والراديو الحقيقي، من العينات الداخلة حتى النموذج المنشور.",
 "eg": "اسأل نفسك إيه اللي مختلف بين الـ simulation والراديو الحقيقي، من أول العينات اللي داخلة لحد الموديل اللي اتنزّل."
+},
+"ref": {
+"text": "Honkala, Korpi, Huttunen, \"DeepRx: Fully Convolutional Deep Learning Receiver\", IEEE Transactions on Wireless Communications, 2021",
+"kind": "paper"
 }
 },
 "ml_wireless-018": {
@@ -7746,6 +8334,10 @@
 "en": "Think about what each data source is good for, and what you must record to reproduce a model years later.",
 "ar": "فكّر في فائدة كل مصدر بيانات، وما يجب تسجيله لإعادة إنتاج النموذج بعد سنوات.",
 "eg": "فكّر كل مصدر داتا بيفيد في إيه، وإيه اللي لازم تسجّله عشان تعيد بناء الموديل بعد سنين."
+},
+"ref": {
+"text": "Sculley et al., \"Hidden Technical Debt in Machine Learning Systems\", NeurIPS 2015",
+"kind": "paper"
 }
 },
 "ml_wireless-028": {
@@ -7753,6 +8345,10 @@
 "en": "Start from the detection requirement and a classical detector, then ask where a learned stage adds value and what happens when unsure.",
 "ar": "ابدأ من متطلب الكشف وكاشف تقليدي، ثم اسأل أين تضيف المرحلة المتعلّمة قيمة وماذا يحدث عند الشك.",
 "eg": "ابدأ من متطلب الـ detection و detector تقليدي، وبعدين اسأل الـ ML هيضيف إيه، وإيه اللي يحصل لو مش متأكد."
+},
+"ref": {
+"text": "ETSI EN 301 893, 5 GHz WAS/RLAN harmonised standard, clause 4.2.6 (Dynamic Frequency Selection) and Annex D (DFS parameters); radar test signal selection in §5.4.8.1.2",
+"kind": "standard"
 }
 },
 "ml_wireless-029": {
@@ -7771,6 +8367,10 @@
 "en": "Multiply cost per sample by sample rate, then ask what must run at full rate and what can run slowly.",
 "ar": "اضرب التكلفة لكل عينة في معدل العينات، ثم اسأل ما الذي يجب أن يعمل بالمعدل الكامل وما الذي يمكن أن يعمل ببطء.",
 "eg": "اضرب تكلفة العينة في الـ sample rate، وبعدين اسأل إيه اللي لازم يشتغل بالسرعة الكاملة وإيه اللي ممكن يشتغل براحته."
+},
+"ref": {
+"text": "Morgan, Ma, Kim, Zierdt, Pastalan, \"A Generalized Memory Polynomial Model for Digital Predistortion of RF Power Amplifiers\", IEEE Transactions on Signal Processing, 2006",
+"kind": "paper"
 }
 },
 "ml_wireless-031": {
@@ -7943,6 +8543,10 @@
 "en": "Compare the power of the farthest point with the mean power over all points.",
 "ar": "قارن قدرة أبعد نقطة بمتوسط القدرة على كل النقاط.",
 "eg": "قارن قدرة أبعد نقطة بمتوسط القدرة على كل النقط."
+},
+"ref": {
+"text": "Razavi, RF Microelectronics, 2nd ed., ch. 3 (communication concepts)",
+"kind": "textbook"
 }
 },
 "modulation-015": {
@@ -7961,6 +8565,10 @@
 "en": "A BER of one half means the output is unrelated to the input; ask where TX and RX can disagree.",
 "ar": "BER بقيمة النصف يعني أن الخرج لا علاقة له بالدخل؛ اسأل أين يمكن أن يختلف الـ TX والـ RX.",
 "eg": "BER نص معناها إن الخرج مالوش علاقة بالدخل؛ اسأل الـ TX والـ RX ممكن يختلفوا فين."
+},
+"ref": {
+"text": "M. Rice, Digital Communications: A Discrete-Time Approach, Pearson Prentice Hall, 2009",
+"kind": "textbook"
 }
 },
 "modulation-017": {
@@ -8012,6 +8620,10 @@
 "en": "Ask whether the error sources are independent, and if so, what quantity actually adds.",
 "ar": "اسأل نفسك: هل مصادر الخطأ مستقلة؟ وإن كانت كذلك فما الكمية التي تُجمع فعلاً؟",
 "eg": "اسأل نفسك: مصادر الخطأ مستقلة ولا لأ؟ ولو مستقلة، إيه اللي بيتجمع فعلاً؟"
+},
+"ref": {
+"text": "Qizheng Gu, RF System Design of Transceivers for Wireless Communications, Springer, 2005, ch. 5 (Transmitter System Analysis and Design)",
+"kind": "textbook"
 }
 },
 "modulation-022": {
@@ -8019,6 +8631,10 @@
 "en": "Write the two Gaussian likelihoods for the two possible transmitted values and take the log of their ratio.",
 "ar": "اكتب دالتي الاحتمال من نوع Gaussian للقيمتين المرسلتين المحتملتين ثم خذ لوغاريتم النسبة بينهما.",
 "eg": "اكتب الـ likelihood الـ Gaussian للقيمتين اللي ممكن يتبعتوا وخد log النسبة بينهم."
+},
+"ref": {
+"text": "W. E. Ryan and S. Lin, Channel Codes: Classical and Modern, Cambridge University Press, 2009",
+"kind": "textbook"
 }
 },
 "modulation-023": {
@@ -8039,7 +8655,7 @@
 "eg": "فكّر ذيول النبضة الكلية بتموت بسرعة قد إيه وده بيأثر إزاي على عرض الـ eye."
 },
 "ref": {
-"text": "Proakis & Salehi, Digital Communications, 5th ed., ch. 9 (signal design for band-limited channels, raised-cosine spectrum)",
+"text": "Proakis & Salehi, Digital Communications, 5th ed., ch. 9 (signal design for band-limited channels)",
 "kind": "textbook"
 }
 },
@@ -8094,7 +8710,7 @@
 "eg": "فكّر الـ slicer بيرمي معلومة إيه قبل ما العينة توصل للـ decoder."
 },
 "ref": {
-"text": "Heller & Jacobs, \"Viterbi decoding for satellite and space communication\", IEEE Trans. Commun. Technol., vol. 19, no. 5, 1971",
+"text": "J. A. Heller and I. M. Jacobs, \"Viterbi decoding for satellite and space communication,\" IEEE Trans. Commun. Technol., vol. 19, no. 5, pp. 835-848, Oct. 1971",
 "kind": "paper"
 }
 },
@@ -8103,6 +8719,10 @@
 "en": "Ask which impairments depend on the signal level and which stay the same at every power.",
 "ar": "اسأل: أي العيوب يعتمد على مستوى الإشارة وأيها يبقى ثابتاً عند كل قدرة؟",
 "eg": "اسأل: أنهي عيوب بتعتمد على مستوى الإشارة وأنهي بتفضل ثابتة عند أي power؟"
+},
+"ref": {
+"text": "S. C. Cripps, RF Power Amplifiers for Wireless Communications, 2nd ed., Artech House, 2006 (non-linear effects: AM-AM, AM-PM, spectral regrowth)",
+"kind": "textbook"
 }
 },
 "modulation-031": {
@@ -8112,7 +8732,7 @@
 "eg": "قول B و T معناهم إيه، وفكّر الفلتر الأضيق بيفرد كل bit في الزمن إزاي."
 },
 "ref": {
-"text": "Murota & Hirade, \"GMSK modulation for digital mobile radio telephony\", IEEE Trans. Commun., vol. 29, no. 7, 1981",
+"text": "K. Murota and K. Hirade, \"GMSK modulation for digital mobile radio telephony,\" IEEE Trans. Commun., vol. 29, no. 7, pp. 1044-1050, 1981",
 "kind": "paper"
 }
 },
@@ -8134,7 +8754,7 @@
 "eg": "حل مسألة PAM في بُعد واحد الأول، وبعدين اسأل إمتى قرار الرمز في البُعدين يبقى صح."
 },
 "ref": {
-"text": "Proakis & Salehi, Digital Communications, 5th ed., ch. 4 (error probability of QAM signaling)",
+"text": "Proakis & Salehi, Digital Communications, 5th ed., ch. 4 (Optimum Receivers for AWGN Channels)",
 "kind": "textbook"
 }
 },
@@ -8145,7 +8765,7 @@
 "eg": "افصل بين حاجتين: القيم واقعة فين جوه مدى الـ fixed-point، وهل كل الـ LLRs على نفس الـ scale."
 },
 "ref": {
-"text": "Zhao, Zarkeshvari, Banihashemi, \"On implementation of min-sum algorithm and its modifications for decoding LDPC codes\", IEEE Trans. Commun., vol. 53, no. 4, 2005",
+"text": "J. Zhao, F. Zarkeshvari and A. H. Banihashemi, \"On implementation of min-sum algorithm and its modifications for decoding low-density parity-check (LDPC) codes,\" IEEE Trans. Commun., vol. 53, no. 4, pp. 549-554, 2005",
 "kind": "paper"
 }
 },
@@ -8253,6 +8873,10 @@
 "en": "Filter length grows with sample rate divided by transition width. Compare that ratio at each stage.",
 "ar": "طول المرشح يتناسب مع معدل العينات مقسوماً على عرض نطاق الانتقال. قارن هذه النسبة عند كل مرحلة.",
 "eg": "طول الفلتر بيزيد مع الـ sample rate مقسوم على عرض الـ transition band. قارن النسبة دي في كل مرحلة."
+},
+"ref": {
+"text": "f. j. harris, Multirate Signal Processing for Communication Systems, Prentice Hall, 2004",
+"kind": "textbook"
 }
 },
 "multirate-007": {
@@ -8282,6 +8906,10 @@
 "en": "Divide the rate, then ask how much bandwidth I/Q samples carry and what the filters take away.",
 "ar": "اقسم المعدل، ثم اسأل كم عرض نطاق تحمله عينات I/Q وكم تقتطع المرشحات منه.",
 "eg": "اقسم المعدل، وبعدين اسأل عينات الـ I/Q بتشيل bandwidth قد إيه والفلاتر بتاخد منه قد إيه."
+},
+"ref": {
+"text": "R. G. Lyons, Understanding Digital Signal Processing, 3rd ed., Prentice Hall, 2011, ch. 10 (Sample Rate Conversion)",
+"kind": "textbook"
 }
 },
 "multirate-010": {
@@ -8333,6 +8961,10 @@
 "en": "Reduce the rate ratio to lowest terms, then think about the filter's transition width relative to the upsampled rate.",
 "ar": "اختصر نسبة المعدلين إلى أبسط صورة، ثم فكّر في عرض الـ transition band مقارنةً بالمعدل بعد الـ upsampling.",
 "eg": "بسّط نسبة الـ rates لأصغر أرقام، وبعدين فكّر في عرض الـ transition band بالنسبة للـ rate بعد الـ upsampling."
+},
+"ref": {
+"text": "R. E. Crochiere and L. R. Rabiner, Multirate Digital Signal Processing, Prentice-Hall, 1983 (rational sampling-rate conversion and polyphase structures)",
+"kind": "textbook"
 }
 },
 "multirate-015": {
@@ -8364,7 +8996,7 @@
 "eg": "قارن الـ frequency response بتاعة كل interpolator بالـ delay المثالي عند آخر الـ band كنسبة من Fs."
 },
 "ref": {
-"text": "Laakso, Valimaki, Karjalainen, Laine, \"Splitting the unit delay: tools for fractional delay filter design\", IEEE Signal Processing Magazine, Jan. 1996",
+"text": "T. I. Laakso, V. Valimaki, M. Karjalainen and U. K. Laine, \"Splitting the unit delay: tools for fractional delay filter design,\" IEEE Signal Processing Magazine, vol. 13, no. 1, pp. 30-60, Jan. 1996",
 "kind": "paper"
 }
 },
@@ -8450,6 +9082,10 @@
 "en": "Picture how the prototype filter responses of neighbouring channels sit next to each other in frequency.",
 "ar": "تخيّل كيف تتجاور استجابات الـ prototype filter للقنوات المتجاورة على محور التردد.",
 "eg": "تخيّل الـ responses بتاعة الـ prototype filter للـ channels اللي جنب بعض شكلها إيه على محور الـ frequency."
+},
+"ref": {
+"text": "f. j. harris, Multirate Signal Processing for Communication Systems, Prentice Hall, 2004 (polyphase channelizers)",
+"kind": "textbook"
 }
 },
 "multirate-026": {
@@ -8457,6 +9093,10 @@
 "en": "For each stage, find which frequencies would fold onto the final passband, and express the gap relative to that stage's rate.",
 "ar": "لكل مرحلة، حدّد الترددات التي ستنطوي على الـ passband النهائي، وعبّر عن الفجوة نسبةً إلى معدل تلك المرحلة.",
 "eg": "لكل stage، شوف أنهي frequencies هتعمل aliasing على الـ passband النهائي، واحسب المسافة بالنسبة للـ rate بتاع الـ stage دي."
+},
+"ref": {
+"text": "R. G. Lyons, Understanding Digital Signal Processing, 3rd ed., Prentice Hall, 2011, ch. 10 (Sample Rate Conversion; half-band filters)",
+"kind": "textbook"
 }
 },
 "ofdm-001": {
@@ -8499,7 +9139,7 @@
 "eg": "فكّر مجموع subcarriers كتير مستقلة شكله إيه إحصائياً، وده معناه إيه للـ PA."
 },
 "ref": {
-"text": "Han & Lee, \"An overview of peak-to-average power ratio reduction techniques for multicarrier transmission,\" IEEE Wireless Communications, 2005",
+"text": "S. H. Han and J. H. Lee, \"An overview of peak-to-average power ratio reduction techniques for multicarrier transmission,\" IEEE Wireless Communications, vol. 12, no. 2, pp. 56-65, 2005",
 "kind": "paper"
 }
 },
@@ -8565,7 +9205,7 @@
 "eg": "قارن كل نظام بيحط التعقيد فين، وكل واحد عايز إيه من الـ power amplifier."
 },
 "ref": {
-"text": "Falconer, Ariyavisitakul, Benyamin-Seeyar & Eidson, \"Frequency domain equalization for single-carrier broadband wireless systems,\" IEEE Communications Magazine, April 2002",
+"text": "D. Falconer, S. L. Ariyavisitakul, A. Benyamin-Seeyar and B. Eidson, \"Frequency domain equalization for single-carrier broadband wireless systems,\" IEEE Communications Magazine, vol. 40, no. 4, pp. 58-66, April 2002",
 "kind": "paper"
 }
 },
@@ -8598,7 +9238,7 @@
 "eg": "أسوأ حالة: كل النغمات تيجي على نفس الـ phase. الحالة العادية: فكّر في إحصائيات مجموع نغمات كتير."
 },
 "ref": {
-"text": "Ochiai & Imai, \"On the distribution of the peak-to-average power ratio in OFDM signals,\" IEEE Trans. Commun., 2001",
+"text": "H. Ochiai and H. Imai, \"On the distribution of the peak-to-average power ratio in OFDM signals,\" IEEE Trans. Commun., vol. 49, no. 2, pp. 282-289, 2001",
 "kind": "paper"
 }
 },
@@ -8640,6 +9280,10 @@
 "en": "Ask what differs between the edge and the centre: the filters, the neighbours, and the estimator's view.",
 "ar": "اسأل ما الذي يختلف بين الأطراف والمنتصف: الفلاتر، والقنوات المجاورة، وما يراه الـ channel estimator.",
 "eg": "اسأل إيه اللي مختلف بين الأطراف والنص: الفلاتر، والقنوات اللي جنبك، واللي الـ channel estimator شايفه."
+},
+"ref": {
+"text": "Y. S. Cho, J. Kim, W. Y. Yang and C. G. Kang, MIMO-OFDM Wireless Communications with MATLAB, Wiley, 2010, ch. 6 (Channel Estimation)",
+"kind": "textbook"
 }
 },
 "ofdm-018": {
@@ -8790,6 +9434,10 @@
 "en": "Decide the order of the two blocks first, then ask which block spends EVM and which one buys ACLR.",
 "ar": "حدّد ترتيب المرحلتين أولاً، ثم اسأل أيهما يستهلك من الـ EVM وأيهما يحسّن الـ ACLR.",
 "eg": "حدّد ترتيب البلوكين الأول، وبعدين اسأل مين فيهم بيصرف من الـ EVM ومين بيكسّبك ACLR."
+},
+"ref": {
+"text": "F. M. Ghannouchi and O. Hammi, \"Behavioral modeling and predistortion,\" IEEE Microwave Magazine, vol. 10, no. 7, pp. 52-64, 2009",
+"kind": "paper"
 }
 },
 "ofdm-032": {
@@ -8808,6 +9456,10 @@
 "en": "Turn the back-off in dB into a power ratio first, then apply the stated efficiency rule.",
 "ar": "حوّل الـ back-off من dB إلى نسبة قدرة أولاً، ثم طبّق قاعدة الكفاءة المذكورة.",
 "eg": "حوّل الـ back-off من dB لنسبة قدرة الأول، وبعدين طبّق قاعدة الكفاءة اللي في السؤال."
+},
+"ref": {
+"text": "S. C. Cripps, RF Power Amplifiers for Wireless Communications, 2nd ed., Artech House, 2006, ch. 3",
+"kind": "textbook"
 }
 },
 "ofdm-034": {
@@ -8826,6 +9478,10 @@
 "en": "Ask whether the two subcarrier grids stay orthogonal to each other, and where the leakage is strongest.",
 "ar": "اسأل هل تبقى شبكتا الـ subcarriers متعامدتين مع بعضهما، وأين يكون التسرب أقوى.",
 "eg": "اسأل هل شبكتين الـ subcarriers بيفضلوا orthogonal مع بعض، والتسريب بيبقى أقوى فين."
+},
+"ref": {
+"text": "X. Zhang, L. Zhang, P. Xiao, D. Ma, J. Wei and Y. Xin, \"Mixed numerologies interference analysis and inter-numerology interference cancellation for windowed OFDM systems,\" IEEE Trans. Vehicular Technology, vol. 67, no. 8, pp. 7047-7061, 2018",
+"kind": "paper"
 }
 },
 "ofdm-036": {
@@ -8932,6 +9588,10 @@
 "en": "List what the kernel path adds to each packet: interrupts, copies, context switches, and scheduling jitter.",
 "ar": "اذكر ما يضيفه مسار الـ kernel لكل packet: الـ interrupts والنسخ والـ context switches وتذبذب الجدولة.",
 "eg": "شوف الـ kernel بيزوّد إيه على كل packet: interrupts ونسخ و context switches و jitter."
+},
+"ref": {
+"text": "DPDK Programmer's Guide (Poll Mode Driver, Environment Abstraction Layer and hugepage memory)",
+"kind": "standard"
 }
 },
 "oran_vran-010": {
@@ -8939,6 +9599,10 @@
 "en": "Sort the possible causes by layer: firmware, kernel configuration, memory, then pick a tool to catch the culprit.",
 "ar": "صنّف الأسباب المحتملة حسب الطبقة: الـ firmware ثم إعدادات الـ kernel ثم الذاكرة، ثم اختر أداة لكشف السبب.",
 "eg": "قسّم الأسباب حسب الطبقة: firmware، إعدادات الـ kernel، الذاكرة، وبعدين اختار tool تمسك السبب."
+},
+"ref": {
+"text": "Linux kernel documentation (CPU isolation parameters, hwlat tracer) and the Linux Foundation Real-Time Linux project documentation (cyclictest, PREEMPT_RT)",
+"kind": "standard"
 }
 },
 "oran_vran-011": {
@@ -8990,6 +9654,10 @@
 "en": "Keep some history per cell, and ask what stops one spike or a missing report from changing the flag.",
 "ar": "احتفظ بسجل قصير لكل cell، واسأل: ما الذي يمنع قفزة واحدة أو تقريراً مفقوداً من تغيير الحالة؟",
 "eg": "خلّي عندك history صغير لكل cell، واسأل نفسك: إيه اللي يمنع spike واحدة أو report ناقص إنه يغيّر الـ flag؟"
+},
+"ref": {
+"text": "O-RAN Alliance WG3, E2 Service Model KPM (O-RAN.WG3.E2SM-KPM); PRB usage measurements defined in 3GPP TS 28.552",
+"kind": "standard"
 }
 },
 "oran_vran-016": {
@@ -9019,6 +9687,10 @@
 "en": "Average CPU load hides a lot. What do the cells share besides CPU time, and what does a single slot see?",
 "ar": "متوسط حمل الـ CPU يخفي الكثير. ما الذي تتشاركه الـ cells غير وقت الـ CPU، وماذا يحدث داخل slot واحد؟",
 "eg": "متوسط الـ CPU بيخبّي كتير. الـ cells بتتشارك في إيه غير وقت الـ CPU، وإيه اللي بيحصل جوه slot واحد؟"
+},
+"ref": {
+"text": "B. Gregg, Systems Performance: Enterprise and the Cloud, 2nd ed., Pearson, 2020, ch. 6 (CPUs) and ch. 7 (Memory)",
+"kind": "textbook"
 }
 },
 "oran_vran-019": {
@@ -9026,6 +9698,10 @@
 "en": "Treat it as a closed control loop: what it observes, how often, what it may change, and what stops it doing harm.",
 "ar": "اعتبره حلقة تحكم مغلقة: ماذا يراقب، وكل كم، وماذا يُسمح له بتغييره، وما الذي يمنعه من الإضرار.",
 "eg": "اعتبره closed control loop: بيراقب إيه، كل قد إيه، مسموح له يغيّر إيه، وإيه اللي يمنعه يبوّظ الدنيا."
+},
+"ref": {
+"text": "O-RAN Alliance WG3, E2 Service Model RAN Control (O-RAN.WG3.E2SM-RC), with the traffic steering use case in the O-RAN WG1 Use Cases Detailed Specification",
+"kind": "standard"
 }
 },
 "oran_vran-020": {
@@ -9044,6 +9720,10 @@
 "en": "One shared scale for the whole block: which sample decides it, and how many bits come out in total?",
 "ar": "مقياس واحد مشترك للـ block كله: أي عينة تحدده، وكم bit يخرج في المجموع؟",
 "eg": "scale واحد مشترك للـ block كله: أنهي sample اللي بتحدده، وكام bit بيطلعوا في الآخر؟"
+},
+"ref": {
+"text": "O-RAN Alliance WG4, Control, User and Synchronization Plane Specification (O-RAN.WG4.CUS), Annex A (Compression methods), A.1 Block floating point compression",
+"kind": "standard"
 }
 },
 "oran_vran-022": {
@@ -9051,6 +9731,10 @@
 "en": "Take the difference of the two counters in a type that wraps the same way the counter does.",
 "ar": "احسب الفرق بين العدّادين في نوع بيانات يلتف بنفس طريقة التفاف العدّاد.",
 "eg": "احسب الفرق بين العدّادين في type بيعمل wrap بنفس طريقة العدّاد."
+},
+"ref": {
+"text": "eCPRI Specification V2.0 (message sequence ID) and O-RAN Alliance WG4 CUS Specification (ecpriSeqid field)",
+"kind": "standard"
 }
 },
 "oran_vran-023": {
@@ -9071,7 +9755,7 @@
 "eg": "لكل split اسأل: إيه نوع الداتا اللي بتعدّي على اللينك، والـ MAC قاعد في أنهي ناحية؟"
 },
 "ref": {
-"text": "3GPP TR 38.801, clause 11 (functional split between central and distributed unit)",
+"text": "3GPP TR 38.801, Study on new radio access technology: Radio access architecture and interfaces (functional split between central and distributed unit)",
 "kind": "standard"
 }
 },
@@ -9080,6 +9764,10 @@
 "en": "No single number exists. Decide which slot sets the limit and what else, besides GPU compute, can run out first.",
 "ar": "لا يوجد رقم واحد. حدّد أي slot يضع الحد، وما الذي قد ينفد قبل قدرة الـ GPU الحسابية.",
 "eg": "مفيش رقم واحد. حدّد أنهي slot اللي بيحط الحد، وإيه اللي ممكن يخلص قبل الـ GPU compute نفسه."
+},
+"ref": {
+"text": "3GPP TS 38.211 (numerologies and slot duration, which set the per-slot processing deadline)",
+"kind": "standard"
 }
 },
 "oran_vran-026": {
@@ -9098,6 +9786,10 @@
 "en": "Think about what happens when you add up a very large number of small independent random effects.",
 "ar": "فكّر فيما يحدث عند جمع عدد كبير جداً من التأثيرات العشوائية الصغيرة المستقلة.",
 "eg": "فكّر إيه اللي بيحصل لما تجمع عدد كبير جداً من تأثيرات عشوائية صغيرة ومستقلة."
+},
+"ref": {
+"text": "Proakis & Salehi, Digital Communications, 5th ed., ch. 2 (random processes and Gaussian noise)",
+"kind": "textbook"
 }
 },
 "probability-002": {
@@ -9140,7 +9832,7 @@
 "eg": "اكتب قاعدة Bayes للـ symbol المبعوت بمعلومية العينة المستقبَلة، وشوف كل detector بيحتفظ بأنهي حد."
 },
 "ref": {
-"text": "Proakis & Salehi, Digital Communications, 5th ed., ch. 4 (MAP and ML detection)",
+"text": "Proakis & Salehi, Digital Communications, 5th ed., ch. 4 (Optimum Receivers for AWGN Channels)",
 "kind": "textbook"
 }
 },
@@ -9149,6 +9841,10 @@
 "en": "Think about how many error events you must count, not how many bits you send.",
 "ar": "فكّر في عدد أحداث الخطأ التي يجب أن تعدّها، لا في عدد البتات المرسلة.",
 "eg": "فكّر في عدد الأخطاء اللي لازم تعدّها، مش في عدد الـ bits اللي بتبعتها."
+},
+"ref": {
+"text": "M. C. Jeruchim, P. Balaban and K. S. Shanmugan, Simulation of Communication Systems, 2nd ed., Kluwer Academic/Plenum, 2000 (Monte Carlo BER estimation and confidence intervals)",
+"kind": "textbook"
 }
 },
 "probability-007": {
@@ -9156,6 +9852,10 @@
 "en": "Which two statistics must not depend on absolute time? Then ask what changes when the user moves.",
 "ar": "أي إحصائيتين يجب ألا تعتمدا على الزمن المطلق؟ ثم اسأل ما الذي يتغير عند تحرك المستخدم.",
 "eg": "أنهي إحصائيتين لازم ما يعتمدوش على الزمن المطلق؟ وبعدين اسأل إيه اللي بيتغير لما المستخدم يتحرك."
+},
+"ref": {
+"text": "A. Papoulis and S. U. Pillai, Probability, Random Variables and Stochastic Processes, 4th ed., McGraw-Hill, 2002 (stationary processes)",
+"kind": "textbook"
 }
 },
 "probability-008": {
@@ -9185,6 +9885,10 @@
 "en": "Treat each error count as a random count. How large is its natural spread compared with the gap?",
 "ar": "اعتبر كل عدد أخطاء عدّاً عشوائياً. ما مقدار تشتته الطبيعي مقارنةً بالفرق بين القيمتين؟",
 "eg": "اعتبر كل عدد أخطاء عدّ عشوائي. التشتت الطبيعي بتاعه قد إيه بالنسبة للفرق بين الرقمين؟"
+},
+"ref": {
+"text": "M. C. Jeruchim, P. Balaban and K. S. Shanmugan, Simulation of Communication Systems, 2nd ed., Kluwer Academic/Plenum, 2000 (Monte Carlo estimation of error rate, variance of the estimate)",
+"kind": "textbook"
 }
 },
 "probability-011": {
@@ -9194,7 +9898,7 @@
 "eg": "حوّل للإحداثيات القطبية في الـ joint pdf بتاع الجزء الحقيقي والتخيلي."
 },
 "ref": {
-"text": "Proakis & Salehi, Digital Communications, 5th ed., ch. 2 (Rayleigh and chi-square distributions)",
+"text": "Proakis & Salehi, Digital Communications, 5th ed., ch. 2 (Deterministic and Random Signal Analysis)",
 "kind": "textbook"
 }
 },
@@ -9203,6 +9907,10 @@
 "en": "Convert the dB value to linear first, then find the argument of Q before applying the bound.",
 "ar": "حوّل قيمة الـ dB إلى قيمة خطية أولاً، ثم أوجد معامل دالة Q قبل تطبيق الحدّ.",
 "eg": "حوّل قيمة الـ dB لخطي الأول، وبعدين هات الـ argument بتاع Q قبل ما تطبّق الـ bound."
+},
+"ref": {
+"text": "Proakis & Salehi, Digital Communications, 5th ed., ch. 2 (Q-function and its bounds)",
+"kind": "textbook"
 }
 },
 "probability-013": {
@@ -9210,6 +9918,10 @@
 "en": "One property only looks at second-order statistics. Try a variable and its square.",
 "ar": "إحدى الخاصيتين تنظر فقط إلى إحصائيات الدرجة الثانية. جرّب متغيراً ومربّعه.",
 "eg": "واحدة من الخاصيتين بتبص بس على إحصائيات الدرجة التانية. جرّب متغير ومربّعه."
+},
+"ref": {
+"text": "A. Papoulis and S. U. Pillai, Probability, Random Variables and Stochastic Processes, 4th ed., McGraw-Hill, 2002 (independence and correlation of two random variables)",
+"kind": "textbook"
 }
 },
 "probability-014": {
@@ -9250,6 +9962,10 @@
 "en": "Compare what the filter believes about its own error with the innovations it actually sees.",
 "ar": "قارن بين ما يظنه المرشح عن خطئه وبين الـ innovations التي يراها فعلاً.",
 "eg": "قارن بين اللي الفلتر فاكره عن الخطأ بتاعه وبين الـ innovations اللي بتطلع فعلاً."
+},
+"ref": {
+"text": "Y. Bar-Shalom, X. R. Li, T. Kirubarajan, Estimation with Applications to Tracking and Navigation (filter consistency tests; manoeuvring targets and IMM)",
+"kind": "textbook"
 }
 },
 "probability-018": {
@@ -9268,6 +9984,10 @@
 "en": "An error count is a binomial outcome; think about what interval fits it, and what to say when the count is zero.",
 "ar": "عدد الأخطاء متغير binomial؛ فكّر في الفترة المناسبة له، وماذا تقول عندما يكون العدد صفراً.",
 "eg": "عدد الأخطاء ده binomial؛ فكّر أنهي interval يناسبه، وهتقول إيه لو العدد طلع صفر."
+},
+"ref": {
+"text": "M. C. Jeruchim, P. Balaban, K. S. Shanmugan, Simulation of Communication Systems, 2nd ed., Kluwer Academic/Plenum, 2000 (estimating bit error rate by Monte Carlo and its confidence intervals)",
+"kind": "textbook"
 }
 },
 "probability-020": {
@@ -9330,6 +10050,10 @@
 "en": "Think about which errors the IMU accumulates, what GNSS can correct, and how innovations reveal a mistuned filter.",
 "ar": "فكّر في الأخطاء التي تتراكم في الـ IMU، وما الذي يستطيع GNSS تصحيحه، وكيف تكشف الـ innovations ضبطاً خاطئاً للمرشح.",
 "eg": "فكّر في الأخطاء اللي بتتراكم في الـ IMU، و GNSS يقدر يصلّح إيه، وإزاي الـ innovations بتبيّن إن الفلتر مظبوط غلط."
+},
+"ref": {
+"text": "P. D. Groves, Principles of GNSS, Inertial, and Multisensor Integrated Navigation Systems, 2nd ed., Artech House, 2013, ch. 14 (INS/GNSS Integration)",
+"kind": "textbook"
 }
 },
 "probability-026": {
@@ -9383,7 +10107,7 @@
 "eg": "حوّل السرعة لـ m/s واحسب الطول الموجي الأول؛ الـ coherence time بيتناسب عكسياً مع الـ Doppler shift."
 },
 "ref": {
-"text": "Rappaport, Wireless Communications: Principles and Practice, 2nd ed., ch. 5 (Small-Scale Fading and Multipath), Doppler spread and coherence time",
+"text": "Rappaport, Wireless Communications: Principles and Practice, 2nd ed., ch. 5 (Mobile Radio Propagation: Small-Scale Fading and Multipath), Doppler spread and coherence time",
 "kind": "textbook"
 }
 },
@@ -9394,7 +10118,7 @@
 "eg": "القناة اللي ممتدة في الزمن بتبقى ضيقة في التردد. فكّر ده بيعمل إيه في الرموز اللي ورا بعض."
 },
 "ref": {
-"text": "Rappaport, Wireless Communications: Principles and Practice, 2nd ed., ch. 5 (Small-Scale Fading and Multipath), time dispersion parameters and coherence bandwidth",
+"text": "Rappaport, Wireless Communications: Principles and Practice, 2nd ed., ch. 5 (Mobile Radio Propagation: Small-Scale Fading and Multipath), time dispersion parameters and coherence bandwidth",
 "kind": "textbook"
 }
 },
@@ -9427,7 +10151,7 @@
 "eg": "فكّر الطول الموجي الأقصر بكتير بيعمل إيه في حجم الهوائي وفي العوائق وفي الجو."
 },
 "ref": {
-"text": "Rappaport et al., \"Millimeter Wave Mobile Communications for 5G Cellular: It Will Work!\", IEEE Access, vol. 1, 2013",
+"text": "T. S. Rappaport et al., \"Millimeter Wave Mobile Communications for 5G Cellular: It Will Work!\", IEEE Access, vol. 1, pp. 335-349, 2013",
 "kind": "paper"
 }
 },
@@ -9548,7 +10272,7 @@
 "eg": "الـ path loss بالـ dB خط مستقيم قدام لوغاريتم المسافة؛ فكّر الـ residuals بتقولك إيه."
 },
 "ref": {
-"text": "Rappaport, Wireless Communications: Principles and Practice, 2nd ed., ch. 4 (log-distance path loss model and log-normal shadowing, with the least-squares estimate of the exponent)",
+"text": "Rappaport, Wireless Communications: Principles and Practice, 2nd ed., ch. 4 (log-distance path loss model and log-normal shadowing)",
 "kind": "textbook"
 }
 },
@@ -9601,6 +10325,10 @@
 "en": "Think of three stages: what goes into the model, how you tune it with measurements, and how you prove it generalises.",
 "ar": "فكّر في ثلاث مراحل: مدخلات النموذج، ضبطه بالقياسات، وإثبات أنه يعمّم على مسارات أخرى.",
 "eg": "فكّر في تلات مراحل: إيه اللي داخل الموديل، إزاي تظبطه بالقياسات، وإزاي تثبت إنه شغال على مسارات تانية."
+},
+"ref": {
+"text": "Z. Yun and M. F. Iskander, \"Ray Tracing for Radio Propagation Modeling: Principles and Applications\", IEEE Access, vol. 3, pp. 1089-1100, 2015",
+"kind": "paper"
 }
 },
 "propagation-024": {
@@ -9751,6 +10479,10 @@
 "en": "Which layer's numbering survives the cell change, and how does each side learn what the other already has?",
 "ar": "ترقيم أي طبقة يبقى بعد تغيير الخلية، وكيف يعرف كل طرف ما استلمه الطرف الآخر؟",
 "eg": "ترقيم أنهي طبقة بيفضل بعد تغيير الـ cell، وكل طرف بيعرف إزاي التاني استلم إيه؟"
+},
+"ref": {
+"text": "3GPP TS 38.300 §9.2.3 (handover, data forwarding) and TS 38.323 (PDCP re-establishment and status report)",
+"kind": "standard"
 }
 },
 "protocol_stack-013": {
@@ -9758,6 +10490,10 @@
 "en": "Garbage after deciphering means the two ends disagree on a security input; list what changes at handover.",
 "ar": "البيانات غير المفهومة بعد فك التشفير تعني اختلاف الطرفين في أحد مدخلات الأمان؛ عدّد ما يتغير عند الـ handover.",
 "eg": "لما الداتا تطلع garbage بعد فك التشفير يبقى الطرفين مختلفين في حاجة من مدخلات الـ security؛ شوف إيه اللي بيتغير في الـ handover."
+},
+"ref": {
+"text": "3GPP TS 33.401 (key handling at handover, NCC and KeNB*) and TS 36.323 (PDCP re-establishment)",
+"kind": "standard"
 }
 },
 "protocol_stack-014": {
@@ -9833,7 +10569,7 @@
 "eg": "افصل مسار الـ signalling عن مسار الـ media، وفكّر الصوت محتاج إيه من الراديو مش محتاجه الـ data العادية."
 },
 "ref": {
-"text": "3GPP TS 23.203 §6.1.7 (standardized QCI characteristics, Table 6.1.7); GSMA PRD IR.92 (IMS profile for voice and SMS)",
+"text": "3GPP TS 23.203 §6.1.7 (standardized QoS characteristics, Table 6.1.7-A: standardized QCI characteristics); GSMA PRD IR.92 (IMS profile for voice and SMS)",
 "kind": "standard"
 }
 },
@@ -9897,6 +10633,10 @@
 "en": "Divide the time budget by the number of UEs, then decide what must be done every slot and what can be prepared earlier.",
 "ar": "اقسم الزمن المتاح على عدد الـ UEs، ثم حدّد ما يجب تنفيذه في كل slot وما يمكن تجهيزه مسبقاً.",
 "eg": "اقسم الوقت المتاح على عدد الـ UEs، وبعدين حدّد إيه اللي لازم يتعمل كل slot وإيه اللي ممكن يتجهز قبلها."
+},
+"ref": {
+"text": "E. Dahlman, S. Parkvall and J. Sköld, 5G NR: The Next Generation Wireless Access Technology, Academic Press, 2018, ch. 14 (Scheduling)",
+"kind": "textbook"
 }
 },
 "protocol_stack-027": {
@@ -9904,6 +10644,10 @@
 "en": "Free resource blocks with waiting data means something other than PRBs is the scarce resource; list what a grant needs.",
 "ar": "وجود resource blocks فارغة مع بيانات منتظرة يعني أن المورد النادر ليس الـ PRBs؛ عدّد ما يحتاجه كل grant.",
 "eg": "لما يبقى فيه resource blocks فاضية وفيه data مستنية يبقى اللي ناقص حاجة غير الـ PRBs؛ عدّ كل grant محتاج إيه."
+},
+"ref": {
+"text": "E. Dahlman, S. Parkvall and J. Sköld, 4G, LTE-Advanced Pro and The Road to 5G, 3rd ed., Academic Press, 2016, ch. 9 (Scheduling and Rate Adaptation)",
+"kind": "textbook"
 }
 },
 "protocol_stack-028": {
@@ -9922,6 +10666,10 @@
 "en": "Count the signalling needed to send one report in each mode, then ask when the network can reach the device.",
 "ar": "احسب الـ signalling اللازم لإرسال تقرير واحد في كل وضع، ثم اسأل متى تستطيع الشبكة الوصول إلى الجهاز.",
 "eg": "احسب الـ signalling اللي محتاجه تقرير واحد في كل وضع، وبعدين اسأل الشبكة تقدر توصل للجهاز إمتى."
+},
+"ref": {
+"text": "3GPP TS 23.682 (power saving mode and extended idle mode DRX); 3GPP TS 38.300 (RRC_INACTIVE and small data transmission, Release 17)",
+"kind": "standard"
 }
 },
 "protocol_stack-030": {
@@ -9962,6 +10710,10 @@
 "en": "Think about what triggers an update, then how the list given to each UE can hide the boundary from it.",
 "ar": "فكّر فيما يُطلق الـ update، ثم كيف يمكن للقائمة المعطاة لكل UE أن تخفي الحدّ عنه.",
 "eg": "فكّر إيه اللي بيشغّل الـ update، وبعدين إزاي الـ list اللي بتتبعت لكل UE ممكن تخبّي الحد عنه."
+},
+"ref": {
+"text": "3GPP TS 23.401 (tracking area list management); Sesia, Toufik & Baker, LTE – The UMTS Long Term Evolution: From Theory to Practice, 2nd ed., Wiley, 2011",
+"kind": "standard"
 }
 },
 "protocol_stack-034": {
@@ -10112,6 +10864,10 @@
 "en": "Take the requirements one at a time: each fixes one chirp parameter, then check what the ADC must handle.",
 "ar": "خذ المتطلبات واحداً تلو الآخر: كل متطلب يحدد معاملاً واحداً للـ chirp، ثم تحقق مما يجب أن يتحمله الـ ADC.",
 "eg": "خد المتطلبات واحد واحد: كل واحد بيحدد parameter للـ chirp، وبعدين شوف الـ ADC لازم يستحمل إيه."
+},
+"ref": {
+"text": "S. M. Patole, M. Torlak, D. Wang and M. Ali, \"Automotive Radars: A Review of Signal Processing Techniques\", IEEE Signal Processing Magazine, vol. 34, no. 2, pp. 22-35, 2017",
+"kind": "paper"
 }
 },
 "radar-011": {
@@ -10141,6 +10897,10 @@
 "en": "Ask what signal reaches the mixer with almost no delay, and what that becomes after mixing.",
 "ar": "اسأل: أي إشارة تصل إلى الـ mixer بلا تأخير تقريباً، وماذا تصبح بعد المزج؟",
 "eg": "اسأل: إيه الإشارة اللي بتوصل للـ mixer من غير تأخير تقريباً، وبتبقى إيه بعد المزج؟"
+},
+"ref": {
+"text": "A. G. Stove, \"Linear FMCW radar techniques,\" IEE Proceedings F - Radar and Signal Processing, vol. 139, no. 5, pp. 343-350, 1992",
+"kind": "paper"
 }
 },
 "radar-014": {
@@ -10194,7 +10954,7 @@
 "eg": "فكّر في predict وبعدين correct، واسأل الـ Kalman gain بيحصله إيه بعد تحديثات كتير."
 },
 "ref": {
-"text": "Kalata, \"The Tracking Index: A Generalized Parameter for alpha-beta and alpha-beta-gamma Target Trackers\", IEEE Trans. Aerospace and Electronic Systems, 1984",
+"text": "P. R. Kalata, \"The Tracking Index: A Generalized Parameter for alpha-beta and alpha-beta-gamma Target Trackers\", IEEE Trans. Aerospace and Electronic Systems, vol. AES-20, no. 2, pp. 174-182, 1984",
 "kind": "paper"
 }
 },
@@ -10214,6 +10974,10 @@
 "en": "Each TX-RX pair acts like one element. Then ask what taking turns in time costs in Doppler.",
 "ar": "كل زوج TX-RX يعمل كعنصر واحد. ثم اسأل: ما ثمن التناوب الزمني في Doppler؟",
 "eg": "كل زوج TX-RX بيشتغل كأنه عنصر واحد. وبعدين اسأل: التبديل في الوقت بيكلّف إيه في الـ Doppler؟"
+},
+"ref": {
+"text": "J. Li and P. Stoica (eds.), MIMO Radar Signal Processing, Wiley, 2008",
+"kind": "textbook"
 }
 },
 "radar-021": {
@@ -10232,6 +10996,10 @@
 "en": "Slow-time is sampled once per chirp. What happens when a sampled frequency exceeds Nyquist?",
 "ar": "المحور slow-time يُعاين مرة كل chirp. ماذا يحدث عندما يتجاوز التردد حد Nyquist؟",
 "eg": "الـ slow-time بيتعمله sampling مرة كل chirp. إيه اللي بيحصل لما التردد يعدّي Nyquist؟"
+},
+"ref": {
+"text": "M. A. Richards, Fundamentals of Radar Signal Processing, 2nd ed., McGraw-Hill, 2014, ch. 5 (Doppler Processing)",
+"kind": "textbook"
 }
 },
 "radar-023": {
@@ -10250,6 +11018,10 @@
 "en": "Link range to beat frequency through the slope, then ask what the ADC can represent.",
 "ar": "اربط المدى بالـ beat frequency عبر ميل الـ chirp، ثم اسأل ما الذي يستطيع الـ ADC تمثيله.",
 "eg": "اربط المسافة بالـ beat frequency عن طريق الـ slope، وبعدين شوف الـ ADC يقدر يمثّل لحد كام."
+},
+"ref": {
+"text": "M. Jankiraman, FMCW Radar Design, Artech House, 2018",
+"kind": "textbook"
 }
 },
 "radar-025": {
@@ -10268,6 +11040,10 @@
 "en": "Ask which methods rely on a straight, evenly sampled track and which work pixel by pixel.",
 "ar": "اسأل أي الطرق تعتمد على مسار مستقيم منتظم العينات، وأيها يعمل pixel تلو الآخر.",
 "eg": "اسأل أنهي طرق محتاجة مسار مستقيم ومنتظم، وأنهي واحدة بتشتغل pixel بـ pixel."
+},
+"ref": {
+"text": "I. G. Cumming and F. H. Wong, Digital Processing of Synthetic Aperture Radar Data, Artech House, 2005 (range-Doppler and omega-k algorithms)",
+"kind": "textbook"
 }
 },
 "radar-027": {
@@ -10308,6 +11084,10 @@
 "en": "Picture another radar's chirp sweeping through your IF bandwidth: what does it look like in time?",
 "ar": "تخيّل chirp رادار آخر يعبر نطاق الـ IF لديك: كيف يبدو في المجال الزمني؟",
 "eg": "تخيّل chirp بتاع رادار تاني بيعدّي في الـ IF بتاعك: شكله إيه في الـ time domain؟"
+},
+"ref": {
+"text": "G. M. Brooker, Mutual Interference of Millimeter-Wave Radar Systems, IEEE Transactions on Electromagnetic Compatibility, vol. 49, no. 1, 2007",
+"kind": "paper"
 }
 },
 "radar-031": {
@@ -10348,6 +11128,10 @@
 "en": "The second FFT runs across chirps, not along samples. Ask where the data must wait and how words grow.",
 "ar": "الـ FFT الثانية تعمل عبر الـ chirps لا على طول العينات. اسأل أين تنتظر البيانات وكيف يكبر عرض الكلمة.",
 "eg": "الـ FFT التانية بتشتغل على الـ chirps مش على الـ samples. اسأل الداتا هتستنى فين وعرض الـ word بيكبر إزاي."
+},
+"ref": {
+"text": "He & Torkelson, A New Approach to Pipeline FFT Processor, Proc. 10th International Parallel Processing Symposium (IPPS), 1996",
+"kind": "paper"
 }
 },
 "radar-035": {
@@ -10355,6 +11139,10 @@
 "en": "Accuracy is a fraction of the beamwidth. Ask how that fraction shrinks as noise falls.",
 "ar": "الدقة جزء من عرض الحزمة. اسأل كيف يصغر هذا الجزء كلما قلّ الضجيج.",
 "eg": "الدقة جزء من عرض الـ beam. اسأل الجزء ده بيصغر إزاي لما الـ noise يقل."
+},
+"ref": {
+"text": "Sherman & Barton, Monopulse Principles and Techniques, 2nd ed., Artech House, 2011",
+"kind": "textbook"
 }
 },
 "ran_optimization-001": {
@@ -10362,6 +11150,10 @@
 "en": "Think about what sets the CQI the UE reports, and what a strong signal with strong neighbours looks like.",
 "ar": "فكّر فيما يحدد قيمة CQI التي يرسلها الـ UE، وكيف تبدو إشارة قوية مع جيران أقوياء.",
 "eg": "فكّر إيه اللي بيحدد الـ CQI اللي الـ UE بيبعته، وإيه اللي بيحصل لما الإشارة قوية والجيران كمان أقوياء."
+},
+"ref": {
+"text": "3GPP TS 36.214 (physical layer measurements: RSRP and RSRQ definitions); threshold values are field rules of thumb",
+"kind": "standard"
 }
 },
 "ran_optimization-002": {
@@ -10380,6 +11172,10 @@
 "en": "Think of three things: what the devices log, where each sample was taken, and what services you run.",
 "ar": "فكّر في ثلاثة أمور: ما تسجله الأجهزة، موقع كل عينة، والخدمات التي تشغّلها أثناء الاختبار.",
 "eg": "فكّر في تلات حاجات: الأجهزة بتسجل إيه، كل sample اتاخدت فين، وإيه الخدمات اللي بتشغلها."
+},
+"ref": {
+"text": "J. Laiho, A. Wacker and T. Novosad, Radio Network Planning and Optimisation for UMTS, 2nd ed., Wiley, 2006, ch. 7 (Radio Network Optimisation Process)",
+"kind": "textbook"
 }
 },
 "ran_optimization-004": {
@@ -10409,6 +11205,10 @@
 "en": "Draw the right triangle from the antenna to the cell edge, then think how each tilt method moves the pattern.",
 "ar": "ارسم المثلث القائم من الهوائي إلى حافة الخلية، ثم فكّر كيف تحرّك كل طريقة tilt نمط الإشعاع.",
 "eg": "ارسم المثلث القائم من الأنتينا لحد طرف الـ cell، وبعدين فكّر كل نوع tilt بيحرّك الـ pattern إزاي."
+},
+"ref": {
+"text": "Niemelä & Lempiäinen, Impact of mechanical antenna downtilt on performance of WCDMA cellular network, IEEE VTC 2004-Spring",
+"kind": "paper"
 }
 },
 "ran_optimization-007": {
@@ -10449,6 +11249,10 @@
 "en": "Decide first whether the source is inside your own antenna system or outside it; geography and time pattern tell you.",
 "ar": "حدّد أولاً هل المصدر داخل نظام الهوائي لديك أم خارجه؛ الجغرافيا والنمط الزمني يكشفان ذلك.",
 "eg": "حدّد الأول المصدر جوّه الـ antenna system بتاعك ولا برّه؛ المكان ونمط الوقت هيقولولك."
+},
+"ref": {
+"text": "3GPP TS 36.214 §5.2.2 (E-UTRAN measurement: Received Interference Power)",
+"kind": "standard"
 }
 },
 "ran_optimization-011": {
@@ -10467,6 +11271,10 @@
 "en": "Name the condition first, then think which physical changes give each area one clear best server.",
 "ar": "سمِّ الحالة أولاً، ثم فكّر في التغييرات الفيزيائية التي تعطي كل منطقة best server واحداً واضحاً.",
 "eg": "سمّي الحالة الأول، وبعدين فكّر إيه التغييرات الفيزيائية اللي تخلّي كل منطقة ليها best server واحد واضح."
+},
+"ref": {
+"text": "J. Laiho, A. Wacker and T. Novosad, Radio Network Planning and Optimisation for UMTS, 2nd ed., Wiley, 2006, ch. 7 (Radio Network Optimisation Process)",
+"kind": "textbook"
 }
 },
 "ran_optimization-013": {
@@ -10496,6 +11304,10 @@
 "en": "Compare the two links: how does loss scale with frequency, and which side has the smaller transmit power and less airtime?",
 "ar": "قارن بين الوصلتين: كيف يتغيّر الفقد مع التردد، وأي طرف لديه قدرة إرسال أقل ووقت إرسال أقل؟",
 "eg": "قارن بين الوصلتين: الفقد بيتغيّر إزاي مع التردد، ومين الطرف اللي قدرة الإرسال ووقت الإرسال عنده أقل؟"
+},
+"ref": {
+"text": "E. Dahlman, S. Parkvall and J. Sköld, 5G NR: The Next Generation Wireless Access Technology, Academic Press, 2018",
+"kind": "textbook"
 }
 },
 "ran_optimization-016": {
@@ -10503,6 +11315,10 @@
 "en": "Group first, then think about what makes a low percentile untrustworthy: bad rows, valid ranges and too few samples.",
 "ar": "اجمع العينات حسب الخلية أولاً، ثم فكّر فيما يجعل النسبة المئوية المنخفضة غير موثوقة: صفوف تالفة، المدى الصحيح، وقلة العينات.",
 "eg": "جمّع العينات لكل خلية الأول، وبعدين فكّر إيه اللي يخلّي الـ percentile الواطي مش موثوق: صفوف بايظة، المدى الصح، وعينات قليلة."
+},
+"ref": {
+"text": "3GPP TS 36.133 §9.1.4 (RSRP measurement report mapping) and 3GPP TS 38.133 (SS-RSRP measurement report mapping)",
+"kind": "standard"
 }
 },
 "ran_optimization-017": {
@@ -10521,6 +11337,10 @@
 "en": "Confirm the congestion first, then go from what needs no hardware to what needs new sites.",
 "ar": "تأكّد من الازدحام أولاً، ثم انتقل مما لا يحتاج إلى عتاد إلى ما يحتاج إلى مواقع جديدة.",
 "eg": "اتأكد من الزحمة الأول، وبعدين امشي من اللي مش محتاج hardware لحد اللي محتاج مواقع جديدة."
+},
+"ref": {
+"text": "H. Holma, A. Toskala and J. Reunanen (eds.), LTE Small Cell Optimization: 3GPP Evolution to Release 13, Wiley, 2016",
+"kind": "textbook"
 }
 },
 "ran_optimization-019": {
@@ -10539,6 +11359,10 @@
 "en": "Ask where the new band will not match the old footprint, which link fails first, and what the anchor layer must provide.",
 "ar": "اسأل أين لن يطابق النطاق الجديد التغطية القديمة، وأي وصلة تفشل أولاً، وما المطلوب من طبقة الـ anchor.",
 "eg": "اسأل فين النطاق الجديد مش هيغطي زي القديم، وأنهي وصلة هتقع الأول، والـ anchor layer لازم يوفّر إيه."
+},
+"ref": {
+"text": "3GPP TS 37.340 (Multi-connectivity, EN-DC overall description)",
+"kind": "standard"
 }
 },
 "ran_optimization-021": {
@@ -10546,6 +11370,10 @@
 "en": "A before/after drop is not proof. What else changed, and what would similar cells without the feature show?",
 "ar": "الانخفاض بين قبل وبعد ليس دليلاً. ما الذي تغيّر أيضاً، وماذا تُظهر خلايا مشابهة بدون الخاصية؟",
 "eg": "النزول بين قبل وبعد مش دليل. إيه تاني اتغيّر، والخلايا الشبيهة اللي من غير الـ feature بتقول إيه؟"
+},
+"ref": {
+"text": "Angrist & Pischke, Mostly Harmless Econometrics, ch. 5 (differences-in-differences)",
+"kind": "textbook"
 }
 },
 "ran_optimization-022": {
@@ -10564,6 +11392,10 @@
 "en": "Start from how much traffic the crowd makes at peak, then ask how much one sector can carry.",
 "ar": "ابدأ من حجم الحركة التي يولّدها الجمهور في الذروة، ثم اسأل كم يستطيع قطاع واحد أن يحمل.",
 "eg": "ابدأ من حجم الـ traffic اللي الجمهور بيعمله في الذروة، وبعدين اسأل القطاع الواحد يشيل قد إيه."
+},
+"ref": {
+"text": "Tolstrup, Indoor Radio Planning: A Practical Guide for 2G, 3G and 4G, Wiley",
+"kind": "textbook"
 }
 },
 "ran_optimization-024": {
@@ -10571,6 +11403,10 @@
 "en": "Think about what the old system loses, what sits next to the new carrier in frequency, and what sits next to it on the map.",
 "ar": "فكّر فيما يخسره النظام القديم، وما الذي يجاور الحامل الجديد في التردد، وما الذي يجاوره على الخريطة.",
 "eg": "فكّر النظام القديم هيخسر إيه، وإيه اللي جنب الـ carrier الجديد في التردد، وإيه اللي جنبه على الخريطة."
+},
+"ref": {
+"text": "CEPT Report 40, Compatibility study for LTE and WiMAX operating within the bands 880-915 MHz / 925-960 MHz and 1710-1785 MHz / 1805-1880 MHz (900/1800 MHz bands), ECC, 2010",
+"kind": "standard"
 }
 },
 "ran_optimization-025": {
@@ -10662,6 +11498,10 @@
 "en": "Ask how much time the start of the burst gives you, and what must not change afterwards.",
 "ar": "اسأل كم من الوقت تتيحه بداية الـ burst، وما الذي يجب ألا يتغير بعدها.",
 "eg": "اسأل نفسك بداية الـ burst بتديك وقت قد إيه، وإيه اللي ماينفعش يتغير بعدها."
+},
+"ref": {
+"text": "Heiskala & Terry, OFDM Wireless LANs: A Theoretical and Practical Guide",
+"kind": "textbook"
 }
 },
 "rf_impairments-009": {
@@ -10669,6 +11509,10 @@
 "en": "Look at the raw samples before any processing, and change one thing in the front-end to compare.",
 "ar": "انظر إلى العينات الخام قبل أي معالجة، وغيّر شيئاً واحداً في الـ front-end للمقارنة.",
 "eg": "بص على الـ samples الخام قبل أي معالجة، وغيّر حاجة واحدة في الـ front-end وقارن."
+},
+"ref": {
+"text": "W. Kester (ed.), The Data Conversion Handbook, Newnes, 2005, ch. 2 (Fundamentals of Sampled Data Systems)",
+"kind": "textbook"
 }
 },
 "rf_impairments-010": {
@@ -10676,6 +11520,10 @@
 "en": "List every periodic source on the board, then find a way to make only one of them move.",
 "ar": "عدّد كل المصادر الدورية على اللوحة، ثم ابحث عن طريقة لتحريك واحد منها فقط.",
 "eg": "اكتب كل المصادر الدورية اللي على البورد، وبعدين شوف إزاي تحرّك واحد بس منهم."
+},
+"ref": {
+"text": "Egan, Practical RF System Design, Wiley, 2003, ch. 7 (Frequency Conversion: spurs and spur plots)",
+"kind": "textbook"
 }
 },
 "rf_impairments-011": {
@@ -10727,6 +11575,10 @@
 "en": "Ask what a constant added to the baseband I and Q signals becomes after upconversion.",
 "ar": "اسأل ماذا يصبح الثابت المضاف إلى إشارتي I و Q في الـ baseband بعد الـ upconversion.",
 "eg": "اسأل نفسك: لو فيه ثابت متضاف على I و Q في الـ baseband، بيبقى إيه بعد الـ upconversion؟"
+},
+"ref": {
+"text": "3GPP TS 38.101-1 §6.4.2.2 (Carrier leakage)",
+"kind": "standard"
 }
 },
 "rf_impairments-016": {
@@ -10778,6 +11630,10 @@
 "en": "Work out how many dB the ADC really offers after headroom and required SNR, then compare with the input range.",
 "ar": "احسب كم dB يوفّره الـ ADC فعلياً بعد الـ headroom والـ SNR المطلوب، ثم قارنه بمدى الدخل.",
 "eg": "احسب الـ ADC بيديك كام dB فعلاً بعد الـ headroom والـ SNR المطلوب، وقارنه بمدى الدخل."
+},
+"ref": {
+"text": "W. Kester (ed.), The Data Conversion Handbook, Newnes, 2005, ch. 2 (ADC SNR = 6.02 N + 1.76 dB)",
+"kind": "textbook"
 }
 },
 "rf_impairments-021": {
@@ -10785,6 +11641,10 @@
 "en": "If back-off does not change it, the PA is not the cause. Which blocks add a fixed error?",
 "ar": "إذا لم يتغير الخطأ مع back-off فالسبب ليس الـ PA. ما المكوّنات التي تضيف خطأً ثابتاً؟",
 "eg": "لو الـ back-off مش بيغيّر حاجة يبقى الـ PA بريء. مين اللي بيضيف خطأ ثابت؟"
+},
+"ref": {
+"text": "Razavi, RF Microelectronics, 2nd ed., ch. 4 (Transceiver Architectures)",
+"kind": "textbook"
 }
 },
 "rf_impairments-022": {
@@ -10803,6 +11663,10 @@
 "en": "Think about what appears at the mirror frequency, and whether one gain and phase number can fix every frequency.",
 "ar": "فكّر فيما يظهر عند التردد المعاكس، وهل يكفي رقم واحد للـ gain والـ phase لكل الترددات.",
 "eg": "فكّر إيه اللي بيظهر عند التردد المعكوس، وهل رقم واحد gain و phase يكفي لكل الترددات."
+},
+"ref": {
+"text": "Anttila, Valkama, Renfors, \"Frequency-Selective I/Q Mismatch Calibration of Wideband Direct-Conversion Transmitters\", IEEE Trans. Circuits and Systems II, 2008",
+"kind": "paper"
 }
 },
 "rf_impairments-024": {
@@ -10832,6 +11696,10 @@
 "en": "Harmonics of both mixer inputs combine. Which combinations land on your IF, at each conversion stage?",
 "ar": "توافقيات مدخلَي الـ mixer تتجمع. أي التركيبات تقع على الـ IF في كل مرحلة تحويل؟",
 "eg": "الـ harmonics بتاعة دخلين الـ mixer بتتجمع. أنهي تركيبة بتقع على الـ IF في كل مرحلة؟"
+},
+"ref": {
+"text": "Egan, Practical RF System Design, Wiley, 2003, ch. 7 (Frequency Conversion: spur plots and double conversion)",
+"kind": "textbook"
 }
 },
 "rf_impairments-027": {
@@ -10839,6 +11707,10 @@
 "en": "Noise powers add. First find how far below the existing noise the jitter noise must sit.",
 "ar": "قدرات الضجيج تُجمع. احسب أولاً كم يجب أن يكون ضجيج الـ jitter أقل من الضجيج الموجود.",
 "eg": "قدرات الـ noise بتتجمع. احسب الأول ضجيج الـ jitter لازم يبقى تحت الموجود بكام dB."
+},
+"ref": {
+"text": "Kester (ed.), The Data Conversion Handbook, Newnes, 2005, ch. 2 (sampling theory, aperture jitter)",
+"kind": "textbook"
 }
 },
 "rf_impairments-028": {
@@ -10846,6 +11718,10 @@
 "en": "P1dB describes gain only. What else can change with the envelope, and how high do the peaks go?",
 "ar": "الـ P1dB يصف الـ gain فقط. ما الذي يتغير أيضاً مع الـ envelope، وإلى أين تصل القمم؟",
 "eg": "الـ P1dB بيوصف الـ gain بس. إيه تاني بيتغير مع الـ envelope، والـ peaks بتوصل لفين؟"
+},
+"ref": {
+"text": "Cripps, RF Power Amplifiers for Wireless Communications, 2nd ed., Artech House, 2006, ch. 10 (Nonlinear Effects in RF Power Amplifiers)",
+"kind": "textbook"
 }
 },
 "rf_impairments-029": {
@@ -10853,6 +11729,10 @@
 "en": "Where does a PA waste power when the signal is small, and what could you vary to avoid it?",
 "ar": "أين يهدر الـ PA القدرة عندما تكون الإشارة صغيرة، وما الذي يمكن تغييره لتجنب ذلك؟",
 "eg": "الـ PA بيضيّع القدرة فين لما الإشارة تبقى صغيرة، وممكن تغيّر إيه عشان تمنع ده؟"
+},
+"ref": {
+"text": "Cripps, RF Power Amplifiers for Wireless Communications, 2nd ed., Artech House, 2006, ch. 11 (Efficiency Enhancement Techniques: envelope tracking)",
+"kind": "textbook"
 }
 },
 "rf_impairments-030": {
@@ -10882,6 +11762,10 @@
 "en": "Change one frequency at a time and write the spur as a combination of the ones it follows.",
 "ar": "غيّر تردداً واحداً في كل مرة واكتب تردد الـ spur كتركيبة من الترددات التي يتبعها.",
 "eg": "غيّر تردد واحد كل مرة واكتب الـ spur كتركيبة من الترددات اللي بيمشي وراها."
+},
+"ref": {
+"text": "W. Kester (ed.), The Data Conversion Handbook, Newnes, 2005, ch. 2 (Fundamentals of Sampled Data Systems: DAC images)",
+"kind": "textbook"
 }
 },
 "rf_impairments-033": {
@@ -10911,6 +11795,10 @@
 "en": "Think about when gain may change within a packet, and what can be calibrated per gain state in advance.",
 "ar": "فكّر متى يُسمح بتغيير الـ gain داخل الـ packet، وما الذي يمكن معايرته مسبقاً لكل حالة gain.",
 "eg": "فكّر إمتى ينفع الـ gain يتغير جوه الـ packet، وإيه اللي ممكن يتعمله calibration لكل gain state."
+},
+"ref": {
+"text": "Razavi, \"Design Considerations for Direct-Conversion Receivers\", IEEE Trans. Circuits and Systems II, 1997",
+"kind": "paper"
 }
 },
 "rf_impairments-036": {
@@ -10929,6 +11817,10 @@
 "en": "Compare field signals and conditions with the lab: what does the estimator see less of, or see wrongly?",
 "ar": "قارن إشارات وظروف الميدان بالمختبر: ما الذي يراه المُقدِّر أقل، أو يراه خطأً؟",
 "eg": "قارن إشارات وظروف الموقع بالمعمل: الـ estimator بيشوف إيه أقل، أو بيشوفه غلط؟"
+},
+"ref": {
+"text": "Ding, Zhou, Morgan, Ma, Kenney, Kim, Giardina, \"A Robust Digital Baseband Predistorter Constructed Using Memory Polynomials\", IEEE Trans. Communications, 2004",
+"kind": "paper"
 }
 },
 "rf_impairments-038": {
@@ -10965,6 +11857,10 @@
 "en": "Ask where the measurement plane really is, and which known standards could reveal the test set's own errors.",
 "ar": "اسأل أين يقع مستوى القياس فعلاً، وما المعايير المعروفة التي تكشف أخطاء الجهاز نفسه.",
 "eg": "اسأل نفسك مستوى القياس فين بالظبط، وإيه الـ standards المعروفة اللي تكشف أخطاء الجهاز نفسه."
+},
+"ref": {
+"text": "Dunsmore, Handbook of Microwave Component Measurements, Wiley, 2012, ch. 3 (Calibration and Vector Error Correction)",
+"kind": "textbook"
 }
 },
 "rf_test-003": {
@@ -10985,7 +11881,7 @@
 "eg": "الـ analyzer في الآخر receiver: إيه اللي لازم أي receiver يرجّعه الأول قبل ما يحكم على نقط الـ constellation؟"
 },
 "ref": {
-"text": "3GPP TS 36.101 Annex F (Measurements of transmit modulation)",
+"text": "3GPP TS 36.101 Annex F (Transmit modulation)",
 "kind": "standard"
 }
 },
@@ -10994,6 +11890,10 @@
 "en": "Follow a reflected wave: how many times does it cross the pad before returning to the source?",
 "ar": "تتبّع الموجة المنعكسة: كم مرة تعبر الـ attenuator قبل أن تعود إلى المصدر؟",
 "eg": "امشي مع الموجة المنعكسة: بتعدّي على الـ attenuator كام مرة قبل ما ترجع للمصدر؟"
+},
+"ref": {
+"text": "Witte, Spectrum and Network Measurements, 2nd ed.",
+"kind": "textbook"
 }
 },
 "rf_test-006": {
@@ -11001,6 +11901,10 @@
 "en": "Split the causes into mechanical, thermal and instrument settings, and ask what changed between two runs.",
 "ar": "قسّم الأسباب إلى ميكانيكية وحرارية وإعدادات الجهاز، واسأل ما الذي تغيّر بين قياسين.",
 "eg": "قسّم الأسباب لميكانيكية وحرارية وإعدادات الجهاز، واسأل إيه اللي اتغير بين قياسين."
+},
+"ref": {
+"text": "Dunsmore, Handbook of Microwave Component Measurements",
+"kind": "textbook"
 }
 },
 "rf_test-007": {
@@ -11008,6 +11912,10 @@
 "en": "Think about what a receiver test needs that a single unmodulated tone cannot provide.",
 "ar": "فكّر فيما يحتاجه اختبار المستقبِل ولا تستطيع نغمة واحدة غير معدَّلة أن توفره.",
 "eg": "فكّر اختبار الـ receiver محتاج إيه ومينفعش tone واحد من غير modulation يديهوله."
+},
+"ref": {
+"text": "Rumney (ed.), LTE and the Evolution to 4G Wireless: Design and Measurement Challenges, 2nd ed.",
+"kind": "textbook"
 }
 },
 "rf_test-008": {
@@ -11081,6 +11989,10 @@
 "en": "Every analyzer adds its own error to the reading; ask which instrument and which settings you trust, and how to prove it.",
 "ar": "كل محلل يضيف خطأه الخاص إلى القراءة؛ اسأل أي جهاز وأي إعدادات تثق بها، وكيف تثبت ذلك.",
 "eg": "كل analyzer بيزوّد غلطه على القراءة؛ اسأل تثق في أنهي جهاز وأنهي إعدادات، وتثبت ده إزاي."
+},
+"ref": {
+"text": "Rumney (ed.), LTE and the Evolution to 4G Wireless: Design and Measurement Challenges, 2nd ed.",
+"kind": "textbook"
 }
 },
 "rf_test-015": {
@@ -11088,6 +12000,10 @@
 "en": "Sketch the loop first, then ask what must be recorded and what should happen when one point misbehaves.",
 "ar": "ارسم الحلقة أولاً، ثم اسأل ما الذي يجب تسجيله وماذا يحدث إذا فشلت نقطة واحدة.",
 "eg": "ارسم الـ loop الأول، وبعدين اسأل إيه اللي لازم يتسجل وإيه اللي يحصل لو نقطة واحدة باظت."
+},
+"ref": {
+"text": "IEEE Std 488.2 with SCPI-1999 (instrument control and status reporting)",
+"kind": "standard"
 }
 },
 "rf_test-016": {
@@ -11117,6 +12033,10 @@
 "en": "Averaging removes only random variation of the estimate; ask what in the instrument is itself a noise source.",
 "ar": "الـ averaging يزيل فقط التغيّر العشوائي في التقدير؛ اسأل ما الذي في الجهاز يُعدّ مصدر ضوضاء بحد ذاته.",
 "eg": "الـ averaging بيشيل بس التذبذب العشوائي في التقدير؛ اسأل إيه اللي جوه الجهاز نفسه مصدر noise."
+},
+"ref": {
+"text": "Rubiola, Phase Noise and Frequency Stability in Oscillators",
+"kind": "textbook"
 }
 },
 "rf_test-019": {
@@ -11135,6 +12055,10 @@
 "en": "Two uncorrelated leakage powers land in the same channel; convert to linear before combining them.",
 "ar": "قدرتا تسريب غير مترابطتين تقعان في القناة نفسها؛ حوّل إلى القيم الخطية قبل الجمع.",
 "eg": "قدرتين تسريب مش مترابطين بيقعوا في نفس القناة؛ حوّل لـ linear قبل ما تجمع."
+},
+"ref": {
+"text": "Rauscher, Fundamentals of Spectrum Analysis",
+"kind": "textbook"
 }
 },
 "rf_test-021": {
@@ -11142,6 +12066,10 @@
 "en": "Ask what in a synthesizer runs at the reference rate, and how a spur could couple in besides through the loop.",
 "ar": "اسأل نفسك: ما الذي يعمل داخل الـ synthesizer بمعدل الـ reference، وكيف يمكن أن يتسرب الـ spur بطريق آخر غير الـ loop؟",
 "eg": "اسأل نفسك: إيه اللي شغال جوه الـ synthesizer بمعدل الـ reference، وإزاي الـ spur ممكن يتسرب من طريق تاني غير الـ loop؟"
+},
+"ref": {
+"text": "Razavi, RF Microelectronics, 2nd ed., ch. 9-10 (phase-locked loops and integer-N synthesizers: reference spurs)",
+"kind": "textbook"
 }
 },
 "rf_test-022": {
@@ -11149,6 +12077,10 @@
 "en": "Think of what the box replaces in a real network, then what it measures on Tx and on Rx.",
 "ar": "فكّر فيما يحل الجهاز محله في الشبكة الحقيقية، ثم ما يقيسه في الـ Tx وفي الـ Rx.",
 "eg": "فكّر الجهاز ده بيقوم بدور إيه من الشبكة الحقيقية، وبعدين بيقيس إيه في الـ Tx وفي الـ Rx."
+},
+"ref": {
+"text": "3GPP TS 38.521-1 (NR UE conformance, RF transmission and reception, FR1 standalone)",
+"kind": "standard"
 }
 },
 "rf_test-023": {
@@ -11156,6 +12088,10 @@
 "en": "First confirm what the theoretical value assumes, then separate radio-layer causes from data-path causes.",
 "ar": "تحقق أولاً من افتراضات القيمة النظرية، ثم افصل بين أسباب الطبقة الراديوية وأسباب مسار البيانات.",
 "eg": "اتأكد الأول القيمة النظرية مبنية على إيه، وبعدين افصل بين أسباب الراديو وأسباب مسار الداتا."
+},
+"ref": {
+"text": "3GPP TS 38.214 §5.1.3 (Modulation order, target code rate, redundancy version and transport block size determination)",
+"kind": "standard"
 }
 },
 "rf_test-024": {
@@ -11174,6 +12110,10 @@
 "en": "One chamber removes reflections, the other uses them. Ask which quantities need direction information.",
 "ar": "إحدى الغرف تزيل الانعكاسات والأخرى تستغلها. اسأل: أي القياسات تحتاج معلومات الاتجاه؟",
 "eg": "أوضة بتشيل الانعكاسات والتانية بتستغلها. اسأل: أنهي قياسات محتاجة معلومة الاتجاه؟"
+},
+"ref": {
+"text": "Balanis, Antenna Theory: Analysis and Design, 3rd ed., ch. 17 (Antenna Measurements); IEC 61000-4-21 (Reverberation chamber test methods)",
+"kind": "textbook"
 }
 },
 "rf_test-026": {
@@ -11181,6 +12121,10 @@
 "en": "Change the level at the analyzer's first mixer and see whether the relative level moves.",
 "ar": "غيّر مستوى الإشارة عند الـ mixer الأول في الـ analyzer وراقب هل يتغير المستوى النسبي.",
 "eg": "غيّر مستوى الإشارة عند أول mixer في الـ analyzer وشوف المستوى النسبي بيتغير ولا لأ."
+},
+"ref": {
+"text": "Witte, Spectrum and Network Measurements, 2nd ed., ch. 7 (Distortion Measurements)",
+"kind": "textbook"
 }
 },
 "rf_test-027": {
@@ -11188,6 +12132,10 @@
 "en": "Work the level budget in dB from the generator to the DUT, then think about accuracy at low levels.",
 "ar": "احسب ميزانية المستوى بالـ dB من المولّد إلى الـ DUT، ثم فكّر في الدقة عند المستويات المنخفضة.",
 "eg": "احسب ميزانية المستوى بالـ dB من المولّد لحد الـ DUT، وبعدين فكّر في الدقة عند المستويات الواطية."
+},
+"ref": {
+"text": "Pozar, Microwave Engineering, 4th ed. (power levels in dBm, attenuators and insertion loss)",
+"kind": "textbook"
 }
 },
 "rf_test-028": {
@@ -11195,6 +12143,10 @@
 "en": "Fix everything except one variable, and ask how many error events make a point trustworthy.",
 "ar": "ثبّت كل شيء ما عدا متغيراً واحداً، واسأل: كم عدد أحداث الخطأ اللازم لتكون النقطة موثوقة؟",
 "eg": "ثبّت كل حاجة ما عدا متغير واحد، واسأل: محتاج كام خطأ عشان النقطة تبقى موثوقة؟"
+},
+"ref": {
+"text": "3GPP TS 38.214 §5.2.2.1 (CQI definition with a transport block error probability target of 0.1)",
+"kind": "standard"
 }
 },
 "rf_test-029": {
@@ -11202,6 +12154,10 @@
 "en": "Separate what changes (instruments, limits, stations) from what stays the same, and think about where results go.",
 "ar": "افصل بين ما يتغير (الأجهزة، الحدود، المحطات) وما يبقى ثابتاً، وفكّر أين تُحفظ النتائج.",
 "eg": "افصل بين اللي بيتغير (الأجهزة، الحدود، المحطات) واللي ثابت، وفكّر النتايج هتروح فين."
+},
+"ref": {
+"text": "SCPI-1999 (Standard Commands for Programmable Instruments) and the VISA specification (VPP-4.3)",
+"kind": "standard"
 }
 },
 "rf_test-030": {
@@ -11209,6 +12165,10 @@
 "en": "Decide first whether the fault follows the unit or the station, then think about timing.",
 "ar": "حدّد أولاً هل العطل يتبع الوحدة أم المحطة، ثم فكّر في التوقيت.",
 "eg": "حدد الأول العطل ماشي مع الوحدة ولا مع المحطة، وبعدين فكّر في التوقيت."
+},
+"ref": {
+"text": "AIAG, Measurement Systems Analysis (MSA) Reference Manual (gauge repeatability and reproducibility)",
+"kind": "standard"
 }
 },
 "rf_test-031": {
@@ -11238,6 +12198,10 @@
 "en": "Write the phase of the output in terms of the phase of the input, then convert to dB.",
 "ar": "اكتب phase الخرج بدلالة phase الدخل، ثم حوّل النتيجة إلى dB.",
 "eg": "اكتب الـ phase بتاع الخرج بدلالة الـ phase بتاع الدخل، وبعدين حوّل لـ dB."
+},
+"ref": {
+"text": "Razavi, RF Microelectronics, 2nd ed., ch. 9 (Phase-Locked Loops, §9.5 Phase Noise in PLLs)",
+"kind": "textbook"
 }
 },
 "rf_test-034": {
@@ -11245,6 +12209,10 @@
 "en": "Two limits bound the measurement, one at high mixer level and one at low. Find the balance.",
 "ar": "هناك حدّان يقيّدان القياس: واحد عند مستوى mixer مرتفع وآخر عند مستوى منخفض. ابحث عن التوازن.",
 "eg": "فيه حدّين بيقيّدوا القياس: واحد لما مستوى الـ mixer عالي وواحد لما واطي. دوّر على التوازن."
+},
+"ref": {
+"text": "Witte, Spectrum and Network Measurements, 2nd ed., ch. 7 (Distortion Measurements)",
+"kind": "textbook"
 }
 },
 "rf_test-035": {
@@ -11263,6 +12231,10 @@
 "en": "List everything between the emulator and the DUT ports that could change the channel you intended.",
 "ar": "عدّد كل ما يقع بين الـ emulator ومنافذ الـ DUT ويمكن أن يغيّر القناة التي قصدتها.",
 "eg": "عدّ كل حاجة بين الـ emulator ومنافذ الـ DUT ممكن تغيّر القناة اللي انت قاصدها."
+},
+"ref": {
+"text": "3GPP TS 38.521-4 (NR UE conformance: performance requirements, test setup with fading and noise)",
+"kind": "standard"
 }
 },
 "rf_test-037": {
@@ -11270,6 +12242,10 @@
 "en": "Start from the basics the chip needs to be alive, then follow the signal stage by stage.",
 "ar": "ابدأ من الأساسيات التي تحتاجها الشريحة لتعمل، ثم تتبّع الإشارة مرحلة بمرحلة.",
 "eg": "ابدأ من الأساسيات اللي الشريحة محتاجاها عشان تشتغل، وبعدين امشي مع الإشارة مرحلة مرحلة."
+},
+"ref": {
+"text": "Razavi, RF Microelectronics, 2nd ed., ch. 4 (transceiver architectures: the receive chain blocks)",
+"kind": "textbook"
 }
 },
 "rf_test-038": {
@@ -11284,6 +12260,10 @@
 "en": "The full matrix is too large for one night. Think about selection, a baseline, and what happens to failures.",
 "ar": "المصفوفة الكاملة أكبر من ليلة واحدة. فكّر في الاختيار، وخط الأساس، وكيف تُعالَج حالات الفشل.",
 "eg": "الـ matrix الكاملة أكبر من ليلة واحدة. فكّر في الاختيار، والـ baseline، وهتعمل إيه في حالات الفشل."
+},
+"ref": {
+"text": "3GPP TS 38.521-1 (NR UE conformance test cases across bands and bandwidths)",
+"kind": "standard"
 }
 },
 "rf_test-040": {
@@ -11291,6 +12271,10 @@
 "en": "Equal angle steps do not cover equal areas on a sphere. What weight fixes that?",
 "ar": "الخطوات الزاوية المتساوية لا تغطي مساحات متساوية على الكرة. ما الوزن الذي يصحح ذلك؟",
 "eg": "الخطوات المتساوية في الزاوية مش بتغطي مساحات متساوية على الكرة. إيه الوزن اللي يصلّح ده؟"
+},
+"ref": {
+"text": "3GPP TR 38.810, NR; Study on test methods (Annex G.1, TRP measurement grids); CTIA Test Plan for Wireless Device Over-the-Air Performance",
+"kind": "standard"
 }
 },
 "rfic_design-001": {
@@ -11331,6 +12315,10 @@
 "en": "Compare the devices on speed, noise, voltage handling and cost, then map each strength to a block.",
 "ar": "قارن بين التقنيات من حيث السرعة والضوضاء وتحمّل الجهد والتكلفة، ثم اربط كل ميزة بالدائرة المناسبة لها.",
 "eg": "قارن بينهم في السرعة والضوضاء وتحمّل الجهد والتكلفة، وبعدين شوف كل ميزة تنفع لأنهي block."
+},
+"ref": {
+"text": "Cressler & Niu, Silicon-Germanium Heterojunction Bipolar Transistors, Artech House",
+"kind": "textbook"
 }
 },
 "rfic_design-005": {
@@ -11351,7 +12339,7 @@
 "eg": "بص بعيد عن الـ band اللي شغال فيه، في القياس على البنش وفي شروط الـ stability بتاعة الـ two-port."
 },
 "ref": {
-"text": "Pozar, Microwave Engineering, 4th ed., ch. 12 (Microwave Amplifier Design, stability circles and tests for unconditional stability)",
+"text": "Pozar, Microwave Engineering, 4th ed., ch. 12 (Microwave Amplifier Design, stability)",
 "kind": "textbook"
 }
 },
@@ -11360,6 +12348,10 @@
 "en": "Think about which noise sources the loop can correct and which it cannot, versus offset frequency.",
 "ar": "فكّر في مصادر الضوضاء التي تستطيع الحلقة تصحيحها والتي لا تستطيع، تبعاً لتردد الإزاحة.",
 "eg": "فكر أنهي مصادر ضوضاء الـ loop يقدر يصلحها وأنهي لأ، على حسب الـ offset frequency."
+},
+"ref": {
+"text": "Razavi, RF Microelectronics, 2nd ed., ch. 9 (Phase-Locked Loops, §9.5 Phase Noise in PLLs)",
+"kind": "textbook"
 }
 },
 "rfic_design-008": {
@@ -11367,6 +12359,10 @@
 "en": "Turn dBc/Hz into a linear density, integrate over the offset band, and remember there are two sidebands.",
 "ar": "حوّل dBc/Hz إلى كثافة خطية، ثم كامِل على نطاق الإزاحة، وتذكّر أن هناك نطاقين جانبيين.",
 "eg": "حوّل الـ dBc/Hz لقيمة linear، واعمل تكامل على الـ offset band، وافتكر إن فيه two sidebands."
+},
+"ref": {
+"text": "Razavi, RF Microelectronics, 2nd ed., ch. 8 (Oscillators, phase noise)",
+"kind": "textbook"
 }
 },
 "rfic_design-009": {
@@ -11396,6 +12392,10 @@
 "en": "Think about what you sweep, what you record, and whether the best points for each metric coincide.",
 "ar": "فكّر فيما تغيّره وما تسجّله، وهل تتطابق أفضل النقاط لكل مقياس أم لا.",
 "eg": "فكر إنت بتغيّر إيه وبتسجّل إيه، وهل أحسن نقطة لكل مقياس هي نفس النقطة ولا لأ."
+},
+"ref": {
+"text": "Cripps, RF Power Amplifiers for Wireless Communications, 2nd ed., Artech House, 2006, ch. 2 (Linear Power Amplifier Design: load-pull) and ch. 13 (Load-Pull Techniques)",
+"kind": "textbook"
 }
 },
 "rfic_design-012": {
@@ -11403,6 +12403,10 @@
 "en": "Compression is set by voltage and current swing limits; list what could shrink either on the bench.",
 "ar": "الانضغاط تحدّده حدود تأرجح الجهد والتيار؛ عدّد ما قد يقلّل أيّاً منهما في القياس العملي.",
 "eg": "الـ compression بيتحدد بحدود الـ voltage والـ current swing؛ اكتب إيه اللي ممكن يقلل أي واحد فيهم على البنش."
+},
+"ref": {
+"text": "Cripps, RF Power Amplifiers for Wireless Communications, 2nd ed., Artech House",
+"kind": "textbook"
 }
 },
 "rfic_design-013": {
@@ -11454,6 +12458,10 @@
 "en": "List the coupling paths one by one: substrate, supply and ground, magnetic. Then block each.",
 "ar": "عدّد مسارات الـ coupling واحداً واحداً: الـ substrate، التغذية والأرضي، والمغناطيسي، ثم اقطع كل مسار.",
 "eg": "عدّ مسارات الـ coupling واحد واحد: الـ substrate، الـ supply والـ ground، والمغناطيسي، وبعدين اقفل كل واحد."
+},
+"ref": {
+"text": "T. H. Lee, The Design of CMOS Radio-Frequency Integrated Circuits, 2nd ed.",
+"kind": "textbook"
 }
 },
 "rfic_design-018": {
@@ -11505,6 +12513,10 @@
 "en": "Work out the voltage swing the target power needs in 50 ohm and compare it with what one device tolerates.",
 "ar": "احسب الـ voltage swing الذي تحتاجه القدرة المطلوبة على 50 أوم وقارنه بما يتحمله ترانزستور واحد.",
 "eg": "احسب الـ voltage swing اللي القدرة المطلوبة محتاجاه على 50 أوم وقارنه باللي ترانزستور واحد يستحمله."
+},
+"ref": {
+"text": "Niknejad & Hashemi (eds.), mm-Wave Silicon Technology: 60 GHz and Beyond",
+"kind": "textbook"
 }
 },
 "rfic_design-023": {
@@ -11523,6 +12535,10 @@
 "en": "Ask what the ADC must never see, and what the stage driving it must not add.",
 "ar": "اسأل: ما الذي يجب ألا يصل إلى الـ ADC أبداً، وما الذي يجب ألا تضيفه المرحلة التي تقوده؟",
 "eg": "اسأل: إيه اللي الـ ADC ما ينفعش يشوفه خالص، وإيه اللي المرحلة اللي بتسوقه ما ينفعش تزوّده؟"
+},
+"ref": {
+"text": "W. Kester (ed.), The Data Conversion Handbook, Newnes, 2005",
+"kind": "textbook"
 }
 },
 "rfic_design-025": {
@@ -11724,6 +12740,10 @@
 "en": "Look at the raw time-domain samples before the spectrum: how are the sample values distributed?",
 "ar": "انظر إلى العينات في المجال الزمني قبل الطيف: كيف تتوزع قيم العينات؟",
 "eg": "بصّ على الـ samples نفسها في الزمن قبل الـ spectrum: قيمها متوزعة إزاي؟"
+},
+"ref": {
+"text": "W. Kester (ed.), The Data Conversion Handbook, 2005, ch. 2 (Fundamentals of Sampled Data Systems)",
+"kind": "textbook"
 }
 },
 "sampling-019": {
@@ -11819,6 +12839,10 @@
 "en": "Decide first what frequency the ADC input actually sees; rate, bits and clock quality all follow from that.",
 "ar": "حدّد أولًا التردد الذي يراه دخل الـ ADC فعليًا؛ فمعدل العينات وعدد الـ bits وجودة الـ clock تتبع ذلك.",
 "eg": "حدّد الأول الـ ADC شايف تردد أد إيه على الدخل؛ الـ rate وعدد الـ bits وجودة الـ clock كلهم بييجوا من كده."
+},
+"ref": {
+"text": "W. Kester (ed.), The Data Conversion Handbook, 2005 (sampled data systems, jitter and SNR; converter architectures)",
+"kind": "textbook"
 }
 },
 "sampling-028": {
@@ -11826,6 +12850,10 @@
 "en": "Replace the quantizer by an additive noise source, find the two transfer functions, then integrate the shaped noise over the band.",
 "ar": "استبدل الـ quantizer بمصدر ضوضاء مضاف، أوجد دالتَي النقل، ثم كامل الضوضاء المشكَّلة على النطاق.",
 "eg": "بدّل الـ quantizer بمصدر noise مضاف، هات الـ transfer functions الاتنين، وبعدين كامل الـ noise على الـ band."
+},
+"ref": {
+"text": "Schreier & Temes, Understanding Delta-Sigma Data Converters, 2005",
+"kind": "textbook"
 }
 },
 "sampling-029": {
@@ -11844,6 +12872,10 @@
 "en": "Compare what each ADC input sees: frequency, bandwidth and unwanted signals, and which analog parts each chain needs.",
 "ar": "قارن ما يراه دخل الـ ADC في كل حالة: التردد وعرض النطاق والإشارات غير المرغوبة، وما المكوّنات التماثلية اللازمة لكل سلسلة.",
 "eg": "قارن الـ ADC شايف إيه في كل حالة: التردد والـ bandwidth والإشارات اللي مش عايزها، وكل chain محتاجة أنهي أجزاء analog."
+},
+"ref": {
+"text": "W. Kester (ed.), The Data Conversion Handbook, 2005 (undersampling / IF sampling and receiver applications)",
+"kind": "textbook"
 }
 },
 "satcom_ntn-001": {
@@ -11851,6 +12883,10 @@
 "en": "Divide distance by the speed of light, then count how many times the signal crosses that path.",
 "ar": "اقسم المسافة على سرعة الضوء، ثم احسب عدد مرات عبور الإشارة لهذا المسار.",
 "eg": "اقسم المسافة على سرعة الضوء، وبعدين شوف الإشارة بتعدي المسار ده كام مرة."
+},
+"ref": {
+"text": "Maral, Bousquet & Sun, Satellite Communications Systems, 5th ed., ch. 2 (Orbits and Related Issues)",
+"kind": "textbook"
 }
 },
 "satcom_ntn-002": {
@@ -11860,7 +12896,7 @@
 "eg": "استخدم صيغة الـ dB بتاعة الـ path loss، وخد بالك من وحدات المسافة والتردد."
 },
 "ref": {
-"text": "Pratt, Bostian & Allnutt, Satellite Communications, 2nd ed., ch. 4 (Satellite Link Design)",
+"text": "Pratt, Bostian & Allnutt, Satellite Communications, 2nd ed.",
 "kind": "textbook"
 }
 },
@@ -11869,6 +12905,10 @@
 "en": "Think about what orbit altitude does to the satellite's motion as seen from the ground.",
 "ar": "فكّر في تأثير ارتفاع المدار على حركة القمر الصناعي كما تُرى من الأرض.",
 "eg": "فكّر ارتفاع المدار بيعمل إيه في حركة القمر زي ما بتشوفها من الأرض."
+},
+"ref": {
+"text": "Maral, Bousquet & Sun, Satellite Communications Systems, 5th ed., ch. 2 (Orbits and Related Issues)",
+"kind": "textbook"
 }
 },
 "satcom_ntn-004": {
@@ -11878,7 +12918,7 @@
 "eg": "دي نسبة: فكّر إيه اللي يكبّر البسط وإيه اللي يصغّر المقام."
 },
 "ref": {
-"text": "Pratt, Bostian & Allnutt, Satellite Communications, 2nd ed., ch. 4 (Satellite Link Design)",
+"text": "Pratt, Bostian & Allnutt, Satellite Communications, 2nd ed.",
 "kind": "textbook"
 }
 },
@@ -11898,6 +12938,10 @@
 "en": "Follow the loop: who measures, who decides, and how long the news takes to travel.",
 "ar": "تتبّع الحلقة: من يقيس، من يقرّر، وكم يستغرق وصول المعلومة.",
 "eg": "امشي مع الـ loop: مين بيقيس، مين بيقرّر، والمعلومة بتاخد وقت قد إيه."
+},
+"ref": {
+"text": "ETSI TR 102 376-1, DVB-S2 implementation guidelines (Adaptive Coding and Modulation); ETSI EN 302 307-2 (DVB-S2X)",
+"kind": "standard"
 }
 },
 "satcom_ntn-007": {
@@ -11940,7 +12984,7 @@
 "eg": "اكتب معادلة الـ link بالـ dB مع ثابت Boltzmann، وبعدين حوّل الـ bandwidth لـ dB-Hz."
 },
 "ref": {
-"text": "Pratt, Bostian & Allnutt, Satellite Communications, 2nd ed., ch. 4 (Satellite Link Design)",
+"text": "Pratt, Bostian & Allnutt, Satellite Communications, 2nd ed.",
 "kind": "textbook"
 }
 },
@@ -11949,6 +12993,10 @@
 "en": "Strong signal but no lock: ask where the carrier actually is compared with where the loop looks.",
 "ar": "إشارة قوية بلا قفل: اسأل أين يقع الـ carrier فعلياً مقارنةً بالمكان الذي تبحث فيه الحلقة.",
 "eg": "إشارة قوية ومفيش lock: اسأل الـ carrier موجود فين فعلاً مقارنة بالمكان اللي الـ loop بتدوّر فيه."
+},
+"ref": {
+"text": "Gardner, Phaselock Techniques, 3rd ed. (acquisition and pull-in range)",
+"kind": "textbook"
 }
 },
 "satcom_ntn-012": {
@@ -11956,6 +13004,10 @@
 "en": "Draw the triangle Earth centre, terminal, satellite and apply the law of cosines.",
 "ar": "ارسم المثلث: مركز الأرض، المحطة، القمر الصناعي، ثم طبّق قانون جيب التمام.",
 "eg": "ارسم المثلث: مركز الأرض، الـ terminal، القمر، وطبّق قانون الـ cosine."
+},
+"ref": {
+"text": "Maral, Bousquet & Sun, Satellite Communications Systems, 5th ed., ch. 2 (Orbits and Related Issues)",
+"kind": "textbook"
 }
 },
 "satcom_ntn-013": {
@@ -11974,6 +13026,10 @@
 "en": "The satellite paths are known in advance; use that, and think about what avoids a gap.",
 "ar": "مسارات الأقمار معروفة مسبقاً؛ استفد من ذلك، وفكّر فيما يمنع انقطاع الخدمة.",
 "eg": "مسارات الأقمار معروفة من قبلها؛ استغل ده، وفكّر إيه اللي يمنع القطع."
+},
+"ref": {
+"text": "3GPP TR 38.821, Solutions for NR to support non-terrestrial networks (NTN), §7.3.2.2 (Mobility enhancements for NTN, incl. conditional handover)",
+"kind": "standard"
 }
 },
 "satcom_ntn-015": {
@@ -11992,6 +13048,10 @@
 "en": "Work backwards from the data rate to a required G/T, then turn gain into elements.",
 "ar": "ابدأ من معدل البيانات رجوعاً إلى الـ G/T المطلوب، ثم حوّل الكسب إلى عدد عناصر.",
 "eg": "ارجع من الـ data rate للـ G/T المطلوب، وبعدين حوّل الـ gain لعدد elements."
+},
+"ref": {
+"text": "Pratt, Bostian & Allnutt, Satellite Communications, 2nd ed.; Mailloux, Phased Array Antenna Handbook",
+"kind": "textbook"
 }
 },
 "satcom_ntn-017": {
@@ -12021,6 +13081,10 @@
 "en": "Ask how old and how accurate the SNR report is when the gateway acts on it.",
 "ar": "اسأل عن عمر ودقة تقرير الـ SNR لحظة استخدام الـ gateway له.",
 "eg": "اسأل تقرير الـ SNR قديم قد إيه ودقيق قد إيه لما الـ gateway بيشتغل بيه."
+},
+"ref": {
+"text": "ETSI TR 102 376-1, DVB-S2 implementation guidelines (Adaptive Coding and Modulation)",
+"kind": "standard"
 }
 },
 "satcom_ntn-020": {
@@ -12050,6 +13114,10 @@
 "en": "Follow the signal stage by stage: analog part, converters, digital logic, then the driver on the PC.",
 "ar": "تتبّع الإشارة مرحلة بمرحلة: الجزء التماثلي، ثم المحوّلات، ثم المنطق الرقمي، ثم الـ driver على الحاسوب.",
 "eg": "امشي مع الإشارة مرحلة مرحلة: الجزء الـ analog، بعدين المحوّلات، بعدين الـ digital logic، وبعدين الـ driver على الجهاز."
+},
+"ref": {
+"text": "USRP Hardware Driver and Device Manual (UHD): Overview and Transport Notes",
+"kind": "standard"
 }
 },
 "sdr-002": {
@@ -12057,6 +13125,10 @@
 "en": "Ask what sets the pace of samples when no ADC or DAC clock is in the chain.",
 "ar": "اسأل نفسك: ما الذي يحدّد سرعة تدفق العينات عندما لا توجد ساعة ADC أو DAC في السلسلة؟",
 "eg": "اسأل نفسك: مين اللي بيحدد سرعة العينات لما مفيش clock بتاع ADC أو DAC في السلسلة؟"
+},
+"ref": {
+"text": "GNU Radio Usage Manual: Handling Flowgraphs and Stream Tags; GNU Radio Manual and C++ API Reference: gr::blocks::throttle",
+"kind": "standard"
 }
 },
 "sdr-003": {
@@ -12064,6 +13136,10 @@
 "en": "Each letter names where samples were lost; compare the data rate with what the link and host can carry.",
 "ar": "كل حرف يدل على مكان ضياع العينات؛ قارن معدل البيانات بما يتحمله الرابط والحاسوب.",
 "eg": "كل حرف بيقولك العينات ضاعت فين؛ قارن الـ data rate باللي اللينك والجهاز يقدروا يشيلوه."
+},
+"ref": {
+"text": "USRP Hardware Driver and Device Manual (UHD): General Application Notes (Overflow/Underflow Notes) and Transport Notes",
+"kind": "standard"
 }
 },
 "sdr-004": {
@@ -12071,6 +13147,10 @@
 "en": "Think about the power budget from the TX port to the RX ADC, and what makes a path stable.",
 "ar": "فكّر في ميزانية القدرة من منفذ TX إلى ADC المستقبِل، وما الذي يجعل المسار ثابتًا.",
 "eg": "فكّر في حساب القدرة من مخرج الـ TX لحد الـ ADC بتاع الـ RX، وإيه اللي يخلي المسار ثابت."
+},
+"ref": {
+"text": "Collins, Getz, Pu & Wyglinski, Software-Defined Radio for Engineers (Artech House, 2018)",
+"kind": "textbook"
 }
 },
 "sdr-005": {
@@ -12078,6 +13158,10 @@
 "en": "Pick the block base class with one output per input, then think vectorised and about past samples.",
 "ar": "اختر صنف الـ block الذي يعطي مخرجًا لكل مدخل، ثم فكّر في المعالجة بالمصفوفات وفي العينات السابقة.",
 "eg": "اختار نوع الـ block اللي بيطلّع عينة لكل عينة داخلة، وبعدين فكّر في الشغل بالـ arrays وفي العينات اللي فاتت."
+},
+"ref": {
+"text": "GNU Radio Usage Manual: Types of Blocks (sync blocks and the work function, with a Python example)",
+"kind": "standard"
 }
 },
 "sdr-006": {
@@ -12085,10 +13169,6 @@
 "en": "Order the steps: configure, verify what the device really set, stream, then inspect what each receive call reports.",
 "ar": "رتّب الخطوات: الإعداد، ثم التحقق مما ضبطه الجهاز فعلًا، ثم الـ streaming، ثم فحص ما يُرجعه كل استدعاء استقبال.",
 "eg": "رتّب الخطوات: الإعداد، وبعدين اتأكد الجهاز ظبط إيه فعلًا، وبعدين الـ streaming، وبعدين شوف كل نداء استقبال بيرجّع إيه."
-},
-"ref": {
-"text": "Ettus Research, UHD Manual and the bundled example rx_samples_to_file (uhd::rx_streamer, uhd::rx_metadata_t)",
-"kind": "standard"
 }
 },
 "sdr-007": {
@@ -12107,10 +13187,6 @@
 "en": "Separate three things: common frequency, common time, and the phase each synthesizer settles to.",
 "ar": "افصل بين ثلاثة أمور: التردد المشترك، والتوقيت المشترك، والـ phase الذي يستقر عليه كل synthesizer.",
 "eg": "افصل بين تلات حاجات: تردد مشترك، وتوقيت مشترك، والـ phase اللي كل synthesizer بيثبت عليه."
-},
-"ref": {
-"text": "Ettus Research, UHD Manual: Device Synchronization (common reference and PPS, timed commands, LO phase alignment)",
-"kind": "standard"
 }
 },
 "sdr-009": {
@@ -12118,6 +13194,10 @@
 "en": "Count bytes per complex sample, multiply by rate and channels, then compare with the usable link rate.",
 "ar": "احسب عدد البايتات لكل عينة مركّبة، واضربه في المعدل وعدد القنوات، ثم قارن بالسعة الفعلية للرابط.",
 "eg": "احسب البايتات لكل عينة complex، واضربها في الـ rate وعدد القنوات، وقارن بالسعة الفعلية للينك."
+},
+"ref": {
+"text": "IEEE Std 802.3-2022, IEEE Standard for Ethernet (10 Gb/s operation, frame format and overhead)",
+"kind": "standard"
 }
 },
 "sdr-010": {
@@ -12136,6 +13216,10 @@
 "en": "The host cannot time a burst; ask where the timestamp is applied and which delays are fixed.",
 "ar": "الحاسوب لا يستطيع ضبط توقيت الـ burst بدقة؛ اسأل أين يُطبَّق الـ timestamp وأي التأخيرات ثابتة.",
 "eg": "الجهاز مش هيقدر يظبط توقيت الـ burst بدقة؛ اسأل الـ timestamp بيتطبق فين وأنهي تأخيرات ثابتة."
+},
+"ref": {
+"text": "3GPP TS 36.213 §4.2.3 (Transmission timing adjustments)",
+"kind": "standard"
 }
 },
 "sdr-012": {
@@ -12152,7 +13236,7 @@
 "eg": "شكّ الأول في رقم الـ SNR نفسه، وبعدين شيل القناة اللاسلكية وشوف إيه اللي فاضل."
 },
 "ref": {
-"text": "Proakis & Salehi, Digital Communications, 5th ed., ch. 4 (error probability of PSK/QPSK in AWGN)",
+"text": "Proakis & Salehi, Digital Communications, 5th ed., ch. 4 (Optimum Receivers for AWGN Channels)",
 "kind": "textbook"
 }
 },
@@ -12172,6 +13256,10 @@
 "en": "Remove the time the responder spent waiting, then remember the signal travelled the distance twice.",
 "ar": "اطرح الزمن الذي انتظره المستجيب، ثم تذكّر أن الإشارة قطعت المسافة مرتين.",
 "eg": "اطرح الوقت اللي الـ responder استناه، وافتكر إن الإشارة مشيت المسافة مرتين."
+},
+"ref": {
+"text": "IEEE Std 802.15.4z-2020, ranging procedures (single-sided two-way ranging)",
+"kind": "standard"
 }
 },
 "short_range-003": {
@@ -12225,7 +13313,7 @@
 "eg": "ابدأ من التعريف اللي بيربط الـ modulation index بأقصى deviation والـ symbol rate."
 },
 "ref": {
-"text": "Proakis & Salehi, Digital Communications, 5th ed., ch. 3 (CPFSK, CPM and MSK)",
+"text": "Proakis & Salehi, Digital Communications, 5th ed., ch. 3 (Digital Modulation Schemes)",
 "kind": "textbook"
 }
 },
@@ -12267,6 +13355,10 @@
 "en": "List every stage that adds delay from microphone to ear, then see how much is left for retries.",
 "ar": "عدّد كل مرحلة تضيف تأخيراً من المصدر إلى الأذن، ثم انظر كم يتبقى لإعادة الإرسال.",
 "eg": "اكتب كل مرحلة بتزوّد تأخير من المصدر للودن، وشوف فاضل قد إيه للـ retries."
+},
+"ref": {
+"text": "Bluetooth Core Specification v5.2 or later, Vol 6, Part B (Link Layer): connected isochronous streams; with the LC3 Specification v1.0 for codec delay",
+"kind": "standard"
 }
 },
 "short_range-012": {
@@ -12318,6 +13410,10 @@
 "en": "Consider what the measured tones look like after a transform to the delay domain, and what bandwidth allows you to separate.",
 "ar": "تأمّل شكل النغمات المقاسة بعد تحويلها إلى مجال التأخير، وما الذي يسمح عرض النطاق بفصله.",
 "eg": "شوف الـ tones المقاسة شكلها إيه بعد ما تتحول لمجال التأخير، والـ bandwidth يسمح تفصل إيه."
+},
+"ref": {
+"text": "Schmidt, \"Multiple Emitter Location and Signal Parameter Estimation\", IEEE Trans. Antennas and Propagation, 1986 (MUSIC super-resolution)",
+"kind": "paper"
 }
 },
 "short_range-017": {
@@ -12325,6 +13421,10 @@
 "en": "Add up the air time of every stream in one interval, then think about receivers that can never ask for a repeat.",
 "ar": "اجمع زمن البث لكل التدفقات في فترة واحدة، ثم فكّر في مستقبلات لا تستطيع طلب إعادة الإرسال.",
 "eg": "اجمع الـ air time لكل الـ streams في interval واحد، وفكّر في مستقبلين مايقدروش يطلبوا إعادة."
+},
+"ref": {
+"text": "Bluetooth Core Specification v5.2 or later, Vol 6, Part B (Link Layer): broadcast isochronous groups and streams; with the Bluetooth Basic Audio Profile (BAP) v1.0.1",
+"kind": "standard"
 }
 },
 "short_range-018": {
@@ -12398,6 +13498,10 @@
 "en": "Noise power scales with bandwidth; convert the bandwidth ratio to dB and normalize to 1 Hz.",
 "ar": "قدرة الضوضاء تتناسب مع عرض النطاق؛ حوّل نسبة عرض النطاق إلى dB وطبّع إلى 1 Hz.",
 "eg": "قدرة الـ noise بتزيد مع الـ bandwidth؛ حوّل نسبة الـ bandwidth لـ dB وانسبها لـ 1 Hz."
+},
+"ref": {
+"text": "Witte, Spectrum and Network Measurements, 2nd ed., ch. 8 (Noise Measurement: noise units and decibel relationships, noise floor)",
+"kind": "textbook"
 }
 },
 "spectral-005": {
@@ -12438,6 +13542,10 @@
 "en": "Two effects widen the trace: one shrinks with window duration, the other grows with it. Find where they meet.",
 "ar": "هناك تأثيران يوسّعان الأثر: أحدهما يقل مع طول النافذة والآخر يزداد. ابحث عن نقطة التساوي.",
 "eg": "فيه تأثيرين بيعرّضوا الخط: واحد بيقل لما الـ window تطول والتاني بيزيد. دوّر على النقطة اللي بيتساووا فيها."
+},
+"ref": {
+"text": "Cohen, Time-Frequency Analysis (Prentice Hall, 1995), ch. 7 (The Short-Time Fourier Transform)",
+"kind": "textbook"
 }
 },
 "spectral-009": {
@@ -12456,6 +13564,10 @@
 "en": "One filter sits before the detector and one after it; think what each can and cannot change.",
 "ar": "أحد المرشحين يقع قبل الـ detector والآخر بعده؛ فكّر فيما يستطيع كل منهما تغييره وما لا يستطيع.",
 "eg": "فيه filter قبل الـ detector وواحد بعده؛ فكّر كل واحد يقدر يغيّر إيه وما يقدرش يغيّر إيه."
+},
+"ref": {
+"text": "Witte, Spectrum and Network Measurements, 2nd ed., ch. 5 (Swept Spectrum Analyzer: resolution bandwidth) and ch. 10 (Filtering and Averaging: postdetection filtering)",
+"kind": "textbook"
 }
 },
 "spectral-011": {
@@ -12474,6 +13586,10 @@
 "en": "Powers from independent sources add in linear units, not in dB; undo that addition.",
 "ar": "قدرات المصادر المستقلة تُجمع بالوحدات الخطية وليس بالـ dB؛ اعكس عملية الجمع.",
 "eg": "قدرات المصادر المستقلة بتتجمع linear مش بالـ dB؛ اعكس الجمع ده."
+},
+"ref": {
+"text": "3GPP TS 36.104 §6.6.2 (Adjacent Channel Leakage power Ratio)",
+"kind": "standard"
 }
 },
 "spectral-013": {
@@ -12503,6 +13619,10 @@
 "en": "Think about what the empty 99 percent of the record does to an average, and how to exclude it.",
 "ar": "فكّر في أثر الجزء الفارغ من التسجيل على المتوسط، وكيف تستبعده.",
 "eg": "فكّر الجزء الفاضي من التسجيل بيعمل إيه في المتوسط، وإزاي تستبعده."
+},
+"ref": {
+"text": "Stoica & Moses, Spectral Analysis of Signals (2005), ch. 2 (nonparametric methods)",
+"kind": "textbook"
 }
 },
 "spectral-016": {
@@ -12554,6 +13674,10 @@
 "en": "The instrument reporting the improvement sits inside the loop being optimized; ask what it cannot see.",
 "ar": "الجهاز الذي يبلّغ عن التحسن موجود داخل الحلقة التي يجري تحسينها؛ اسأل عمّا لا يستطيع رؤيته.",
 "eg": "الجهاز اللي بيقول إن فيه تحسن موجود جوّه الـ loop اللي بيتظبط؛ اسأل هو مش شايف إيه."
+},
+"ref": {
+"text": "Ghannouchi & Hammi, \"Behavioral modeling and predistortion\", IEEE Microwave Magazine, 2009",
+"kind": "paper"
 }
 },
 "spectral-021": {
@@ -12572,6 +13696,10 @@
 "en": "Compare the time one FFT frame spans with the burst duration, and ask what happens between frames.",
 "ar": "قارن المدة التي يغطيها إطار FFT واحد بمدة النبضة، واسأل ماذا يحدث بين الإطارات.",
 "eg": "قارن المدة اللي بيغطيها FFT frame واحد بمدة الـ burst، واسأل إيه اللي بيحصل بين الـ frames."
+},
+"ref": {
+"text": "F. J. Harris, \"On the use of windows for harmonic analysis with the discrete Fourier transform\", Proc. IEEE, 1978 (overlap processing)",
+"kind": "paper"
 }
 },
 "sync-001": {
@@ -12579,6 +13707,10 @@
 "en": "Walk through the receiver in order: from noticing a frame exists, through coarse corrections, to fine tracking during the data.",
 "ar": "تتبّع المستقبل بالترتيب: من اكتشاف وجود الإطار، ثم التصحيحات التقريبية، ثم التتبع الدقيق أثناء البيانات.",
 "eg": "امشي مع الـ receiver بالترتيب: من أول ما يكتشف إن فيه frame، بعدين التصحيح التقريبي، وبعدين التتبع الدقيق وقت البيانات."
+},
+"ref": {
+"text": "Heiskala & Terry, OFDM Wireless LANs: A Theoretical and Practical Guide, ch. 2 (Synchronization)",
+"kind": "textbook"
 }
 },
 "sync-002": {
@@ -12630,6 +13762,10 @@
 "en": "A ppm error scales with the carrier frequency. Then compare the result with the spacing and with a fractional estimator's range.",
 "ar": "خطأ الـ ppm يتناسب مع تردد الحامل. ثم قارن الناتج بالـ subcarrier spacing وبمدى المقدّر الكسري.",
 "eg": "خطأ الـ ppm بيتضرب في تردد الـ carrier. بعد كده قارن الناتج بالـ subcarrier spacing وبمدى الـ fractional estimator."
+},
+"ref": {
+"text": "Heiskala & Terry, OFDM Wireless LANs: A Theoretical and Practical Guide, ch. 2 (Synchronization)",
+"kind": "textbook"
 }
 },
 "sync-007": {
@@ -12637,6 +13773,10 @@
 "en": "Name the three blocks of the loop, then think about what loop order a constant frequency offset needs and the noise-versus-speed trade.",
 "ar": "سمِّ المكونات الثلاثة للحلقة، ثم فكّر في رتبة الحلقة اللازمة لإزاحة تردد ثابتة وفي الموازنة بين الضوضاء والسرعة.",
 "eg": "قول التلات بلوكات بتوع الـ loop، وبعدين فكّر الـ loop order المطلوب لـ frequency offset ثابت، والموازنة بين الـ noise والسرعة."
+},
+"ref": {
+"text": "M. Rice, Digital Communications: A Discrete-Time Approach, ch. 7 (Carrier Phase Synchronization) and Appendix C (Phase Locked Loops)",
+"kind": "textbook"
 }
 },
 "sync-008": {
@@ -12666,6 +13806,10 @@
 "en": "List what changes between a bench and a moving car: motion, multipath, signal level swings, and longer drifting frames.",
 "ar": "عدّد ما يتغير بين المختبر والسيارة المتحركة: الحركة، تعدد المسارات، تغيّر مستوى الإشارة، والانجراف خلال الإطارات الطويلة.",
 "eg": "عدّد إيه اللي بيتغير بين المعمل والعربية وهي ماشية: الحركة، الـ multipath، تغيّر مستوى الإشارة، والـ drift في الـ frames الطويلة."
+},
+"ref": {
+"text": "M. Speth, S. Fechtel, G. Fock, H. Meyr, \"Optimum Receiver Design for OFDM-Based Broadband Transmission, Part II: A Case Study,\" IEEE Trans. Commun., vol. 49, no. 4, Apr. 2001",
+"kind": "paper"
 }
 },
 "sync-011": {
@@ -12706,6 +13850,10 @@
 "en": "A ppm error is a fraction of the symbol rate. Multiply it out, then scale to the frame duration.",
 "ar": "خطأ الـ ppm هو نسبة من معدل الرموز. احسب الناتج ثم انسبه إلى مدة الإطار.",
 "eg": "خطأ الـ ppm ده نسبة من الـ symbol rate. اضربهم في بعض وبعدين احسبها على مدة الـ frame."
+},
+"ref": {
+"text": "M. Rice, Digital Communications: A Discrete-Time Approach, ch. 8 (Symbol Timing Synchronization)",
+"kind": "textbook"
 }
 },
 "sync-015": {
@@ -12713,6 +13861,10 @@
 "en": "The measured phase between two repetitions wraps at plus or minus pi. Turn that limit into a frequency for each repetition period.",
 "ar": "الطور المقاس بين تكرارين يلتف عند موجب أو سالب pi. حوّل هذا الحد إلى تردد لكل فترة تكرار.",
 "eg": "الـ phase اللي بتقيسه بين تكرارين بيلف عند موجب أو سالب pi. حوّل الحد ده لتردد لكل فترة تكرار."
+},
+"ref": {
+"text": "IEEE Std 802.11-2020, clause 17 (OFDM PHY): §17.3.3 PHY preamble and §17.3.9.5 transmit center frequency tolerance",
+"kind": "standard"
 }
 },
 "sync-016": {
@@ -12753,6 +13905,10 @@
 "en": "Ask what sets the slip rate in a loop, and how to make the data survive a slip when it happens.",
 "ar": "اسأل نفسك ما الذي يحدد معدل الـ cycle slip في الـ loop، وكيف تنجو البيانات عند حدوثه.",
 "eg": "اسأل نفسك إيه اللي بيحدد معدل الـ cycle slip في الـ loop، وإزاي البيانات تعدّي منه لو حصل."
+},
+"ref": {
+"text": "Meyr, Moeneclaey & Fechtel, Digital Communication Receivers: Synchronization, Channel Estimation, and Signal Processing (Wiley, 1998)",
+"kind": "textbook"
 }
 },
 "sync-020": {
@@ -12826,6 +13982,10 @@
 "en": "Pick a downlink signal that repeats in time, a discriminator, a loop filter, and decide what happens when the signal is absent.",
 "ar": "اختر إشارة downlink تتكرر زمنياً، ثم discriminator و loop filter، وحدّد ما يحدث عند غياب الإشارة.",
 "eg": "اختار إشارة downlink بتتكرر في الزمن، و discriminator و loop filter، وقرّر هتعمل إيه لما الإشارة تغيب."
+},
+"ref": {
+"text": "3GPP TS 38.214 §5.1.6.1.1 (CSI-RS for tracking)",
+"kind": "standard"
 }
 },
 "sync-027": {
@@ -12855,6 +14015,10 @@
 "en": "Work out the Doppler shift, then ask what happens to its sign at the moment of passing.",
 "ar": "احسب الـ Doppler shift، ثم اسأل ماذا يحدث لإشارته لحظة المرور.",
 "eg": "احسب الـ Doppler shift، وبعدين اسأل إيه اللي بيحصل لإشارته لحظة ما القطر يعدّي."
+},
+"ref": {
+"text": "3GPP TS 38.101-4 (UE performance requirements, high speed train and HST-SFN scenarios)",
+"kind": "standard"
 }
 },
 "sync-030": {
@@ -12884,6 +14048,10 @@
 "en": "A ppm error is a time drift per second; compare it with the allowed fraction of the CP.",
 "ar": "خطأ الـ ppm هو انجراف زمني في كل ثانية؛ قارنه بالجزء المسموح به من الـ CP.",
 "eg": "خطأ الـ ppm معناه انجراف في الزمن كل ثانية؛ قارنه بالجزء المسموح من الـ CP."
+},
+"ref": {
+"text": "3GPP TS 36.211 §6.12 (OFDM baseband signal generation, cyclic prefix lengths)",
+"kind": "standard"
 }
 },
 "sync-033": {
@@ -12931,6 +14099,10 @@
 "en": "FM carries the message in the rate of change of phase; think how to get that from consecutive IQ samples.",
 "ar": "إشارة FM تحمل الرسالة في معدل تغيّر الـ phase؛ فكّر كيف تستخرجه من عينات IQ متتالية.",
 "eg": "الـ FM شايل الرسالة في معدل تغيّر الـ phase؛ فكّر تطلّعه إزاي من عينات IQ ورا بعض."
+},
+"ref": {
+"text": "Lyons, Understanding Digital Signal Processing, 3rd ed., ch. 10 (Sample Rate Conversion) and §13.22 (Frequency Demodulation Algorithms)",
+"kind": "textbook"
 }
 },
 "system_design-004": {
@@ -12971,6 +14143,10 @@
 "en": "Sort each layer by its deadline: which work must finish within a slot, and which can wait milliseconds?",
 "ar": "رتّب كل طبقة حسب المهلة الزمنية: أي عمل يجب أن ينتهي خلال slot واحد، وأي عمل يحتمل الانتظار لعدة ميلي ثانية؟",
 "eg": "رتّب كل layer حسب الـ deadline: أنهي شغل لازم يخلص جوه slot واحد، وأنهي يستحمل يستنى كام ميلي ثانية؟"
+},
+"ref": {
+"text": "Dahlman, Parkvall, Sköld, 5G NR: The Next Generation Wireless Access Technology (Academic Press, 2018), ch. 6 (Radio-Interface Architecture)",
+"kind": "textbook"
 }
 },
 "system_design-008": {
@@ -13022,6 +14198,10 @@
 "en": "Compare the SNR the real receiver needs with the ideal one, then ask how that gap is shared between blocks.",
 "ar": "قارن الـ SNR الذي يحتاجه المستقبِل الحقيقي بالمثالي، ثم اسأل كيف يُوزَّع هذا الفرق على الـ blocks.",
 "eg": "قارن الـ SNR اللي المستقبِل الحقيقي محتاجه بالمثالي، وبعدين اسأل الفرق ده بيتقسّم إزاي على الـ blocks."
+},
+"ref": {
+"text": "Gu, RF System Design of Transceivers for Wireless Communications, Springer, 2005",
+"kind": "textbook"
 }
 },
 "system_design-013": {
@@ -13062,6 +14242,10 @@
 "en": "Most of the time the modem has nothing to receive; think about what can be off, slower or smaller.",
 "ar": "في معظم الوقت لا يوجد ما يستقبله الـ modem؛ فكّر فيما يمكن إطفاؤه أو إبطاؤه أو تصغيره.",
 "eg": "أغلب الوقت الـ modem مفيش حاجة يستقبلها؛ فكّر إيه اللي ينفع يتقفل أو يبقى أبطأ أو أصغر."
+},
+"ref": {
+"text": "Liberg et al., Cellular Internet of Things: Technologies, Standards, and Performance, Academic Press",
+"kind": "textbook"
 }
 },
 "system_design-017": {
@@ -13069,6 +14253,10 @@
 "en": "Work out the bytes per second of raw IQ at full rate, and compare it with what the link can carry.",
 "ar": "احسب عدد البايتات في الثانية لعينات IQ الخام بالمعدل الكامل، وقارنه بما يستطيع الرابط حمله.",
 "eg": "احسب كام byte في الثانية لعينات الـ IQ الخام بالـ rate الكامل، وقارنه باللي الـ link يقدر يشيله."
+},
+"ref": {
+"text": "T. F. Collins, D. Pu et al., Software-Defined Radio for Engineers, Artech House, 2018",
+"kind": "textbook"
 }
 },
 "system_design-018": {
@@ -13076,6 +14264,10 @@
 "en": "Convert EVM to dB first, then remember how independent error sources combine.",
 "ar": "حوّل EVM إلى dB أولاً، ثم تذكّر كيف تتجمع مصادر الخطأ المستقلة.",
 "eg": "حوّل الـ EVM لـ dB الأول، وبعدين افتكر مصادر الخطأ المستقلة بتتجمع إزاي."
+},
+"ref": {
+"text": "Q. Gu, RF System Design of Transceivers for Wireless Communications, Springer, 2005",
+"kind": "textbook"
 }
 },
 "system_design-019": {
@@ -13083,6 +14275,10 @@
 "en": "Start from the raw samples and move forward; ask what a real board has that the simulation leaves out.",
 "ar": "ابدأ من العينات الخام وتقدّم خطوة خطوة؛ اسأل ما الذي تضيفه اللوحة الحقيقية ولا يوجد في المحاكاة.",
 "eg": "ابدأ من الـ samples الخام وامشي لقدام؛ اسأل نفسك البورد الحقيقية فيها إيه مش موجود في الـ simulation."
+},
+"ref": {
+"text": "J. Heiskala and J. Terry, OFDM Wireless LANs: A Theoretical and Practical Guide, Sams, 2001 (synchronization chapter)",
+"kind": "textbook"
 }
 },
 "system_design-020": {
@@ -13090,6 +14286,10 @@
 "en": "Timing closure sets the clock, not the data flow. Think about what decides how many blocks finish per second.",
 "ar": "تحقيق التوقيت يحدد الساعة لا تدفق البيانات. فكّر فيما يحدد عدد الكتل المنجزة في الثانية.",
 "eg": "الـ timing بيحدد الـ clock مش سريان الداتا. فكّر إيه اللي بيحدد كام block بيخلص في الثانية."
+},
+"ref": {
+"text": "W. E. Ryan and S. Lin, Channel Codes: Classical and Modern, Cambridge University Press, 2009, ch. 5 (Low-Density Parity-Check Codes: sum-product and min-sum decoding)",
+"kind": "textbook"
 }
 },
 "system_design-021": {
@@ -13108,6 +14308,10 @@
 "en": "Ask what changes between the moment one transmitter fires and the next, if the target is moving.",
 "ar": "اسأل: ما الذي يتغير بين لحظة إرسال هوائي ولحظة إرسال التالي إذا كان الهدف متحركاً؟",
 "eg": "اسأل نفسك: إيه اللي بيتغير بين ما TX يبعت واللي بعده يبعت لو الهدف بيتحرك؟"
+},
+"ref": {
+"text": "J. Bechter, F. Roos and C. Waldschmidt, Compensation of Motion-Induced Phase Errors in TDM MIMO Radars, IEEE Microwave and Wireless Components Letters, 2017",
+"kind": "paper"
 }
 },
 "system_design-023": {
@@ -13137,6 +14341,10 @@
 "en": "The satellite's orbit is known in advance. Split the problem into what you can predict and what remains.",
 "ar": "مدار القمر الصناعي معروف مسبقاً. قسّم المشكلة إلى ما يمكن التنبؤ به وما يتبقى.",
 "eg": "مدار القمر معروف من قبلها. قسّم المشكلة لحاجة تقدر تتوقعها وحاجة بتفضل."
+},
+"ref": {
+"text": "U. Mengali and A. N. D'Andrea, Synchronization Techniques for Digital Receivers, Plenum Press, 1997",
+"kind": "textbook"
 }
 },
 "system_design-026": {
@@ -13155,6 +14363,10 @@
 "en": "Count bits per complex sample first, then multiply by the sample rate and by the capture time.",
 "ar": "احسب عدد البتات لكل عينة مركبة أولاً، ثم اضرب في معدل العينات وفي زمن الالتقاط.",
 "eg": "احسب كام bit في كل complex sample الأول، وبعدين اضرب في الـ sample rate وفي زمن الـ capture."
+},
+"ref": {
+"text": "3GPP TS 36.211, clause 4 (frame structure; basic time unit Ts = 1/(15000 x 2048) s, i.e. 30.72 Msps)",
+"kind": "standard"
 }
 },
 "system_design-028": {
@@ -13162,6 +14374,10 @@
 "en": "Find every place the CPU is involved per block, and ask whether it must be.",
 "ar": "حدّد كل موضع يتدخل فيه الـ CPU لكل block، واسأل هل هذا التدخل ضروري.",
 "eg": "شوف كل مكان الـ CPU بيتدخل فيه مع كل block، واسأل هل ده لازم فعلاً."
+},
+"ref": {
+"text": "J. Corbet, A. Rubini and G. Kroah-Hartman, Linux Device Drivers, 3rd ed., ch. 10 (Interrupt Handling) and ch. 15 (Memory Mapping and DMA)",
+"kind": "textbook"
 }
 },
 "system_design-029": {
@@ -13169,6 +14385,10 @@
 "en": "Walk the signal in order from antenna to bits, then ask which blocks scale with bandwidth, layers and bit rate.",
 "ar": "تتبّع الإشارة بالترتيب من الهوائي إلى البتات، ثم اسأل أي الكتل يزداد حملها مع عرض النطاق والـ layers ومعدل البتات.",
 "eg": "امشي مع الإشارة بالترتيب من الهوائي لحد الـ bits، وبعدين اسأل أنهي blocks بتكبر مع الـ bandwidth والـ layers والـ bit rate."
+},
+"ref": {
+"text": "E. Dahlman, S. Parkvall and J. Skold, 5G NR: The Next Generation Wireless Access Technology, Academic Press (physical-layer chapters); with 3GPP TS 38.211 and TS 38.212",
+"kind": "textbook"
 }
 },
 "system_design-030": {
@@ -13189,7 +14409,7 @@
 "eg": "افصل بين اللي لازم يتحسب لكل resource element واللي ممكن يتحسب مرة واحدة ويتعاد استخدامه."
 },
 "ref": {
-"text": "E. Bjornson, J. Hoydis and L. Sanguinetti, Massive MIMO Networks: Spectral, Energy, and Hardware Efficiency, Foundations and Trends in Signal Processing, 2017 (receive combining and its computational complexity)",
+"text": "E. Björnson, J. Hoydis and L. Sanguinetti, Massive MIMO Networks: Spectral, Energy, and Hardware Efficiency, Foundations and Trends in Signal Processing, 2017",
 "kind": "textbook"
 }
 },
@@ -13211,7 +14431,7 @@
 "eg": "امشي مع الـ jammer في السلسلة: فين تقدر ترفضه في المكان، في التردد، في الزمن، وبالكود؟"
 },
 "ref": {
-"text": "E. D. Kaplan and C. J. Hegarty (eds.), Understanding GPS/GNSS: Principles and Applications, 3rd ed., Artech House, 2017 (interference chapter)",
+"text": "E. D. Kaplan and C. J. Hegarty (eds.), Understanding GPS/GNSS: Principles and Applications, 3rd ed., Artech House, 2017 (GNSS Disruptions chapter, interference section)",
 "kind": "textbook"
 }
 },
@@ -13220,6 +14440,10 @@
 "en": "Ask which PHY blocks work on bits and which on vectors, and what moving data to a card costs in time.",
 "ar": "اسأل أي كتل الـ PHY تعمل على البتات وأيها على المتجهات، وما كلفة نقل البيانات إلى البطاقة زمنياً.",
 "eg": "اسأل أنهي blocks في الـ PHY بتشتغل على bits وأنهي على vectors، ونقل الداتا للكارت بيكلف وقت قد إيه."
+},
+"ref": {
+"text": "DPDK Programmer's Guide, Wireless Baseband Device Library (bbdev)",
+"kind": "standard"
 }
 },
 "system_design-035": {
@@ -13227,6 +14451,10 @@
 "en": "Ask what differs between field and lab: radiated versus conducted, temperature, and what else in the device is switched on.",
 "ar": "اسأل عمّا يختلف بين الميدان والمختبر: radiated مقابل conducted، ودرجة الحرارة، وما الذي يعمل داخل الجهاز.",
 "eg": "اسأل نفسك إيه الفرق بين الميدان والمعمل: radiated ولا conducted، الحرارة، وإيه تاني شغال جوه الجهاز."
+},
+"ref": {
+"text": "3GPP TS 38.101-1 §7.3 (reference sensitivity)",
+"kind": "standard"
 }
 },
 "system_design-036": {
@@ -13234,6 +14462,10 @@
 "en": "Count operations per symbol or per resource element for each block, then multiply by how many occur each second.",
 "ar": "احسب عدد العمليات لكل symbol أو لكل resource element في كل block، ثم اضرب في عددها في الثانية.",
 "eg": "عِدّ العمليات لكل symbol أو لكل resource element في كل block، وبعدين اضرب في عددهم في الثانية."
+},
+"ref": {
+"text": "Tse & Viswanath, Fundamentals of Wireless Communication, ch. 8 (MIMO II: capacity and multiplexing architectures); Golub & Van Loan, Matrix Computations, 4th ed.",
+"kind": "textbook"
 }
 },
 "system_design-037": {
@@ -13252,6 +14484,10 @@
 "en": "Ask which parts of each receive chain are shared and which are not, and what changes at every retune.",
 "ar": "اسأل أي أجزاء سلسلة الاستقبال مشتركة بين القنوات وأيها ليس كذلك، وما الذي يتغير عند كل retune.",
 "eg": "اسأل إيه الأجزاء المشتركة بين القنوات وإيه اللي مش مشترك، وإيه اللي بيتغير مع كل retune."
+},
+"ref": {
+"text": "Van Trees, Optimum Array Processing (Detection, Estimation, and Modulation Theory, Part IV)",
+"kind": "textbook"
 }
 },
 "system_design-039": {
@@ -13272,7 +14508,7 @@
 "eg": "اكتب كل مصادر الضوضاء والتشويه اللي بتحدد الـ SNR جوه الباند، مش عدد الـ bits بس."
 },
 "ref": {
-"text": "Kester (ed.), The Data Conversion Handbook, Analog Devices, ch. 2 (fundamentals of sampled data systems)",
+"text": "Kester (ed.), The Data Conversion Handbook, Newnes, 2005, ch. 2 (Fundamentals of Sampled Data Systems)",
 "kind": "textbook"
 }
 },
@@ -13281,6 +14517,10 @@
 "en": "Start from what the new band changes physically, then follow the effect through hardware, software, test and schedule.",
 "ar": "ابدأ بما يغيّره النطاق الجديد فيزيائياً، ثم تتبّع الأثر عبر الـ hardware والـ software والاختبار والجدول الزمني.",
 "eg": "ابدأ باللي الباند الجديد بيغيّره فيزيائياً، وبعدين امشي مع التأثير في الـ hardware والـ software والاختبار والجدول."
+},
+"ref": {
+"text": "3GPP TS 38.101-1 §5.2 (operating bands) and the band-specific requirements in clauses 6 and 7",
+"kind": "standard"
 }
 },
 "system_design-042": {
@@ -13321,6 +14561,10 @@
 "en": "You have a reference that is right by definition. Think about where you can compare against it.",
 "ar": "لديك مرجع صحيح بالتعريف. فكّر في المواضع التي يمكنك المقارنة معه فيها.",
 "eg": "معاك مرجع صح بالتعريف. فكّر تقدر تقارن بيه فين."
+},
+"ref": {
+"text": "Chiueh & Tsai, OFDM Baseband Receiver Design for Wireless Communications",
+"kind": "textbook"
 }
 },
 "system_design-046": {
@@ -13361,6 +14605,10 @@
 "en": "Decide first what must happen at sample rate and what can wait a packet, then protect the worst case.",
 "ar": "حدّد أولاً ما يجب أن يتم بمعدل العينات وما يمكن أن ينتظر packet كاملاً، ثم احمِ أسوأ حالة.",
 "eg": "حدّد الأول إيه اللي لازم يحصل بمعدل العينات وإيه اللي يستنى packet، وبعدين احمي أسوأ حالة."
+},
+"ref": {
+"text": "Buttazzo, Hard Real-Time Computing Systems: Predictable Scheduling Algorithms and Applications",
+"kind": "textbook"
 }
 },
 "system_design-050": {
@@ -13412,6 +14660,10 @@
 "en": "Think wider, denser and more links: bandwidth, constellation size and using several bands together.",
 "ar": "فكّر في الأعرض والأكثف والأكثر روابط: عرض النطاق، حجم الـ constellation، واستخدام عدة نطاقات معًا.",
 "eg": "فكّر في أعرض وأكثف وروابط أكتر: الـ bandwidth وحجم الـ constellation واستخدام كذا band مع بعض."
+},
+"ref": {
+"text": "IEEE Std 802.11be-2024, clause 36 (EHT PHY)",
+"kind": "standard"
 }
 },
 "wlan-005": {
@@ -13419,6 +14671,10 @@
 "en": "With one antenna the radios cannot both be active freely; think about who gets the air, and when.",
 "ar": "مع هوائي واحد لا يعمل الراديوان بحرية معًا؛ فكّر من يأخذ الهواء ومتى.",
 "eg": "بأنتينا واحدة الاتنين مش هيشتغلوا براحتهم مع بعض؛ فكّر مين ياخد الهوا وإمتى."
+},
+"ref": {
+"text": "IEEE Std 802.15.2-2003, Coexistence of Wireless Personal Area Networks with Other Wireless Devices Operating in Unlicensed Frequency Bands",
+"kind": "standard"
 }
 },
 "wlan-006": {
@@ -13481,6 +14737,10 @@
 "en": "Compare the channel spacing with the signal bandwidth, then think about who else uses 5 GHz.",
 "ar": "قارن المسافة بين القنوات بعرض الإشارة، ثم فكّر فيمن يستخدم نطاق 5 GHz أيضًا.",
 "eg": "قارن المسافة بين القنوات بعرض الإشارة، وبعدين فكّر مين تاني بيستخدم الـ 5 GHz."
+},
+"ref": {
+"text": "Gast, 802.11 Wireless Networks: The Definitive Guide, 2nd ed. (O'Reilly)",
+"kind": "textbook"
 }
 },
 "wlan-012": {
@@ -13499,6 +14759,10 @@
 "en": "The AP must learn each station's channel before it can separate them; think about what that learning costs.",
 "ar": "يجب أن يعرف الـ AP قناة كل محطة قبل أن يفصل بينها؛ فكّر في تكلفة هذه المعرفة.",
 "eg": "الـ AP لازم يعرف قناة كل station قبل ما يفصل بينهم؛ فكّر ده بيكلف إيه."
+},
+"ref": {
+"text": "Perahia and Stacey, Next Generation Wireless LANs: 802.11n and 802.11ac, 2nd ed. (Cambridge University Press, 2013), ch. 13 (Transmit beamforming) and ch. 14 (Multi-user MIMO)",
+"kind": "textbook"
 }
 },
 "wlan-014": {
@@ -13539,6 +14803,10 @@
 "en": "Ask how many radios can be active at the same instant in each kind of client.",
 "ar": "اسأل: كم راديو يمكن أن يعمل في اللحظة نفسها في كل نوع من الأجهزة؟",
 "eg": "اسأل نفسك: كام راديو يقدر يشتغل في نفس اللحظة في كل نوع client؟"
+},
+"ref": {
+"text": "IEEE Std 802.11be-2024 (Enhancements for Extremely High Throughput), multi-link operation",
+"kind": "standard"
 }
 },
 "wlan-018": {
@@ -13546,6 +14814,10 @@
 "en": "Count the bits per subcarrier against 1024-QAM, then ask how clean the signal must be to separate such dense points.",
 "ar": "احسب عدد الـ bits لكل subcarrier مقارنة بـ 1024-QAM، ثم اسأل: ما مدى نقاء الإشارة اللازم للتمييز بين نقاط بهذه الكثافة؟",
 "eg": "احسب عدد الـ bits لكل subcarrier قصاد 1024-QAM، وبعدين اسأل نفسك الإشارة لازم تبقى نضيفة قد إيه عشان تفرّق بين نقط زحمة كده."
+},
+"ref": {
+"text": "IEEE Std 802.11be-2024, clause 36 (EHT PHY)",
+"kind": "standard"
 }
 },
 "wlan-019": {
@@ -13553,6 +14825,10 @@
 "en": "Think about a wide channel where just one 20 MHz piece is occupied by someone else.",
 "ar": "فكّر في قناة عريضة يكون جزء واحد منها بعرض 20 MHz مشغولاً من طرف آخر.",
 "eg": "فكّر في قناة عريضة وفيها حتة واحدة 20 MHz مشغولة من حد تاني."
+},
+"ref": {
+"text": "IEEE Std 802.11be-2024, clause 36 (EHT PHY), preamble puncturing",
+"kind": "standard"
 }
 },
 "wlan-020": {
@@ -13571,6 +14847,10 @@
 "en": "Both radios share one band. Work out which BLE channels sit under that Wi-Fi channel and how BLE can avoid them.",
 "ar": "النظامان يتشاركان النطاق نفسه. حدّد قنوات BLE الواقعة تحت قناة Wi-Fi هذه وكيف يستطيع BLE تجنّبها.",
 "eg": "الاتنين شغالين على نفس الـ band. شوف أنهي قنوات BLE واقعة تحت قناة الـ Wi-Fi دي وإزاي BLE يقدر يبعد عنها."
+},
+"ref": {
+"text": "Bluetooth Core Specification, Vol 6 (Low Energy Controller), Part B (Link Layer), channel map and channel selection",
+"kind": "standard"
 }
 },
 "wlan-022": {
@@ -13589,6 +14869,10 @@
 "en": "Build a timeline for one frame exchange: every wait and every transmission, then divide payload bits by the total.",
 "ar": "ارسم خطاً زمنياً لتبادل frame واحد: كل انتظار وكل إرسال، ثم اقسم bits الحمولة على الزمن الكلي.",
 "eg": "ارسم timeline لتبادل frame واحد: كل انتظار وكل إرسال، وبعدين اقسم bits الـ payload على الوقت الكلي."
+},
+"ref": {
+"text": "IEEE Std 802.11-2020, clause 17 (OFDM PHY), timing parameters, and clause 10 (DCF)",
+"kind": "standard"
 }
 },
 "wlan-024": {
@@ -13618,6 +14902,10 @@
 "en": "The limit is airtime per cell, not coverage. Think how to make many small cells that barely hear each other.",
 "ar": "القيد هو الـ airtime لكل خلية وليس التغطية. فكّر كيف تصنع خلايا صغيرة كثيرة لا تكاد تسمع بعضها.",
 "eg": "المشكلة في الـ airtime لكل خلية مش في التغطية. فكّر إزاي تعمل خلايا صغيرة كتير يا دوب بتسمع بعض."
+},
+"ref": {
+"text": "E. Khorov, A. Kiryanov, A. Lyakhov, G. Bianchi, \"A Tutorial on IEEE 802.11ax High Efficiency WLANs,\" IEEE Communications Surveys & Tutorials, 2019",
+"kind": "paper"
 }
 },
 "wlan-027": {
@@ -13636,6 +14924,10 @@
 "en": "Gaming cares about the worst delays, not the average. Ask how a second link can rescue a late packet.",
 "ar": "الألعاب تهتم بأسوأ التأخيرات لا بالمتوسط. اسأل: كيف يمكن لـ link ثانٍ أن ينقذ packet متأخرة؟",
 "eg": "الألعاب بيهمها أسوأ تأخير مش المتوسط. اسأل نفسك link تاني ممكن ينقذ packet متأخرة إزاي."
+},
+"ref": {
+"text": "IEEE Std 802.11be-2024 (Enhancements for Extremely High Throughput), multi-link operation and TID-to-link mapping",
+"kind": "standard"
 }
 },
 "wlan-029": {
@@ -13676,6 +14968,10 @@
 "en": "A receiver already estimates the channel for every packet. Ask what changes in that estimate when someone moves.",
 "ar": "المستقبِل يقدّر القناة أصلاً مع كل packet. اسأل: ما الذي يتغيّر في هذا التقدير عندما يتحرك شخص؟",
 "eg": "الـ receiver أصلاً بيقدّر القناة مع كل packet. اسأل نفسك إيه اللي بيتغيّر في التقدير ده لما حد يتحرك."
+},
+"ref": {
+"text": "IEEE Std 802.11bf-2025, WLAN sensing amendment",
+"kind": "standard"
 }
 },
 "wlan-033": {
@@ -13734,6 +15030,10 @@
 "en": "Start from where the poles must sit: which angle, and how close to the unit circle?",
 "ar": "ابدأ من موضع الـ poles: ما الزاوية، وما مدى قربها من دائرة الوحدة؟",
 "eg": "ابدأ بمكان الـ poles: أنهي زاوية، وقريبة قد إيه من الـ unit circle؟"
+},
+"ref": {
+"text": "Proakis & Manolakis, Digital Signal Processing, 4th ed., ch. 5 (Frequency-Domain Analysis of LTI Systems)",
+"kind": "textbook"
 }
 },
 "z_transform-005": {
@@ -13774,6 +15074,10 @@
 "en": "Rewrite the denominator in positive powers of z and look at where its roots land.",
 "ar": "أعد كتابة المقام بقوى موجبة لـ z وانظر أين تقع جذوره.",
 "eg": "اكتب المقام بقوى موجبة لـ z وشوف الجذور بتقع فين."
+},
+"ref": {
+"text": "Proakis & Manolakis, Digital Signal Processing, 4th ed., ch. 3 (The z-Transform and Its Application to the Analysis of LTI Systems)",
+"kind": "textbook"
 }
 },
 "z_transform-009": {
@@ -13814,6 +15118,10 @@
 "en": "Match the denominator to the standard form of a complex-conjugate pole pair in polar coordinates.",
 "ar": "طابق المقام مع الصيغة القياسية لزوج poles مترافق بالإحداثيات القطبية.",
 "eg": "طابق المقام مع الصيغة المعروفة لجوز poles مترافقين بالـ polar form."
+},
+"ref": {
+"text": "J. O. Smith, Introduction to Digital Filters with Audio Applications (two-pole resonator; bandwidth in terms of pole radius)",
+"kind": "textbook"
 }
 },
 "z_transform-013": {
@@ -13854,6 +15162,10 @@
 "en": "Compare what the input-output relation shows with what the internal states are doing.",
 "ar": "قارن بين ما تُظهره علاقة الدخل بالخرج وما تفعله الحالات الداخلية.",
 "eg": "قارن بين اللي باين في علاقة الـ input بالـ output واللي بيحصل في الـ states جوه."
+},
+"ref": {
+"text": "T. Kailath, Linear Systems, Prentice-Hall, 1980",
+"kind": "textbook"
 }
 },
 "z_transform-017": {
@@ -13872,6 +15184,10 @@
 "en": "Think of the triangle in the (a1, a2) plane, then map its edges to reflection coefficients.",
 "ar": "فكّر في المثلث في مستوى (a1, a2) ثم اربط أضلاعه بالـ reflection coefficients.",
 "eg": "فكّر في المثلث في مستوى (a1, a2) وبعدين اربط أضلاعه بالـ reflection coefficients."
+},
+"ref": {
+"text": "Proakis & Manolakis, Digital Signal Processing, 4th ed., ch. 3 (The z-Transform and Its Application to the Analysis of LTI Systems) and ch. 9 (Implementation of Discrete-Time Systems)",
+"kind": "textbook"
 }
 }
 }

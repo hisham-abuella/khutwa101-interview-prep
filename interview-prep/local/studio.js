@@ -381,8 +381,8 @@ window.K101Studio = (() => {
       const ref = it.kind === 'bank' && notes[it.id]?.ref, box = $('fbLearn');
       if (!ref || !box) return;
       const kind = {textbook: t('Textbook', 'كتاب', 'كتاب'), standard: t('Standard', 'معيار', 'معيار'), paper: t('Paper', 'بحث', 'بحث')}[ref.kind] || t('Reference', 'مرجع');
-      insert(box, `<span class="lh">${t('Read further', 'للاستزادة', 'عشان تقرا أكتر')}</span><span class="lk ref" dir="ltr"><span></span></span>`);
-      const el = box.lastElementChild; el.firstElementChild.textContent = kind; el.append(ref.text);
+      insert(box, `<span class="ref-line"><b>${t('Read further', 'للاستزادة', 'عشان تقرا أكتر')} (${kind}):</b> <span dir="ltr"></span></span>`);
+      box.lastElementChild.lastElementChild.textContent = ref.text;
     });
   }
   function report(){
