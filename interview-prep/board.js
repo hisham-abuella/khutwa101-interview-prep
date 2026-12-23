@@ -335,7 +335,7 @@
   function printView(){
     const S = K.S, D = K.D, e = K.esc, st = S.setup || {};
     const all = S.queue.map((_, i) => K.score(i)).filter(x => x != null);
-    const avg = all.length ? Math.round(all.reduce((a, b) => a + b, 0) / all.length * 100) : 0;
+    const avg = all.length ? Math.round(all.reduce((a, b) => a + b, 0) / all.length * 100) + '%' : '—';
     const when = new Date().toLocaleDateString(undefined, {year: 'numeric', month: 'long', day: 'numeric'});
     const role = $('role').selectedOptions[0]?.textContent.replace(/\s*\(\d+\)$/, '') || '';
     const qs = S.queue.map((it, i) => {
@@ -350,7 +350,7 @@
         ${pts ? `<h3>${e(tr('Strong-answer points'))}</h3>${pts}` : ''}${extra}</section>`;
     }).join('');
     const box = document.createElement('div'); box.id = 'wbPrint'; box.className = 'wb-print'; box.dir = document.documentElement.dir || 'ltr';
-    box.innerHTML = `<header class="pp-head"><img src="${MARK}" alt="" width="40" height="40"><div><b>Khutwa 101 · Interview Prep</b><span>${e(when)}</span></div><span class="pp-score">${avg}%</span></header>
+    box.innerHTML = `<header class="pp-head"><img src="${MARK}" alt="" width="40" height="40"><div><b>Khutwa 101 · Interview Prep</b><span>${e(when)}</span></div><span class="pp-score">${avg}</span></header>
       <h1>${e(st.name ? tr('{name}, here is how it went', {name: st.name}) : tr('Here is how it went'))}</h1>
       <p class="pp-meta">${e([role, $('level').selectedOptions[0]?.textContent].filter(Boolean).join(' · '))}</p>${qs}
       <footer class="pp-foot">khutwa101.com/interview-prep · ${e(tr('Free mock interviews for wireless and DSP roles'))}</footer>`;
@@ -369,7 +369,7 @@
   let lastIdx = -1;
   document.addEventListener('k101:phase', e => {
     const {phase, idx} = e.detail;
-    if (phase === 'setup') { for (const k in W) delete W[k]; lastIdx = -1; }
+    if (phase === 'setup') { for (const k in W) delete W[k]; for (const k in notes) delete notes[k]; lastIdx = -1; }
     if (!['ask', 'think', 'fb'].includes(phase)) return;
     if (idx !== lastIdx) { lastIdx = idx; load(); tab('text'); } else lock(phase === 'fb');
   });
@@ -380,9 +380,7 @@
     diagram: (i = K.S.idx) => pad.text(i),
     note: t => { const n = $('wbNote'); if (n) n.textContent = t; },
   };
-  (async () => {
-    for (let n = 0; !K.D && n < 400; n++) await new Promise(r => setTimeout(r, 50));   // wait for the app's data
-    build(); reportButton();
-    if (['ask', 'think', 'fb'].includes(K.S.phase)) { lastIdx = K.S.idx; load(); }
-  })();
+  build();
+  reportButton();
+  if (['ask', 'think', 'fb'].includes(K.S.phase)) { lastIdx = K.S.idx; load(); }
 })();

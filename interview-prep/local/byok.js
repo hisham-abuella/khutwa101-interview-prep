@@ -17,6 +17,7 @@
   const TOKEN = document.querySelector('meta[name="k101-token"]')?.content || '';
   const SS = 'k101-byok', PKCE = 'k101-byok-pkce';
   const OR = 'https://openrouter.ai', AN = 'https://api.anthropic.com';
+  const ui = window.K101Studio?.t || (en => en);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
   // the sign-in values in the address are read and removed at once, before anything else can see them
@@ -286,11 +287,11 @@
     }
     const on = active(), kind = box.dataset.kind || cfg?.kind || 'openrouter';
     box.open = box.open || !!cfg;
-    box.innerHTML = `<summary>Use your own AI${on ? `: <b>${esc(info().label)}</b>` : ''}</summary>
-      <p class="lc-fine">An AI interviewer reviews each answer, marks your whiteboard and talks it through. It runs on your own account or computer, called straight from this page.
-        <b>Never type personal or private information</b> (names, contact details, anything confidential from an employer): your answers go to the AI you choose.</p>
-      <div class="lc-byok-pick" role="radiogroup" aria-label="Which AI">
-        ${[['openrouter', 'OpenRouter', 'Sign in, safest; Claude, GPT, Gemini…'], ['anthropic', 'Claude', 'your Anthropic API key'], ['ollama', 'Ollama', 'on this computer, private']].map(([k, t, d]) =>
+    box.innerHTML = `<summary>${ui('Use your own AI', 'استخدم نموذجك الخاص')}${on ? `: <b>${esc(info().label)}</b>` : ''}</summary>
+      <p class="lc-fine">${ui('An AI interviewer reviews each answer, marks your whiteboard and talks it through. It runs on your own account or computer, called straight from this page.', 'يراجع المحاور الذكي إجاباتك ويضع ملاحظاته على السبورة ويناقشها معك. تتصل هذه الصفحة مباشرة بحسابك أو جهازك.')}
+        <b>${ui('Never type personal or private information', 'لا تكتب معلومات شخصية أو سرية')}</b> ${ui('(names, contact details, anything confidential from an employer): your answers go to the AI you choose.', 'مثل الأسماء وبيانات الاتصال وأسرار العمل. تصل إجاباتك إلى النموذج الذي تختاره.')}</p>
+      <div class="lc-byok-pick" role="radiogroup" aria-label="${ui('Which AI', 'اختيار النموذج')}">
+        ${[['openrouter', 'OpenRouter', ui('Sign in, safest; Claude, GPT, Gemini…', 'تسجيل الدخول إلى Claude وGPT وGemini…')], ['anthropic', 'Claude', ui('your Anthropic API key', 'مفتاح Anthropic الخاص بك')], ['ollama', 'Ollama', ui('on this computer, private', 'على جهازك فقط')]].map(([k, t, d]) =>
           `<button type="button" role="radio" aria-checked="${k === kind}" data-kind="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}
       </div>
       <div class="lc-byok-body">${body(kind, on)}</div>
@@ -298,26 +299,26 @@
     note = (t, bad) => { const n = box.querySelector('.lc-byok-note'); if (n) { n.textContent = t || ''; n.classList.toggle('bad', !!bad); } };
     if (on || (cfg?.kind === kind && (cfg.key || kind === 'ollama'))) fillModels();
   }
-  const remember = () => `<label class="check"><input type="checkbox" id="lcByokKeep"${cfg?.remember ? ' checked' : ''}> <span>Keep it until I close this tab (otherwise it is forgotten when the page reloads)</span></label>`;
-  const modelPick = () => `<label class="lc-byok-row"><span>Model</span><select id="lcByokModel"><option>Loading…</option></select></label>`;
+  const remember = () => `<label class="check"><input type="checkbox" id="lcByokKeep"${cfg?.remember ? ' checked' : ''}> <span>${ui('Keep it until I close this tab (otherwise it is forgotten when the page reloads)', 'احتفظ بالمفتاح حتى إغلاق التبويب. بدون هذا الخيار يُنسى المفتاح عند إعادة التحميل.')}</span></label>`;
+  const modelPick = () => `<label class="lc-byok-row"><span>${ui('Model', 'النموذج')}</span><select id="lcByokModel"><option>${ui('Loading…', 'جارٍ التحميل…')}</option></select></label>`;
   function body(kind, on){
     const conn = cfg?.kind === kind && (cfg.key || kind === 'ollama');
     if (kind === 'openrouter') return conn
-      ? `<p class="lc-fine">Signed in to OpenRouter. <span class="lc-or-status"></span></p>${modelPick()}
+      ? `<p class="lc-fine">${ui('Signed in to OpenRouter.', 'تم تسجيل الدخول إلى OpenRouter.')} <span class="lc-or-status"></span></p>${modelPick()}
          <p class="lc-fine">Each review sends your whiteboard's blocks, arrows and notes as text; a model marked "reads images" also sees the drawing. The key lives only in this page: reloading forgets it.</p>
-         <div class="row"><button type="button" class="ghost" data-act="off">Sign out</button></div>`
-      : `<p class="lc-fine"><b>The safest choice.</b> On OpenRouter you approve a key just for this page, with a spending limit and an expiry. You never paste a key, it is never saved, and it stops working by itself. You pay OpenRouter for what you use; Khutwa101 never sees your account or the key.</p>
-         <div class="lc-byok-row"><span>Spending limit</span><select id="lcOrLimit">${OR_LIMITS.map(v => `<option value="${v}"${v === '5' ? ' selected' : ''}>$${v}</option>`).join('')}</select></div>
-         <div class="lc-byok-row"><span>Expires after</span><select id="lcOrExp">${[['1-hour', '1 hour'], ['1-day', '1 day'], ['7-days', '7 days']].map(([v, t]) => `<option value="${v}"${v === '1-day' ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
-         <div class="row"><button type="button" class="primary" data-act="or">Sign in with OpenRouter</button></div>`;
+         <div class="row"><button type="button" class="ghost" data-act="off">${ui('Sign out', 'تسجيل الخروج')}</button></div>`
+      : `<p class="lc-fine"><b>${ui('The safest choice.', 'الخيار الأكثر أمانًا.')}</b> ${ui('On OpenRouter you approve a key just for this page, with a spending limit and an expiry. You never paste a key, it is never saved, and it stops working by itself. You pay OpenRouter for what you use; Khutwa101 never sees your account or the key.', 'وافق على مفتاح خاص بهذه الصفحة بحد للإنفاق ومدة صلاحية. لا تحتاج إلى لصق المفتاح أو حفظه، وينتهي تلقائيًا. تدفع مقابل الاستخدام إلى OpenRouter ولا تتلقى خطوة 101 حسابك أو مفتاحك.')}</p>
+         <div class="lc-byok-row"><span>${ui('Spending limit', 'حد الإنفاق')}</span><select id="lcOrLimit">${OR_LIMITS.map(v => `<option value="${v}"${v === '5' ? ' selected' : ''}>$${v}</option>`).join('')}</select></div>
+         <div class="lc-byok-row"><span>${ui('Expires after', 'مدة الصلاحية')}</span><select id="lcOrExp">${[['1-hour', ui('1 hour', 'ساعة')], ['1-day', ui('1 day', 'يوم')], ['7-days', ui('7 days', 'أسبوع')]].map(([v, t]) => `<option value="${v}"${v === '1-day' ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+         <div class="row"><button type="button" class="primary" data-act="or">${ui('Sign in with OpenRouter', 'تسجيل الدخول عبر OpenRouter')}</button></div>`;
     if (kind === 'anthropic') return conn
-      ? `<p class="lc-fine">Connected with your key.</p>${modelPick()}<div class="row"><button type="button" class="ghost" data-act="off">Disconnect and forget the key</button></div>`
-      : `<p class="lc-fine">Make a separate key with a spending limit in the Claude Console and delete it when you are done. Anthropic calls using a key from a web page "dangerous": any script running on a page could read it. This page loads no outside scripts, but treat the key as exposed.</p>
-         <label class="lc-byok-row"><span>API key</span><input type="password" id="lcByokKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
-         ${remember()}<div class="row"><button type="button" class="primary" data-act="an">Connect</button></div>`;
-    return `<p class="lc-fine">Runs on this computer: nothing leaves it. ${location.protocol === 'https:' ? `Start Ollama with <code>OLLAMA_ORIGINS=${esc(location.origin)}</code> so this site may call it, and allow it when the browser asks to reach your computer.` : ''} A model with vision can read your whiteboard.</p>
-      <label class="lc-byok-row"><span>Address</span><input id="lcByokBase" value="${esc(cfg?.kind === 'ollama' && cfg.base || 'http://127.0.0.1:11434')}" spellcheck="false"></label>
-      ${conn ? modelPick() : ''}<div class="row">${conn ? '<button type="button" class="ghost" data-act="off">Disconnect</button>' : '<button type="button" class="primary" data-act="ol">Find my models</button>'}</div>`;
+      ? `<p class="lc-fine">${ui('Connected with your key.', 'تم الاتصال باستخدام مفتاحك.')}</p>${modelPick()}<div class="row"><button type="button" class="ghost" data-act="off">${ui('Disconnect and forget the key', 'قطع الاتصال ونسيان المفتاح')}</button></div>`
+      : `<p class="lc-fine">${ui('Make a separate key with a spending limit in the Claude Console and delete it when you are done. Anthropic calls using a key from a web page "dangerous": any script running on a page could read it. This page loads no outside scripts, but treat the key as exposed.', 'أنشئ مفتاحًا مستقلًا بحد إنفاق في Claude Console واحذفه بعد الانتهاء. تحذّر Anthropic من استخدام المفتاح في صفحات الويب لأن أي سكربت يعمل في الصفحة يمكنه قراءته. لا تُحمّل الصفحة سكربتات خارجية، لكن تعامل مع المفتاح كأنه مكشوف.')}</p>
+         <label class="lc-byok-row"><span>${ui('API key', 'مفتاح API')}</span><input type="password" id="lcByokKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
+         ${remember()}<div class="row"><button type="button" class="primary" data-act="an">${ui('Connect', 'اتصال')}</button></div>`;
+    return `<p class="lc-fine">${ui('Runs on this computer: nothing leaves it.', 'يعمل على هذا الجهاز وتبقى البيانات عليه.')} ${location.protocol === 'https:' ? `Start Ollama with <code>OLLAMA_ORIGINS=${esc(location.origin)}</code> so this site may call it, and allow it when the browser asks to reach your computer.` : ''} ${ui('A model with vision can read your whiteboard.', 'يمكن للنموذج الذي يدعم الصور قراءة رسمك على السبورة.')}</p>
+      <label class="lc-byok-row"><span>${ui('Address', 'العنوان')}</span><input id="lcByokBase" value="${esc(cfg?.kind === 'ollama' && cfg.base || 'http://127.0.0.1:11434')}" spellcheck="false"></label>
+      ${conn ? modelPick() : ''}<div class="row">${conn ? '<button type="button" class="ghost" data-act="off">' + ui('Disconnect','قطع الاتصال') + '</button>' : '<button type="button" class="primary" data-act="ol">' + ui('Find my models', 'البحث عن نماذجي') + '</button>'}</div>`;
   }
   let connecting = false;                          // true only right after you connect: that is your consent for it
   async function fillModels(){
@@ -325,29 +326,29 @@
     try {
       models = await PROV[cfg.kind].models(cfg.kind === 'ollama' ? olBase() : cfg.key);
       if (!models.length) throw new Error(cfg.kind === 'ollama' ? 'No models installed. Run: ollama pull qwen3:8b' : 'No models found.');
-      sel.replaceChildren(...models.map(m => { const o = document.createElement('option'); o.value = m.id; o.textContent = m.id + (m.vision ? ' · reads images' : ''); return o; }));
+      sel.replaceChildren(...models.map(m => { const o = document.createElement('option'); o.value = m.id; o.textContent = m.id + (m.vision ? ui(' · reads images', ' · يقرأ الصور') : ''); return o; }));
       if (!cfg.model || !models.some(m => m.id === cfg.model)) cfg.model = models[0].id;
       sel.value = cfg.model; cfg.vision = !!models.find(m => m.id === cfg.model)?.vision;
       save(); window.K101Local?.refresh(connecting ? true : null); connecting = false;
       summary(); note(''); orStatus();
     } catch (e) { note(e.message, true); }
   }
-  const summary = () => { const s = box?.querySelector('summary'); if (s) s.innerHTML = `Use your own AI${active() ? `: <b>${esc(info().label)}</b>` : ''}`; };
+  const summary = () => { const s = box?.querySelector('summary'); if (s) s.innerHTML = `${ui('Use your own AI', 'استخدم نموذجك الخاص')}${active() ? `: <b>${esc(info().label)}</b>` : ''}`; };
   async function onClick(e){
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.kind) { box.dataset.kind = b.dataset.kind; draw(); return; }
     const keep = !!$('lcByokKeep')?.checked;
-    if (b.dataset.act === 'or') { note('Opening OpenRouter…'); return orSignIn($('lcOrLimit')?.value, $('lcOrExp')?.value); }
+    if (b.dataset.act === 'or') { note(ui('Opening OpenRouter…', 'جارٍ فتح OpenRouter…')); return orSignIn($('lcOrLimit')?.value, $('lcOrExp')?.value); }
     if (b.dataset.act === 'an') {
-      const key = ($('lcByokKey')?.value || '').trim(); if (!key) return note('Paste your API key first.', true);
-      note('Checking the key…');
+      const key = ($('lcByokKey')?.value || '').trim(); if (!key) return note(ui('Paste your API key first.', 'ألصق مفتاحك أولًا.'), true);
+      note(ui('Checking the key…', 'جارٍ التحقق من المفتاح…'));
       try { await anthropic.models(key); } catch (x) { return note(x.message, true); }
       cfg = {kind: 'anthropic', key, model: null, remember: keep}; connecting = true; save(); draw(); return;
     }
     if (b.dataset.act === 'ol') {
       const base = ($('lcByokBase')?.value || '').trim().replace(/\/+$/, '');
       if (!LOOPBACK.test(base)) return note('Use an address on this computer, such as http://127.0.0.1:11434.', true);
-      note('Looking for models…');
+      note(ui('Looking for models…', 'جارٍ البحث عن النماذج…'));
       cfg = {kind: 'ollama', base, model: null, remember: true}; connecting = true; save(); draw(); return;
     }
     if (b.dataset.act === 'off' && cfg?.kind === 'openrouter') { const n = document.createElement('p'); n.className = 'lc-fine'; cfg = null; try { sessionStorage.removeItem(SS); } catch (x) {} draw(); try { sessionStorage.removeItem('k101-local-ai-own'); } catch (x) {} window.K101Local?.refresh();
@@ -363,6 +364,10 @@
     for (let n = 0; !window.K101Local && n < 200; n++) await new Promise(r => setTimeout(r, 50));
     const back = await orReturn().catch(e => { orMsg = e.message; return 'msg'; });
     draw();
+    if (back || RET.offer) {
+      window.K101Local.showSettings = true;
+      document.dispatchEvent(new Event('k101:settings'));
+    }
     if (back) { box.dataset.kind = 'openrouter'; box.open = true; draw(); if (orMsg) note(orMsg, true); box.scrollIntoView({block: 'center'}); }
     const go = /^(\d+),([\w-]+)$/.exec(RET.offer || '');
     if (go && !active()) {                           // arrived from 127.0.0.1: same choices, one more click

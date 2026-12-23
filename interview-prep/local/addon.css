@@ -23,9 +23,9 @@ html[data-local] .beta-fb,html[data-local] .share{display:none}   /* they report
   .room.lc-wide{grid-template-columns:minmax(240px,.42fr) minmax(0,1.58fr);max-width:1760px}
   .room.lc-wide .call{min-height:clamp(320px,48vh,520px)}
   /* the board is as tall as .56 of its width: keep its tools and all of it in one window */
-  .room.lc-wide .wb-stage{max-width:max(560px,calc((100vh - 330px)/.56));margin-inline:auto}
+  .room.lc-wide .wb-stage{max-width:max(560px,calc((100dvh - 330px)/.56));margin-inline:auto}
 }
-.room.lc-wide #wbSrc{min-height:clamp(300px,calc(100vh - 310px),720px)}
+.room.lc-wide #wbSrc{min-height:clamp(300px,calc(100dvh - 310px),720px)}
 .room.lc-wide .wb-out{max-height:480px}
 .wb-tabs{scroll-margin-top:8px}   /* on top of the page's own scroll-padding for the sticky header */
 /* the three ways to answer are the main choice on the card: make them easy to see and to hit */
@@ -105,7 +105,7 @@ html[dir=rtl] .lc-review :is(p,li,h3),html[dir=rtl] .lc-msg>b,html[dir=rtl] #lcM
 /* Questions asked first (local/pick.js) */
 .lc-forced{display:grid;gap:8px;margin:10px 0;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;background:var(--surface)}
 .lc-forced-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.lc-forced-list li{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:14px}
+.lc-forced-list li{display:flex;align-items:center;gap:8px;justify-content:space-between;padding-block:6px;padding-inline:12px 6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:14px}
 .lc-forced-list li span{flex:1;min-width:0}
 .lc-forced-list button{min-height:34px;min-width:34px;padding:0 10px;font-size:18px;line-height:1}
 .lc-forced select{max-width:100%}
@@ -113,7 +113,7 @@ html[dir=rtl] .lc-review :is(p,li,h3),html[dir=rtl] .lc-msg>b,html[dir=rtl] #lcM
 .lc-askme[aria-pressed=true]{border-color:var(--amber);color:var(--amber-text);font-weight:600}
 /* Chat with the interviewer, and smoother tabs (local/chat.js) */
 .lc-cx{display:grid;gap:10px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px}
-.lc-cx-log{display:flex;flex-direction:column;gap:10px;max-height:min(52vh,520px);min-height:160px;overflow-y:auto;padding:4px 2px;scroll-behavior:smooth;overscroll-behavior:contain}
+.lc-cx-log{display:flex;flex-direction:column;gap:10px;max-height:min(52dvh,520px);min-height:160px;overflow-y:auto;padding:4px 2px;scroll-behavior:smooth;overscroll-behavior:contain}
 .lc-cx-msg{max-width:min(85%,680px);padding:9px 13px;border-radius:16px;line-height:1.5;animation:lcPop .18s ease-out}
 .lc-cx-msg b{display:block;font-size:12px;font-weight:600;opacity:.7;margin-bottom:2px}
 .lc-cx-msg p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -123,7 +123,7 @@ html[dir=rtl] .lc-review :is(p,li,h3),html[dir=rtl] .lc-msg>b,html[dir=rtl] #lcM
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lc-cx-msg.me{background:var(--amber);color:var(--ink)}}
 .lc-cx-msg.typing{padding:12px 16px}
 .lc-cx-box{display:flex;gap:8px;align-items:flex-end}
-.lc-cx-box textarea{flex:1;min-height:52px;max-height:40vh;resize:vertical;margin:0}
+.lc-cx-box textarea{flex:1;min-height:52px;max-height:40dvh;resize:vertical;margin:0}
 .lc-cx-send{min-height:44px;padding:0 18px;font-weight:600}
 .lc-cx.lc-cx-closed .lc-cx-box{display:none}
 @keyframes lcPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -154,9 +154,9 @@ html[dir=rtl] .lc-review :is(p,li,h3),html[dir=rtl] .lc-msg>b,html[dir=rtl] #lcM
 .lc-byok-row span{min-width:5rem}
 .lc-byok-row input,.lc-byok-row select{flex:1;min-width:12rem}
 .lc-byok-note{min-height:1.2em;font-size:.85rem;margin:.3rem 0 0}
-.lc-byok-note.bad{color:#c0392b}
+.lc-byok-note.bad{color:var(--bad)}
 .lc-byok summary b{margin-inline-start:.3em}
-.lc-or-status.bad{color:#c0392b}
+.lc-or-status.bad{color:var(--bad)}
 
 /* debugging case (local/exercises.js, phase 3) */
 .lc-dbg-pick{display:flex;flex-direction:column;gap:.35em;margin:.6em 0}
@@ -169,3 +169,136 @@ html[dir=rtl] .lc-review :is(p,li,h3),html[dir=rtl] .lc-msg>b,html[dir=rtl] #lcM
 .lc-dbg-log li small{opacity:.7}
 .lc-ex-key li.lc-dbg-key em{color:#2f8f5b}
 .lc-ex-key li.lc-dbg-waste em{color:#a86f10}
+
+/* Practice launcher, live room and report */
+:root{--amber:#f5b942;--bg:light-dark(#f8f9fc,#0b1422);--surface:light-dark(#f1f4f9,#101b30)}
+:root[data-theme=dark] .lc-ex-tabs [aria-selected=true],html button.primary{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.top nav{margin-inline-start:auto}
+#theme{flex:none;color:white;background:transparent;border-color:#53637c;font-size:22px;line-height:1;padding:6px 12px}
+.card{border-radius:16px;box-shadow:0 8px 26px #0f1b2d08}
+button:not(:disabled):hover{border-color:var(--focus)}
+#quickAI:empty,#replies:empty,#busyMsg:empty,.choosing :is(#setup,#journey),body:not(.live) #sessionBar,
+.live :is(.top,#bank,#about,.foot,#journey,.voice),body[data-phase=report] :is(#journey,#call,#bank,#about){display:none}
+#backHome{margin-bottom:16px}
+#welcome h1{margin:0}
+#welcome .route{display:grid;gap:4px;text-align:start;padding:18px;align-content:start;border-radius:14px}
+.route strong{display:flex;justify-content:space-between;font:700 19px/1.4 var(--display)}
+.route strong::after{content:'→';margin-inline-start:8px}
+[dir=rtl] .route strong::after{content:'←'}
+.route span{font-size:14px;font-weight:400}
+.route:not(.primary) span{color:var(--muted)}
+#quick{padding-block:22px}
+#topicRun select{flex:1 1 160px}
+#recent,#settings,#summary{padding:12px 16px;background:var(--surface);border-radius:12px}
+#trend{margin:6px 0;color:var(--good);font-weight:700}
+#settings[open]{display:grid;gap:12px}
+#settings summary,#translation summary{gap:8px}
+#settings summary::after,#translation summary::after,#report summary::after{content:'+';margin-inline-start:auto}
+#settings[open]>summary::after,#translation[open]>summary::after,#report details[open]>summary::after{content:'−'}
+#provider,.badge{font-size:13px;border-radius:9px;padding:4px 9px;color:var(--amber-text);background:var(--paper)}
+#sample,#exerciseToggle{justify-self:start}
+#sessionBar{position:sticky;top:0;z-index:10;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#fff;padding:10px max(3vw,14px)}
+#sessionBar button,#sessionBar #speed,.call-foot button{min-height:40px;font-size:14px;padding:7px 12px;border-color:#46597a;background-color:var(--ink2);color:#fff}
+html[data-local] #sessionBar #speed{width:auto;padding-inline-end:34px;--muted:#fff}
+#steps{display:flex;gap:4px;overflow:auto;margin-inline:auto;scrollbar-width:thin}
+#steps button{min-height:32px;min-width:32px;border-radius:50%;padding:2px}
+#steps button:disabled{cursor:default;opacity:.65}
+#steps [aria-current=step]{background:var(--amber);color:var(--ink);opacity:1}
+#sessionBar #finish{color:#ffccc8;border-color:#b97979}
+#busyMsg{flex-basis:100%;font-size:14px}
+#activity{margin-inline-end:auto}
+.call-foot{align-items:center}
+.live .room{max-width:1600px;padding:22px 3vw;gap:22px}
+.live .call{top:78px;min-height:360px}
+.live .caption{max-height:20dvh;overflow:auto;font-size:16px}
+.live #qChips{display:none}
+.live .qhead{align-items:center;justify-content:flex-start;gap:8px}
+#qTopic{margin-inline-end:auto;color:var(--amber-text);font-weight:600}
+.qhead button,.bookmark{padding:6px 10px;min-height:36px;font-size:14px}
+#bookmark[aria-pressed=true],.bookmark[aria-pressed=true]{color:var(--amber-text);border-color:var(--amber)}
+#qText{font-size:clamp(19px,2vw,27px);line-height:1.4;margin:0;overflow-wrap:anywhere}
+#answerCard{gap:12px}
+#answerCard>.row:has(#submit){background:var(--paper);padding-block:8px}
+body[data-phase=ask] #answerCard>.row:has(#submit){position:sticky;bottom:0;z-index:4;border-top:1px solid var(--line)}
+#submit{order:3;margin-inline-start:auto}
+#skip{order:2}
+#replies{color:var(--muted)}
+#answerCard:not(:has(#lcEx:not([hidden]))) #exerciseToggle,#answerCard:not(.showExercises) #lcEx,
+.mock :is(#lcEx,#exerciseToggle),.lc-cx.docked .lc-cx-log,.lc-cx-msg.ai:first-child:only-child{display:none}
+.lc-cx-log:not(:has(.me)){min-height:0;padding:0}
+.lc-cx.docked{grid-row:auto}
+#answerCard:has(.lc-cx.docked) :is(#wbCode,#wbBoard){order:1}
+#answerCard:has(.lc-cx.docked) :is(.lc-cx,.row,.mic-state,#feedback){order:2}
+.lc-cx.docked #answer[hidden]{display:block!important}
+.lc-cx-box{flex-wrap:wrap}
+.lc-cx-box textarea{flex:1 1 240px}
+.lc-cx-send{margin-inline-start:auto}
+.pointTitle{font-weight:700;margin-top:8px}
+#method,.badge{display:inline-block;background:var(--surface)}
+#report{gap:16px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#stats div{background:var(--surface);padding:14px;border-radius:12px;display:grid;font-size:14px;color:var(--muted)}
+#stats strong{font-size:22px;color:var(--text)}
+#report h3{margin:8px 0 0}
+#report .ans{overflow-wrap:anywhere}
+#sessionDialog{width:min(92vw,540px);max-height:86dvh;background:var(--paper);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:24px}
+#sessionDialog::backdrop{background:#061326aa;backdrop-filter:blur(5px)}
+#sessionDialog h2{font-size:22px;line-height:1.4}
+#sessionDialog p{white-space:pre-wrap;overflow-wrap:anywhere}
+#accept{margin-inline-start:8px}
+body[data-phase=report] .room{display:block;max-width:1050px}
+.live.expanded #room{display:block;max-width:none;padding:8px}
+.live.expanded .call{display:none}
+.live.expanded #wbSrc{min-height:65dvh}
+@media(min-width:901px){
+  .live #room{grid-template-columns:minmax(240px, .6fr) minmax(0,1.4fr)}
+  body:not(.live) .room{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+}
+@media(max-width:900px){
+  .top{flex-wrap:wrap;gap:4px;padding:6px 14px;position:static}
+  .top nav{order:3;width:100%;margin:0}
+  .brand{font-size:16px}
+  #theme{margin-inline-start:auto}
+  .room,.live .room{padding:10px;gap:10px}
+  .room .call{min-height:auto;border-radius:12px}
+  .room .call-bar,.room .voice,.room #qChips{display:none}
+  .room .stage{display:flex;gap:12px;padding:10px 14px;justify-content:flex-start}
+  .room .m3d{width:62px;flex:none}
+  .room .caption{font-size:14px;text-align:start;max-height:4.4em;overflow:auto;margin:0}
+  body:not(.live) .call-foot{display:none}
+  .live .call-foot{padding:3px 12px;gap:6px;font-size:13px}
+  .live .call-foot button{min-height:32px;padding:3px 10px}
+  #sessionBar{gap:5px;padding:6px 10px}
+  #sessionMode{display:none}
+  #steps{order:5;width:100%;justify-content:safe center}
+  #sessionBar button,#sessionBar #speed{font-size:13px;min-height:36px;padding:5px 8px}
+  #sessionBar #steps button{min-height:28px;min-width:28px;padding:0}
+  .card{padding:14px}
+  .live .qhead{font-size:13px}
+  #answerCard>.row button{font-size:14px;padding:8px}
+  #stats{grid-template-columns:1fr 1fr}
+  .lc-cx-log{max-height:24dvh;min-height:0}
+  #replies{flex-basis:100%}
+  #answerCard>.row{gap:4px}
+  #answerCard>.row #repeat{max-width:34%}
+}
+@media(max-height:550px){
+  #sessionBar,body[data-phase=ask] #answerCard>.row:has(#submit){position:static}
+  .live .call{position:static}
+}
+@media(prefers-reduced-motion:reduce){.caption .w{opacity:1;transform:none}}
+body:not(.live) .call-foot,.browserOnly :is(#lcSetup,#lcByok){display:none}
+body:not(.live) .call{min-height:clamp(360px,54dvh,580px)}
+@media(max-width:900px){body:not(.live) .call{min-height:auto}}
+body[data-phase=think] #hint{display:none}
+@media(max-width:520px){
+  .live .qhead{gap:5px}
+  #qNum{flex-basis:100%}
+  .live .qhead button{font-size:13px;padding:6px}
+}
+
+/* Keep the question available while the mobile keyboard is open. */
+@media(max-width:900px) and (min-height:560px){
+  body[data-phase=ask]:has(#answer:focus) #sessionBar{position:static}
+  body[data-phase=ask]:has(#answer:focus) #qText{position:sticky;top:0;z-index:5;background:var(--paper);padding-block:8px;max-height:24dvh;overflow:auto}
+}
