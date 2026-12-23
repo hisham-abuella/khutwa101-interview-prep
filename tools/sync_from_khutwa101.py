@@ -128,6 +128,8 @@ def main():
             else:
                 missing += 1
     q = export_data(src)
+    import apply_overrides                         # this repository's corrections (data/overrides.json)
+    apply_overrides.main()
     print(f'synced from {src}: {n} files changed, {q} questions, '
           + ('audio skipped (--no-audio)' if a.no_audio else f'{len(audio) - missing} audio clips')
           + (f', {missing} clips listed but missing in the source' if missing else ''))

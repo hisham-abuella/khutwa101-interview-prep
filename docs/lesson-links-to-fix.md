@@ -1,0 +1,528 @@
+# Lesson links to fix on khutwa101.com
+
+A model review (December 2026) found these questions whose Khutwa101 lesson links do not cover the answer. The links come from the site (`learn` in its `interview-prep/data.json`), so they are fixed there, not here.
+
+- 8 have a checked fix (first list): the right lesson already exists on the site.
+- 508 more only say the links do not match; many need a lesson that does not exist yet.
+
+## Checked fixes
+
+- [ ] **embedded-027**: Remove "Lab: Generate Spectrograms — https://khutwa101.com/courses/dsp101/lessons/m9-lab-slides.html" from the lessons of embedded-027 and keep only "DSP on Embedded Systems — https://khutwa101.com/courses/dsp101/lessons/m12-l1-slides.html".
+- [ ] **embedded-040**: Remove "Lab: Generate Spectrograms — https://khutwa101.com/courses/dsp101/lessons/m9-lab-slides.html" from lessons; keep only "DSP on Embedded Systems — https://khutwa101.com/courses/dsp101/lessons/m12-l1-slides.html".
+- [ ] **filters-004**: Replace the first lesson with: "Windowed-Sinc Method — https://khutwa101.com/courses/dsp101/lessons/m7-l2-slides.html" (keep the lab and filter-designer links).
+- [ ] **ml_wireless-003**: Replace the lessons list with: ["Generative Models — https://khutwa101.com/courses/ml101/lessons/m11-l3-slides.html", "Machine Learning Meets DSP — https://khutwa101.com/courses/dsp101/lessons/m12-l4-slides.html"]. If only exact-topic lessons are wanted, leave the list empty instead.
+- [ ] **ml_wireless-012**: Replace the lessons list with: ["Generative Models — https://khutwa101.com/courses/ml101/lessons/m11-l3-slides.html", "Machine Learning Meets DSP — https://khutwa101.com/courses/dsp101/lessons/m12-l4-slides.html"]. If only exact-topic lessons are wanted, leave the list empty instead.
+- [ ] **multirate-003**: Add the lesson 'Filter Banks and Polyphase Structures' — https://khutwa101.com/courses/dsp101/lessons/m11-l4-slides.html (DSP-101) to the linked lessons, keeping 'Decimation (Downsampling)'. It can take the place of 'Lab: Resample Audio' if only three links are kept.
+- [ ] **multirate-005**: Replace 'Decimation (Downsampling)' with 'Sample Rate Conversion' — https://khutwa101.com/courses/dsp101/lessons/m11-l3-slides.html (DSP-101). Keep 'Lab: Resample Audio' and the 'Resample audio' demo. No timing-recovery lesson exists in the bank to add.
+- [ ] **multirate-013**: Replace 'Decimation (Downsampling)' with 'Interpolation (Upsampling)' — https://khutwa101.com/courses/dsp101/lessons/m11-l2-slides.html (DSP-101) in the linked lessons.
+
+## Links that do not cover the answer
+
+- [ ] **audio_speech-001** (What is acoustic echo and how does an acoustic echo canceller remove it in a hands-free ca…). Now: Audio Effects Pipeline, Lab: Design and Apply FIR Filters.
+- [ ] **audio_speech-004** (Why do lossy audio codecs use a frequency-domain transform such as the MDCT with a psychoa…). Now: Quantization and Bit Depth, Lab: Design and Apply FIR Filters.
+- [ ] **audio_speech-005** (What is LUFS, and why is it preferred over peak level for normalising programme loudness?). Now: What is an FIR Filter?, Lab: Design and Apply FIR Filters.
+- [ ] **audio_speech-006** (Write the NLMS update for an echo canceller filter and explain why normalising by the inpu…). Now: DSP Applications Overview, Lab: Design and Apply FIR Filters.
+- [ ] **audio_speech-007** (Design a double-talk strategy for an echo canceller. How do you detect double talk and wha…). Now: DSP Applications Overview, Lab: Design and Apply FIR Filters.
+- [ ] **audio_speech-008** (Your echo canceller works in the lab but leaves loud echo on a phone that has audio proces…). Now: DSP Applications Overview, Spectrogram / STFT explorer.
+- [ ] **audio_speech-009** (Derive the Wiener filter gain for a noisy speech spectrum, in terms of the prior SNR, and …). Now: What is an FIR Filter?, Detect a signal in noise.
+- [ ] **audio_speech-011** (Compare delay-and-sum, MVDR and a generalised sidelobe canceller for a 4-mic speakerphone.…). Now: What is an FIR Filter?, Lab: Design and Apply FIR Filters.
+- [ ] **audio_speech-012** (A voice call uses 20 ms Opus frames with 5 ms look-ahead, 10 ms of jitter buffer, 15 ms of…). Now: Audio Effects Pipeline, Lab: Generate Spectrograms.
+- [ ] **audio_speech-013** (Opus combines SILK and CELT. What does each do, and how would you pick a frame size and bi…). Now: DSP Applications Overview, Lab: Generate Spectrograms, Spectrogram / STFT explorer.
+- [ ] **audio_speech-016** (Design the full echo-control chain for a smart speaker that must play loud music and still…). Now: DSP Applications Overview, Lab: Design and Apply FIR Filters.
+- [ ] **audio_speech-017** (Derive the MVDR beamformer weights and the output noise power. Explain why small steering-…). Now: DSP Applications Overview, Lab: Design and Apply FIR Filters.
+- [ ] **audio_speech-018** (Design the audio pipeline for a wireless earbud pair streaming music with a latency under …). Now: Audio Effects Pipeline, Lab: Generate Spectrograms.
+- [ ] **audio_speech-019** (Explain how feedforward active noise cancellation uses the FxLMS algorithm and why it need…). Now: DSP Applications Overview, Lab: Design and Apply FIR Filters.
+- [ ] **audio_speech-020** (How would you render a stereo or object-based mix to headphones with convincing 3D positio…). Now: Audio Effects Pipeline, Lab: Design and Apply FIR Filters.
+- [ ] **audio_speech-021** (Your neural noise suppressor scores well in tests but produces speech distortion and glitc…). Now: DSP Applications Overview, Lab: Design and Apply FIR Filters.
+- [ ] **automotive_comms-001** (Describe the fields of a classical CAN data frame with 11-bit identifier and how arbitrati…). Now: DSP on Embedded Systems, Decode a WiFi (802.11) frame.
+- [ ] **automotive_comms-002** (In C, write a function that applies CAN bit stuffing to a bit array. What is the rule and …). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-003** (How does CAN FD differ from classical CAN?). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-004** (Name the layers in AUTOSAR Classic Platform and what each does.). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-005** (When would you choose LIN instead of CAN in a vehicle?). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-006** (In C, extract a 10-bit unsigned signal starting at bit 12 in a little-endian 8-byte CAN pa…). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-007** (A CAN node suddenly stops transmitting and goes bus-off after a software update. What mech…). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-008** (Trace how a signal written by an application travels out through the AUTOSAR communication…). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-009** (A CAN controller runs on an 80 MHz clock and needs 500 kbit/s with an 80 percent sample po…). Now: Periodogram and Welch's Method.
+- [ ] **automotive_comms-010** (20 CAN frames with 8 data bytes are sent every 10 ms on a 500 kbit/s bus. Estimate bus loa…). Now: DSP on Embedded Systems, Lab: Generate Spectrograms, Decode a WiFi (802.11) frame.
+- [ ] **automotive_comms-011** (What is SOME/IP and how does service discovery work?). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-012** (What is 100BASE-T1, and why is automotive Ethernet different from office Ethernet?). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-013** (How is an ASIL level determined under ISO 26262, and what does ASIL D demand beyond ASIL A…). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-014** (What is Automotive SPICE and how would you show compliance in a software project?). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-015** (An ECU intermittently reports a receive timeout for a 10 ms CAN message although the sende…). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-016** (In C, write a bitwise CRC-8 SAE J1850 (polynomial 0x1D, init 0xFF, final XOR 0xFF) as in t…). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-017** (What is C-V2X, and how do PC5 sidelink and Uu differ?). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-018** (When would you choose AUTOSAR Adaptive over Classic for a new ECU, and how do they communi…). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-019** (How do you achieve freedom from interference for an ASIL D function sharing a microcontrol…). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-020** (Explain how a diagnostic request longer than 8 bytes is carried over CAN with ISO-TP and U…). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-021** (Your CAN FD network works at 2 Mbit/s data phase but fails at 5 Mbit/s with CRC errors. Wh…). Now: DSP on Embedded Systems.
+- [ ] **automotive_comms-022** (A SOME/IP client sometimes never receives events after an ECU restart. How do you debug it…). Now: DSP on Embedded Systems.
+- [ ] **behavioral-017** (Tell me about a time you were running late on a lab or course project. How did you decide …). Now: Career Paths in Wireless.
+- [ ] **behavioral-018** (As a junior engineer you notice a test result that looks wrong but everyone else accepts i…). Now: Career Paths in Wireless.
+- [ ] **behavioral-019** (Describe a time when you made a mistake in a measurement setup, such as cables, attenuatio…). Now: Career Paths in Wireless.
+- [ ] **behavioral-020** (Tell me about something you built on your own, such as a script, simulator or small SDR pr…). Now: Career Paths in Wireless.
+- [ ] **behavioral-021** (Tell me about a time a reviewer or professor criticised your technical work. How did you r…). Now: Career Paths in Wireless.
+- [ ] **behavioral-022** (You are given test data or code from a former employer or another university that you susp…). Now: Career Paths in Wireless.
+- [ ] **behavioral-023** (Tell me about a time a bug was blamed on your block but the root cause was elsewhere. How …). Now: Career Paths in Wireless.
+- [ ] **behavioral-024** (A customer reports dropped calls in a stadium during an event and demands a fix within a d…). Now: Career Paths in Wireless.
+- [ ] **behavioral-025** (Tell me about a feature you owned where the first design had to change after test data cam…). Now: Career Paths in Wireless.
+- [ ] **behavioral-026** (Have you ever found that a standard was ambiguous or that two vendors interpreted it diffe…). Now: Career Paths in Wireless.
+- [ ] **behavioral-027** (You have two weeks to a tape-out or a software freeze and a critical algorithm still fails…). Now: Career Paths in Wireless.
+- [ ] **behavioral-028** (Tell me about a time you pushed back on a design decision from a senior engineer because t…). Now: Career Paths in Wireless.
+- [ ] **behavioral-029** (A product passes conformance in the lab but fails an operator acceptance test. How do you …). Now: Career Paths in Wireless.
+- [ ] **behavioral-030** (Describe a time when an FPGA or ASIC block behaved differently from the bit-true model. Wh…). Now: Career Paths in Wireless.
+- [ ] **behavioral-031** (You have three urgent requests from three teams on the same day. How do you decide what to…). Now: Career Paths in Wireless.
+- [ ] **behavioral-032** (A new colleague keeps producing simulation results that are hard to reproduce. How would y…). Now: Career Paths in Wireless.
+- [ ] **behavioral-034** (This role involves export-controlled technical data. How would you handle a request to sha…). Now: Career Paths in Wireless.
+- [ ] **behavioral-041** (You lead an engineering group working on defense or government programs. How do you make s…). Now: Career Paths in Wireless.
+- [ ] **behavioral-047** (How do you decide when to build a modem algorithm in-house versus license IP or use an ope…). Now: Career Paths in Wireless.
+- [ ] **biomed_sensor-004** (Your wrist PPG heart rate is wrong during running. How do you use the accelerometer to rem…). Now: What is an FIR Filter?, Lab: Design and Apply FIR Filters.
+- [ ] **biomed_sensor-006** (How do you compute heart rate variability features from ECG, and why do ectopic beats matt…). Now: What is an FIR Filter?, Lab: Design and Apply FIR Filters.
+- [ ] **biomed_sensor-007** (Your EEG recording shows large 60 Hz hum after moving the setup to a new room. What do you…). Now: What is an FIR Filter?, Lab: Design and Apply FIR Filters.
+- [ ] **biomed_sensor-008** (You process data from a multi-channel spectral sensor, such as a 10-channel color sensor, …). Now: What is an FIR Filter?, Lab: Design and Apply FIR Filters.
+- [ ] **biomed_sensor-009** (Design a wearable SpO2 measurement from red and infrared PPG. How do you compute it and wh…). Now: What is an FIR Filter?, Lab: Design and Apply FIR Filters.
+- [ ] **biomed_sensor-010** (Design low-power activity and sleep classification from PPG and an IMU on a battery wearab…). Now: What is an FIR Filter?, Lab: Design and Apply FIR Filters.
+- [ ] **biomed_sensor-011** (How would you remove eye blinks and muscle artifacts from multichannel EEG?). Now: What is an FIR Filter?, Lab: Design and Apply FIR Filters.
+- [ ] **capacity-013** (In Python, estimate the ergodic and 10 percent outage capacity of an Nr x Nt i.i.d. Raylei…). Now: Spectral Efficiency, Lab: Calculate Max Data Rates.
+- [ ] **chest_eq-006** (How are DMRS configured in NR and why are they flexible?). Now: DSP in Communications, Wireless channel emulator (partial).
+- [ ] **chest_eq-032** (Would you replace the LS plus interpolation channel estimator with a neural network? Descr…). Now: DSP in Communications, Wireless channel emulator (partial).
+- [ ] **coding-003** (How does turbo decoding work?). Now: Shannon's Channel Capacity Theorem.
+- [ ] **coding-008** (What is rate matching in LTE/NR?). Now: none.
+- [ ] **coding-009** (How do you implement an LDPC decoder efficiently in hardware or firmware?). Now: none.
+- [ ] **coding-010** (Compare Chase combining and incremental redundancy.). Now: none.
+- [ ] **coding-011** (An NR transport block has 20000 bits and uses LDPC base graph 1 with a maximum code block …). Now: none.
+- [ ] **coding-014** (What is a mother code rate, and how do puncturing and repetition adapt it to the rate a ch…). Now: Trade-offs — Bandwidth vs. Power vs. Error Rate.
+- [ ] **coding-016** (How does NR choose between LDPC base graphs 1 and 2, and how do they differ?). Now: none.
+- [ ] **coding-017** (What is a quasi-cyclic LDPC code with lifting, and why is it good for hardware?). Now: none.
+- [ ] **coding-020** (Outline how NR builds and decodes a polar code for a control channel.). Now: Decode a WiFi (802.11) frame.
+- [ ] **coding-026** (Why did NR choose LDPC for data channels and polar codes for control channels?). Now: Shannon's Channel Capacity Theorem.
+- [ ] **coding_dsp-002** (Implement a moving-average filter in numpy and explain its frequency response.). Now: none.
+- [ ] **coding_dsp-004** (Implement a circular buffer for streaming FIR filtering in C.). Now: Lab: Compare FIR and IIR Filters.
+- [ ] **coding_dsp-005** (Write an efficient FIR filter in C for a DSP with MAC instructions.). Now: Lab: Compare FIR and IIR Filters.
+- [ ] **coding_dsp-006** (Write code to reverse the bits of a 32-bit integer and explain where this appears in DSP.). Now: none.
+- [ ] **coding_dsp-007** (Write a function that counts the number of set bits in an integer.). Now: none.
+- [ ] **coding_dsp-008** (Given a stream of samples, find the index of the maximum correlation with a known sequence…). Now: none.
+- [ ] **coding_dsp-009** (Implement a peak detector that finds local maxima above a threshold with a minimum separat…). Now: none.
+- [ ] **coding_dsp-011** (A DSP routine gives correct results in debug builds but wrong ones with optimization on. W…). Now: none.
+- [ ] **coding_dsp-014** (Implement a fixed-point complex multiply that uses three real multiplies.). Now: none.
+- [ ] **coding_dsp-017** (In C, convert a buffer of interleaved little-endian int16 I/Q samples to an array of compl…). Now: none.
+- [ ] **coding_dsp-025** (In C, compute mean and variance of a long sample stream in a single pass without storing i…). Now: Lab: Build and Combine Sine Waves.
+- [ ] **coding_dsp-028** (Your time vector t = np.arange(0, 1, 1/fs) sometimes has N+1 samples instead of N, breakin…). Now: Lab: Visualize Channel Sharing.
+- [ ] **coding_dsp-035** (In Python, compute max-log LLRs for Gray 16-QAM for a vector of received symbols. What is …). Now: Constellation Diagrams, Lab: Explore Constellation Diagrams, Constellation, AWGN and BER.
+- [ ] **coding_dsp-036** (In Python, estimate the PAPR CCDF of an OFDM signal with 1024 QPSK subcarriers. How do you…). Now: Lab: Explore Constellation Diagrams.
+- [ ] **coding_dsp-038** (A C routine sums one million float32 samples and differs from NumPy's float64 sum in the f…). Now: none.
+- [ ] **coding_dsp-039** (In Python, automate a transmit power sweep: set a signal generator level over SCPI and log…). Now: none.
+- [ ] **coding_dsp-040** (In Python, parse a modem log to compute BLER per MCS from lines containing slot, MCS and A…). Now: none.
+- [ ] **coding_dsp-041** (In C, pack 12-bit ADC samples so that two samples occupy three bytes, and write the unpack…). Now: none.
+- [ ] **coding_dsp-042** (In C, implement a CRC bitwise and then table-driven. How do the two relate and how do you …). Now: Decode a WiFi (802.11) frame.
+- [ ] **coding_dsp-046** (Design a Python regression setup that tests a PHY block against golden vectors on every co…). Now: none.
+- [ ] **coding_dsp-048** (Your vectorized NumPy receiver still runs slowly; it squares np.abs(x) on large complex128…). Now: none.
+- [ ] **coding_dsp-049** (A colleague's MATLAB MMSE equalizer works for real channels but fails for complex ones. A …). Now: none.
+- [ ] **coding_dsp-050** (In Python, sketch a hard-decision Viterbi decoder for the K=3, rate-1/2 convolutional code…). Now: none.
+- [ ] **coding_dsp-051** (In C, approximate the magnitude of an I/Q sample without sqrt for a fixed-point DSP. What …). Now: none.
+- [ ] **coding_dsp-057** (A streaming FIR in C outputs correct data except for a glitch every 4096 samples. How do y…). Now: Lab: Compare FIR and IIR Filters.
+- [ ] **dft_fft-024** (For a 16-bit fixed-point FFT, how does output SQNR scale with N if you prescale the input …). Now: Frequency Resolution and Windowing, DFT / FFT explorer.
+- [ ] **dft_fft-028** (Write the Goertzel recurrence in C for detecting the eight DTMF tones with N = 205 samples…). Now: Spectral Leakage in Practice, Lab: Compute the DFT of Simple Signals, DFT / FFT explorer.
+- [ ] **dft_fft-029** (You need to update a 1024-point spectrum every sample as the signal slides. What are your …). Now: Spectral Leakage in Practice, Lab: Compute the DFT of Simple Signals, DFT / FFT explorer.
+- [ ] **dft_fft-031** (State the Cramer-Rao bound for estimating the frequency of one complex tone in white noise…). Now: Frequency Resolution and Windowing, Lab: Compute the DFT of Simple Signals, DFT / FFT explorer.
+- [ ] **dft_fft-032** (Design the FFT block for a 5G NR receiver that must process continuous 4096-point FFTs on …). Now: Signals All Around Us, Lab: Visualize Channel Sharing, DFT / FFT explorer.
+- [ ] **dft_fft-033** (How does Bluestein's algorithm compute a DFT of arbitrary length N, and why might NR uplin…). Now: DFT Definition and Interpretation, Lab: Generate Spectrograms, DFT / FFT explorer.
+- [ ] **dft_fft-034** (Your 1024-point fixed-point FFT shows a noise floor 25 dB worse than a float reference eve…). Now: Frequency Resolution and Windowing, Lab: Compute the DFT of Simple Signals, DFT / FFT explorer.
+- [ ] **dsp_performance-001** (What is SIMD, and how many 16-bit integers or 32-bit floats does a 128-bit NEON register p…). Now: Quantization & Bit Depth, Lab: Generate Spectrograms.
+- [ ] **dsp_performance-002** (Explain compute-bound versus memory-bound code, and how the roofline model helps decide wh…). Now: Quantization & Bit Depth, Lab: Compute the DFT of Simple Signals.
+- [ ] **dsp_performance-003** (What does unrolling a DSP inner loop buy you, what does it cost, and how far should you un…). Now: Quantization & Bit Depth, Lab: Compute the DFT of Simple Signals.
+- [ ] **dsp_performance-004** (Write, in words and key intrinsics, a NEON dot product of two int16 arrays accumulating in…). Now: Quantization & Bit Depth, Lab: Compute the DFT of Simple Signals.
+- [ ] **dsp_performance-005** (How do you multiply two arrays of complex numbers with SIMD when the data is interleaved I…). Now: Quantization & Bit Depth, Lab: Compute the DFT of Simple Signals.
+- [ ] **dsp_performance-006** (The compiler refuses to auto-vectorize your hot loop. How do you find out why and what typ…). Now: Quantization & Bit Depth, Lab: Compute the DFT of Simple Signals.
+- [ ] **dsp_performance-007** (Estimate the arithmetic intensity of a 4096-point single-precision complex FFT whose data …). Now: Quantization & Bit Depth, Lab: Compute the DFT of Simple Signals.
+- [ ] **dsp_performance-008** (A profile shows 40 percent of PHY time in memcpy. What do you do?). Now: Quantization & Bit Depth, Lab: Compute the DFT of Simple Signals.
+- [ ] **dsp_performance-009** (You offload batched channel estimation and FFTs of many users to a GPU. What design choice…). Now: Training at Scale, Lab: Compute the DFT of Simple Signals.
+- [ ] **dsp_performance-010** (A signal-processing loop is 90 percent parallel and streams large buffers from DRAM. Why d…). Now: DSP on Embedded Systems, Lab: Compute the DFT of Simple Signals.
+- [ ] **dsp_performance-011** (In Python or C, how do you benchmark two implementations of a DSP kernel so the comparison…). Now: Quantization & Bit Depth, Lab: Compute the DFT of Simple Signals.
+- [ ] **dsp_performance-013** (Design the software pipeline for a 100 MHz, 4-layer 5G NR uplink PHY on an AVX-512 server.…). Now: DSP on Embedded Systems, Lab: Compute the DFT of Simple Signals.
+- [ ] **dsp_performance-014** (A GPU-offloaded PHY meets average throughput but has 2 ms latency spikes. How do you diagn…). Now: Quantization & Bit Depth, Lab: Compute the DFT of Simple Signals.
+- [ ] **dsp_performance-016** (A 2^k-point FFT slows down dramatically for certain sizes and strides, even though flops a…). Now: Quantization & Bit Depth, Lab: Compute the DFT of Simple Signals.
+- [ ] **dsp_performance-017** (A vRAN software stack loses throughput on a dual-socket server. How does NUMA explain it, …). Now: Quantization & Bit Depth, Lab: Compute the DFT of Simple Signals.
+- [ ] **dsp_performance-018** (Tell me about a time you made a kernel significantly faster. How did you choose what to op…). Now: Quantization & Bit Depth, Lab: Compute the DFT of Simple Signals.
+- [ ] **embedded-005** (Estimate the soft-buffer memory for HARQ in an LTE category 4 UE.). Now: DSP on Embedded Systems.
+- [ ] **embedded-029** (Design the Linux driver path that delivers samples from an FPGA over DMA to a user-space a…). Now: DSP on Embedded Systems.
+- [ ] **embedded-030** (How does a platform driver find its hardware on an ARM SoC running Linux?). Now: DSP on Embedded Systems.
+- [ ] **embedded-043** (You run a software PHY on a Linux server and need microsecond-level determinism. Which OS …). Now: DSP on Embedded Systems.
+- [ ] **embedded-045** (Describe how you would lead a debug session when the firmware team blames RF hardware for …). Now: DSP on Embedded Systems.
+- [ ] **embedded-046** (Design a safe over-the-air firmware update for an automotive modem. What mechanisms do you…). Now: DSP on Embedded Systems.
+- [ ] **embedded-047** (How does an AUTOSAR Classic OS schedule tasks, and what protection does it provide against…). Now: DSP on Embedded Systems.
+- [ ] **ew_sigint_df-003** (Give examples of noise jamming and deception jamming and explain the J/S ratio.). Now: Signal Detection in Noise, Lab: Detect a Signal in Noise.
+- [ ] **ew_sigint_df-012** (Your direction finder is accurate in the chamber but errors reach 10 degrees in the field.…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **ew_sigint_df-013** (Design an anti-jam receiver using an adaptive antenna array. How many jammers can it null …). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **ew_sigint_df-014** (How would you solve for emitter position from noisy TDOA measurements, and how would you j…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **ew_sigint_df-016** (Several radars emit overlapping pulses at a receiver. How do you deinterleave them into em…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **ew_sigint_df-018** (Explain how calibration errors affect DF accuracy and how you would calibrate a multi-chan…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **ew_sigint_df-019** (How does a multi-baseline interferometer resolve phase ambiguities while keeping high accu…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **filters-008** (What is a half-band filter and why is it popular in decimators?). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-009** (How does a CIC decimator work and what are its drawbacks?). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-011** (Explain the LMS algorithm and how step size affects it.). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-013** (What is a Hilbert transformer used for in communications?). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-020** (Name three applications of adaptive filters in communications or audio and say what the de…). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-024** (A 32-tap LMS filter has white input of power 0.5. What step-size range keeps it stable in …). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-025** (Why is NLMS preferred over plain LMS for a speech echo canceller, and what is the update?). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-026** (Compare RLS with LMS for tracking a fading channel: complexity, convergence and numerical …). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-028** (A 4-stage CIC decimates by 32 and takes 16-bit input. How wide must the internal registers…). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-029** (After rounding FIR coefficients to 12 bits, stopband attenuation falls from 80 dB to 62 dB…). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-030** (A 23-tap half-band filter decimates by 2. How many coefficients are nonzero, how many mult…). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-031** (Write in C a decimate-by-4 FIR that computes only the needed outputs. What do you state ab…). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-034** (Design an adaptive equalizer for a 20 Msym/s link with 1 microsecond delay spread. What ta…). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-037** (Why might you pick a polyphase all-pass IIR half-band decimator over an FIR half-band for …). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-038** (Your NLMS echo canceller diverges after the far-end talker stops and the near-end person s…). Now: What is an FIR Filter?, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **filters-039** (Compare fully parallel, transposed and systolic FIR implementations on an FPGA for a 128-t…). Now: FIR vs. IIR — Trade-offs, Lab: Compare FIR and IIR Filters, FIR / IIR filter designer.
+- [ ] **fixed_point-007** (How does CORDIC compute sine, cosine or atan2 and why is it used?). Now: Quantization & Bit Depth.
+- [ ] **fixed_point-008** (What is block floating point and where is it used?). Now: Quantization & Bit Depth.
+- [ ] **fixed_point-019** (Compare truncation, round-half-up and convergent rounding in a long fixed-point accumulati…). Now: FIR vs. IIR — Trade-offs.
+- [ ] **fixed_point-021** (Your CORDIC rotation returns magnitudes 1.647 times too large, and accuracy stops improvin…). Now: Quantization & Bit Depth.
+- [ ] **fixed_point-023** (How do you compute 1/x in fixed point without a divider, for example for normalization in …). Now: Quantization & Bit Depth.
+- [ ] **fixed_point-025** (You must choose word lengths in a 4x4 MIMO MMSE detector for an ASIC. How do you trade are…). Now: Quantization & Bit Depth.
+- [ ] **fixed_point-026** (A receiver saturates its ADC only for high-PAPR OFDM signals at certain MCS and levels. Ho…). Now: Analog vs Digital Signals.
+- [ ] **fixed_point-028** (Why is block floating point used for O-RAN fronthaul compression, and what are the trade-o…). Now: Quantization & Bit Depth.
+- [ ] **fixed_point-030** (Compare CORDIC, a lookup table and polynomial approximation for a 500 MHz FPGA NCO, and de…). Now: Quantization & Bit Depth.
+- [ ] **fpga_asic-001** (In SystemVerilog you multiply a signed 16-bit sample by an unsigned 8-bit gain and the res…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-004** (What is the difference between synchronous and asynchronous reset in an FPGA, and which wo…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-005** (Your SystemVerilog design simulates correctly but behaves differently on the FPGA. Name th…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-006** (What is a DSP48-style slice in an FPGA and why is it better than building a multiplier fro…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-008** (Write, in words, how an AXI-Stream style valid/ready handshake transfers data, and give th…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-009** (Synthesis reports an inferred latch in your combinational always block. What caused it and…). Now: Quantization & Bit Depth, OFDM signal generator — time domain and frequency domain.
+- [ ] **fpga_asic-012** (Define setup slack and hold slack, and say which one you fix by changing the clock frequen…). Now: Maximum Margin Classifier, Lab: Resample Audio.
+- [ ] **fpga_asic-013** (Vivado reports a failing setup path from a DSP output through a chain of LUTs to a registe…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-014** (How do you safely pass a single-bit control signal and a multi-bit data bus between two as…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-015** (You must move 16-bit samples from a 200 MHz ADC clock to a 150 MHz processing clock. Outli…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-016** (Describe a pipelined rotation-mode CORDIC to compute sine and cosine in RTL. How many iter…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-017** (What do the PIPELINE and UNROLL directives do in Vitis HLS, and what does initiation inter…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-020** (A channel filter needs 100 million MACs per second per channel for 8 channels, and the DSP…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-021** (Describe the main UVM components you would use to verify a DSP block with AXI-Stream input…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-022** (What is metastability and how does the MTBF of a synchronizer change with clock frequency …). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-024** (On an FPGA with DSP48E2-style slices, how do you map an 18-bit complex multiplier, and whe…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-025** (You need to store 4096 complex samples at 16 bits I and 16 bits Q for a double-buffered fr…). Now: Quantization & Bit Depth, Lab: Generate Spectrograms.
+- [ ] **fpga_asic-026** (Your design fails only on hardware after a few minutes. How do you use an integrated logic…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-027** (How would you verify a CDC FIFO in simulation, and what are the limits of simulation for C…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-029** (A design fails timing by 0.3 ns at 500 MHz on an UltraScale+ device and the worst paths cr…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-030** (Describe the verification sign-off you would require for a new DSP IP block going to ASIC …). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-031** (What changes in RTL style and methodology when you move a DSP block from FPGA prototyping …). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-032** (Your team asks whether to write a new 5G NR channel estimator in HLS or hand RTL. What do …). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-033** (An FPGA modem corrupts one frame in a million after hours of run time, only on some boards…). Now: DSP on Embedded Systems, Lab: Resample Audio.
+- [ ] **fpga_asic-035** (You must cut the dynamic power of a streaming DSP block by 30 percent in an ASIC. What tec…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-036** (Compare a radix-2 SDF pipeline, a radix-2^2 SDF, and a parallel-input streaming FFT for a …). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-037** (Tell me about a time you disagreed with a teammate on an architecture choice for an FPGA o…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-038** (A memory-polynomial DPD with order 7 and memory depth 4 runs on 245.76 MSPS in an FPGA. Es…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **fpga_asic-039** (After a partial reconfiguration or soft reset, your DSP chain outputs garbage until a full…). Now: Quantization & Bit Depth, Lab: Resample Audio.
+- [ ] **future_6g-001** (What is 5G-Advanced, and how does it relate to the work towards 6G in 3GPP releases?). Now: MIMO Basics, Antenna patterns and phased-array beamforming.
+- [ ] **future_6g-003** (An OFDM sensing system at 28 GHz uses 400 MHz bandwidth and observes for 10 ms. What are i…). Now: MIMO Basics, Lab: Visualize Channel Sharing.
+- [ ] **future_6g-005** (What are the main physical-layer and protocol challenges of 5G NR over a LEO satellite com…). Now: MIMO Basics, Antenna patterns and phased-array beamforming.
+- [ ] **future_6g-006** (Name the main hardware impairments that limit a sub-THz transceiver, and how each affects …). Now: Antenna Arrays and Beamforming, Antenna patterns and phased-array beamforming.
+- [ ] **future_6g-007** (Explain CSI compression with a two-sided autoencoder and the standardisation challenges it…). Now: MIMO Basics, Antenna patterns and phased-array beamforming.
+- [ ] **future_6g-011** (When would you recommend a RIS over a small cell or a network-controlled repeater for fixi…). Now: MIMO Basics, Antenna patterns and phased-array beamforming.
+- [ ] **future_6g-013** (You want to replace channel estimation and demapping with a neural receiver in a modem. Ho…). Now: MIMO Basics, Antenna patterns and phased-array beamforming.
+- [ ] **future_6g-014** (What would a natively integrated terrestrial and satellite 6G network change compared with…). Now: MIMO Basics, Antenna patterns and phased-array beamforming.
+- [ ] **future_6g-015** (An ISAC range profile with 120 kHz subcarrier spacing shows a target repeating at multiple…). Now: MIMO Basics, Lab: Visualize Channel Sharing, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **gnss_nav-001** (Why does a GNSS receiver need at least four satellites for a 3-D fix when it only wants po…). Now: Applications — Radar, Sonar and Communications, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-003** (What is the difference between code pseudorange and carrier-phase measurements, and why is…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-005** (What is dilution of precision, and how does satellite geometry affect your position error?). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-009** (Describe the DLL and Costas PLL in a GNSS tracking channel. What do the discriminators mea…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-010** (How do you pick tracking loop bandwidth in a GNSS receiver?). Now: Auto-correlation & Cross-correlation, Lab: Read a Spectrum Analyzer's Windows.
+- [ ] **gnss_nav-011** (What does GPS L5 offer compared with L1 C/A, and why does it help multipath and weak signa…). Now: Applications — Radar, Sonar and Communications, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-012** (How does a dual-frequency receiver remove first-order ionospheric delay, and what is the p…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-013** (Your GNSS receiver in a parking garage shows meter-level position jumps. How does multipat…). Now: Applications — Radar, Sonar and Communications, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-014** (How does RTK reach centimeter accuracy, and why is a base station needed?). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-015** (Compare PPP with RTK. What does PPP need, and why does it converge slowly?). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-016** (Your carrier phase solution has sudden jumps of whole cycles. How do you detect and repair…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-017** (Describe a loosely coupled GNSS/INS EKF: what are the states, prediction and update steps?). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-018** (In Python, write the iterative least-squares step to solve receiver position and clock bia…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-019** (What simple receiver indicators flag GNSS jamming versus spoofing?). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-020** (When would you choose tightly coupled GNSS/INS over loose coupling, and what does it chang…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-021** (In a GNSS/INS filter on a car driving straight at constant speed, which states are poorly …). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-022** (How would you tune and validate an EKF for a MEMS IMU plus GNSS, and detect when it is ove…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-023** (Design layers of anti-spoofing defense for a vehicle receiver.). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-024** (Explain RAIM and how protection levels are used for integrity.). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-025** (Design a positioning stack for a car driving in dense urban canyons where GNSS is often NL…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-026** (A GNSS receiver tracks fine on the bench but loses lock on a vibrating drone. List likely …). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-027** (What is the widelane combination for L1 and L5, what wavelength does it give, and why is i…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-028** (A cold-start receiver needs 30 seconds for first fix. How does assisted GNSS cut time-to-f…). Now: Applications — Radar, Sonar and Communications, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-029** (A single-frequency L1 receiver sees a vertical TEC of 50 TECU. Estimate the ionospheric ra…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **gnss_nav-030** (You add L5 to an L1-only GNSS receiver front end. What changes in RF, ADC and baseband, an…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **linalg-001** (Why are eigenvalues of the channel covariance important in MIMO?). Now: Cholesky Decomposition, Project: ML with Linear Algebra, Numerical Experiments — the condition number, iterative solvers, and how ill-conditioning amplifies error.
+- [ ] **linalg-006** (Your MMSE detector output blows up on some subcarriers. What do you check?). Now: Filter Design with Linear Algebra, Project: ML with Linear Algebra, SVD and low-rank approximation.
+- [ ] **linalg-012** (Derive the MMSE linear detector for y = H x + n with unit-power symbols and noise variance…). Now: Cholesky Decomposition.
+- [ ] **lte_nr-006** (What is a bandwidth part in NR and why does it exist?). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-007** (How does a UE find its PDCCH in NR?). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-009** (Which channel codes does NR use and why?). Now: Shannon's Channel Capacity Theorem, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **lte_nr-014** (What happens between the UE powering on and its first PDSCH in NR SA mode?). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-017** (What does one SS/PBCH block contain, and how many OFDM symbols and resource blocks does it…). Now: OFDM — The Foundation of Modern Wireless, Lab: Visualize Channel Sharing, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **lte_nr-025** (Why does NR have no always-on cell-specific reference signal like LTE CRS, and which signa…). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-026** (A mmWave gNB sweeps 64 SSB beams. How does the UE learn which beam it hears, and how does …). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-028** (How does the cyclic shift spacing of Zadoff-Chu PRACH preambles relate to cell radius, and…). Now: OFDM — The Foundation of Modern Wireless, Lab: Visualize Channel Sharing.
+- [ ] **lte_nr-030** (How many resource elements does PDCCH aggregation level 8 occupy, how many carry DCI coded…). Now: Cellular — From 2G to 4G LTE, Lab: Explore Constellation Diagrams, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **lte_nr-031** (Why does NR limit PDCCH blind decodes and CCEs per slot, and what configuration controls h…). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-032** (Explain K0, K1 and K2 in NR scheduling and why the offsets are signalled instead of fixed …). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-034** (How does the NR transmitter choose between LDPC base graph 1 and 2, and what code block li…). Now: Cellular — From 2G to 4G LTE, Decode a WiFi (802.11) frame.
+- [ ] **lte_nr-035** (With carrier aggregation on, the gNB sees HARQ-ACK payload size mismatches and decodes PUC…). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-041** (In EN-DC option 3x, which node holds the control plane and how does user data flow on the …). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-042** (What is NR RedCap in Release 17, which UE capabilities are reduced, and what is the trade-…). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-047** (Describe the P-1, P-2 and P-3 beam management procedures and what the UE reports in each.). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-048** (List the components of an NR CSI report and say how the gNB uses each.). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-049** (What does two-step random access in Release 16 change compared with four-step, and when is…). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-050** (Compare DL-TDOA, UL-TDOA and multi-RTT in NR positioning. Which needs tight network synchr…). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-051** (PRS bandwidth is 100 MHz. Estimate time and range resolution, and the effect of a 20 ns gN…). Now: Cellular — From 2G to 4G LTE, Lab: Calculate Max Data Rates.
+- [ ] **lte_nr-052** (What must change in NR for a LEO non-terrestrial network compared with terrestrial NR: tim…). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-053** (Estimate the one-way delay and the Doppler order of magnitude for a 600 km LEO satellite a…). Now: Cellular — From 2G to 4G LTE, Lab: Visualize EM Waves, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **lte_nr-054** (Choose between RedCap, eRedCap, LTE-M and NB-IoT for a smart-meter fleet and for a wearabl…). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-055** (An EN-DC phone with LTE band 3 and NR n78 desenses band 3 receive when NR uplink transmits…). Now: Link Budget Analysis, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **lte_nr-056** (How does an EN-DC UE share transmit power between the LTE and NR legs, and what does that …). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-059** (Explain conditional handover, DAPS and Release 18 L1/L2 triggered mobility, and what each …). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-060** (A 28 GHz link loses about 20 dB when a person blocks it. Which mechanisms recover the link…). Now: Cellular — From 2G to 4G LTE, Project: Design a Wireless Link.
+- [ ] **lte_nr-063** (Several 3.5 GHz TDD cells see uplink noise rise on the first symbols of uplink slots on ce…). Now: FDMA, TDMA, CDMA, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **lte_nr-065** (How many orthogonal DMRS ports do NR configuration types 1 and 2 support with single and d…). Now: Cellular — From 2G to 4G LTE.
+- [ ] **lte_nr-067** (A 28 GHz cell sends 64 SSBs at 120 kHz spacing with 20 ms period. How long is the burst an…). Now: OFDM — The Foundation of Modern Wireless, Lab: Visualize Channel Sharing, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **mimo-017** (How is the NR Type I single-panel codebook structured, and how does Type II differ?). Now: Antenna Arrays and Beamforming, Antenna patterns and phased-array beamforming.
+- [ ] **mimo-027** (How are codewords mapped to layers in NR downlink, and why can a second codeword help?). Now: Antenna Arrays and Beamforming, Antenna patterns and phased-array beamforming.
+- [ ] **ml_wireless-020** (A gNB has 32 transmit ports and 13 subbands. The UE feeds back complex precoders per subba…). Now: Filter Banks and Polyphase Structures, Lab: Generate Spectrograms.
+- [ ] **ml_wireless-022** (How can machine learning help with positioning in NR, for example in a heavily non-line-of…). Now: What is Machine Learning?.
+- [ ] **ml_wireless-024** (You must standardize or deploy AI-based CSI feedback across multiple UE and gNB vendors. W…). Now: Your First ML Model: Concept.
+- [ ] **ml_wireless-029** (An AI beam-prediction model works for most UEs but fails for fast-moving users on a rail l…). Now: Responsible ML.
+- [ ] **modulation-007** (How do you compute bit LLRs from a received 16-QAM symbol, and what is the max-log approxi…). Now: Constellation Diagrams, Lab: Explore Constellation Diagrams, Constellation, AWGN and BER.
+- [ ] **modulation-010** (How does adaptive modulation and coding pick an MCS in LTE or NR?). Now: Trade-offs — Bandwidth vs. Power vs. Error Rate, Lab: Explore Constellation Diagrams, Constellation, AWGN and BER.
+- [ ] **modulation-022** (Derive the log-likelihood ratio of one BPSK bit received in real AWGN, and explain the eff…). Now: Constellation Diagrams, Lab: Explore Constellation Diagrams, Constellation, AWGN and BER.
+- [ ] **modulation-023** (A fixed-point demapper outputs LLRs that are wrong by a constant factor of 2. Does an LDPC…). Now: ASK, FSK, PSK — Keying a Carrier, Lab: Explore Constellation Diagrams, Constellation, AWGN and BER.
+- [ ] **modulation-027** (In Python, write max-log LLR computation for Gray 16-QAM from noisy symbols and noise vari…). Now: Constellation Diagrams, Lab: Explore Constellation Diagrams, Constellation, AWGN and BER.
+- [ ] **modulation-028** (Design a modulation and pulse shaping choice for a satellite downlink whose power amplifie…). Now: Nyquist Rate and Symbol Rate, Lab: Explore Constellation Diagrams, Constellation, AWGN and BER.
+- [ ] **modulation-029** (Why does soft-decision decoding beat hard-decision decoding, and roughly by how much in AW…). Now: Constellation Diagrams, Lab: Explore Constellation Diagrams, Constellation, AWGN and BER.
+- [ ] **modulation-031** (What does the BT product of a GMSK modulator mean, and what changes when you lower it?). Now: Nyquist Rate and Symbol Rate, Lab: Explore Constellation Diagrams, Constellation, AWGN and BER.
+- [ ] **modulation-032** (Design an uplink waveform for a power-limited 5G NR device at the cell edge. Why use pi/2-…). Now: ASK, FSK, PSK — Keying a Carrier, Lab: Explore Constellation Diagrams, Constellation, AWGN and BER.
+- [ ] **modulation-034** (Your demapper feeds 6-bit LLRs to an LDPC decoder. How do you choose scale and clipping, a…). Now: Constellation Diagrams, Lab: Explore Constellation Diagrams, Constellation, AWGN and BER.
+- [ ] **modulation-037** (What is constellation shaping gain, and how do geometric and probabilistic shaping try to …). Now: Constellation Diagrams, Lab: Explore Constellation Diagrams, Constellation, AWGN and BER.
+- [ ] **modulation-038** (Design the synchronisation chain for a burst QPSK receiver with a 64-symbol preamble. What…). Now: ASK, FSK, PSK — Keying a Carrier, Lab: Explore Constellation Diagrams, Constellation, AWGN and BER.
+- [ ] **multirate-017** (You need a fractional delay of 0.37 samples on a 10 MHz-wide signal sampled at 40 Msps. Co…). Now: Decimation (Downsampling), Lab: Design and Apply FIR Filters, Resample audio.
+- [ ] **multirate-021** (Design a polyphase DFT channelizer that splits a 100 MHz band into 64 channels. What are t…). Now: Decimation (Downsampling), Lab: Compute the DFT of Simple Signals, Resample audio.
+- [ ] **multirate-025** (A polyphase channelizer shows a tone appearing in two adjacent channels at reduced level a…). Now: Decimation (Downsampling), Lab: Hear and See Aliasing, Resample audio.
+- [ ] **oran_vran-001** (In the O-RAN 7.2x split, which functions run in the O-RU and which in the O-DU, and what t…). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-002** (Name the four O-RAN fronthaul planes and what each does.). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-003** (What functions do the O-CU, O-DU and O-RU host, and which interfaces connect them?). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-005** (Estimate the 7.2x fronthaul rate per layer for 100 MHz, 30 kHz spacing, 273 PRBs, with 16-…). Now: Putting It All Together, Lab: Explore Constellation Diagrams, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **oran_vran-006** (Why must DU and RU share time within about a microsecond in TDD, and how is timing distrib…). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-007** (The RU reports many late or early U-plane packets at its receive window. What do you check…). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-008** (How does block floating point compression with 9-bit mantissas work in O-RAN, and what doe…). Now: Putting It All Together, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-009** (Why does a vRAN DU use DPDK poll-mode drivers, hugepages and CPU isolation instead of norm…). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-010** (Cyclictest shows 300 microsecond outliers on isolated cores of a DU server. What do you ch…). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-011** (Explain inline versus look-aside acceleration in a vRAN, and where a GPU platform like Aer…). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-012** (In C++, write a single-producer single-consumer lock-free ring buffer to pass slot descrip…). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-013** (In C, parse the eCPRI common header and O-RAN application header of a user-plane packet, b…). Now: Cellular — From 2G to 4G LTE, Lab: Decode a WiFi Frame, Decode a WiFi (802.11) frame.
+- [ ] **oran_vran-014** (What does the near-real-time RIC do, how is it connected to the RAN, and how does it diffe…). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-015** (In Python, write the logic of an xApp that reads KPM indications per cell and flags cells …). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-016** (Explain category A and category B O-RUs and why category B matters for massive MIMO fronth…). Now: MIMO Basics, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-017** (Design the DU software so a 30 kHz slot of 500 microseconds is met: threads, pipeline and …). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-018** (Uplink BLER rises only when four cells run on one DU server, at 60 percent CPU. What do yo…). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-019** (Design a near-RT RIC xApp for traffic steering: inputs, loop timing, actions and safeguard…). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-020** (Describe the E2 interface procedures: setup, subscription, indication and control. What ha…). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-021** (In C with AVX2 or AVX-512, outline block floating point compression of one PRB to 9-bit ma…). Now: Cellular — From 2G to 4G LTE, Lab: Decode a WiFi Frame.
+- [ ] **oran_vran-022** (In C, detect packet loss and reordering using the 8-bit eCPRI sequence ID per eAxC. Handle…). Now: Bit Error Rate (BER), Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-023** (PTP offset at the DU drifts to 400 nanoseconds and the RU loses lock. What do you inspect?). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-024** (Compare option 2, option 6, option 7.2x and option 8 functional splits on fronthaul latenc…). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **oran_vran-025** (How would you size a GPU-based vRAN deployment: how many 4T4R 100 MHz cells per GPU and wh…). Now: Cellular — From 2G to 4G LTE, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **oran_vran-026** (What do you configure in Kubernetes so a containerized DU keeps real-time behaviour, and w…). Now: Cellular — From 2G to 4G LTE, Lab: Visualize Channel Sharing.
+- [ ] **probability-001** (Why is noise in receivers usually modeled as Gaussian?). Now: Non-Parametric Regression.
+- [ ] **probability-003** (Derive the average BER of BPSK in Rayleigh fading and comment on the slope.). Now: Statistics 101 (course), Lab: Explore Constellation Diagrams, Constellation, AWGN and BER.
+- [ ] **probability-007** (What does wide-sense stationary mean and when does it fail in wireless?). Now: Computational Bayesian Methods.
+- [ ] **probability-011** (If the real and imaginary parts of a complex noise sample are independent zero-mean Gaussi…). Now: The Central Limit Theorem.
+- [ ] **probability-013** (What is the difference between a signal that is uncorrelated and one that is independent? …). Now: The Central Limit Theorem.
+- [ ] **probability-016** (Derive the scalar Kalman filter measurement update and explain what the Kalman gain does.). Now: Point Estimation.
+- [ ] **probability-017** (Your tracking Kalman filter diverges when the target maneuvers. List the likely causes and…). Now: Cholesky Decomposition.
+- [ ] **probability-025** (Design a Kalman filter for a GNSS and IMU loosely-coupled system. State vector, process an…). Now: Point Estimation.
+- [ ] **probability-026** (You must verify a link with a target frame error rate of 1e-5 with 95 percent confidence t…). Now: Point Estimation.
+- [ ] **propagation-022** (You must evaluate beam management for a 28 GHz NR design. Which channel model features fro…). Now: Multipath and Fading, Project: Design a Wireless Link, Wireless channel emulator.
+- [ ] **propagation-024** (Compare the stochastic and geometric blockage models in TR 38.901. When would each be used…). Now: Multipath and Fading, Wireless channel emulator.
+- [ ] **protocol_stack-004** (Compare the RRC states in LTE and NR. What does RRC_INACTIVE add?). Now: Cellular — From 2G to 4G LTE, Lab: Decode a WiFi Frame.
+- [ ] **protocol_stack-005** (Name the layers of the NR user plane from IP packet to radio and what SDAP adds.). Now: Cellular — From 2G to 4G LTE, Lab: Decode a WiFi Frame.
+- [ ] **protocol_stack-016** (Explain how RRC_INACTIVE works: suspend, paging and resume.). Now: Cellular — From 2G to 4G LTE, Lab: Decode a WiFi Frame.
+- [ ] **protocol_stack-019** (Compare 5G SA registration and PDU session establishment with LTE attach, naming the key f…). Now: Cellular — From 2G to 4G LTE, Lab: Decode a WiFi Frame.
+- [ ] **protocol_stack-026** (Design a downlink MAC scheduler that must decide for 100 UEs within a 250 microsecond budg…). Now: Cellular — From 2G to 4G LTE, Decode a WiFi (802.11) frame.
+- [ ] **protocol_stack-029** (A battery sensor sends 100 bytes every 10 minutes. Compare going idle each time, RRC_INACT…). Now: Bluetooth, Zigbee, LoRa, Lab: Decode a WiFi Frame.
+- [ ] **protocol_stack-032** (A 5G SA UE places a voice call but the gNB has no voice support. Explain EPS fallback and …). Now: Cellular — From 2G to 4G LTE, Lab: Decode a WiFi Frame.
+- [ ] **protocol_stack-037** (SCG addition in EN-DC fails with RRC Reconfiguration Failure or SCG Failure Information. H…). Now: Cellular — From 2G to 4G LTE, Lab: Decode a WiFi Frame.
+- [ ] **radar-018** (What does an alpha-beta tracker do, and how does it relate to a constant-velocity Kalman f…). Now: Applications — Radar, Sonar and Communications, Lab: Detect a Signal in Noise.
+- [ ] **radar-019** (How does a multi-target tracker decide which radar detection belongs to which track?). Now: Signal Detection in Noise, Lab: Detect a Signal in Noise.
+- [ ] **radar-024** (An FMCW radar has chirp slope 30 MHz per microsecond and a real ADC at 10 MS/s. What maxim…). Now: Matched Filtering, Lab: Generate Spectrograms.
+- [ ] **radar-026** (Compare backprojection, range-Doppler and omega-k SAR image formation. Which would you cho…). Now: Auto-correlation & Cross-correlation, Lab: Detect a Signal in Noise.
+- [ ] **radar-030** (Multiple automotive radars on a busy road raise your noise floor and create ghost targets.…). Now: Matched Filtering, Lab: Detect a Signal in Noise.
+- [ ] **ran_optimization-002** (Define RRC setup success rate, E-RAB setup success rate and drop rate, and say which famil…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **ran_optimization-003** (What do you collect during an LTE or NR drive test and which plots do you make first?). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **ran_optimization-004** (What is handover success rate, and which parameters and data would you check when it is lo…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **ran_optimization-005** (Why must neighbouring cells not share a PCI, and what are PCI mod 3 conflicts?). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **ran_optimization-007** (Overnight, RRC setup success rate in a cluster drops from 99.5 to 96 percent. How do you t…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **ran_optimization-008** (The E-RAB drop rate in one cell has doubled. Which abnormal release causes would you separ…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **ran_optimization-010** (Uplink RSSI per PRB shows a raised floor on the upper 20 PRBs across several sites. How do…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **ran_optimization-012** (A drive-test map shows many places with more than four cells within 6 dB of the best serve…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **ran_optimization-014** (With cells on 700, 1800 and 2600 MHz, how do you move users onto the capacity layer withou…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **ran_optimization-016** (In Python, compute RSRP histograms and the 5th-percentile RSRP per PCI from a CSV of drive…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **ran_optimization-017** (Many ping-pong handovers happen along a road. Which parameters do you change, how, and how…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **ran_optimization-018** (Busy-hour downlink PRB utilization reaches 85 percent and users complain. Order your capac…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **ran_optimization-020** (Plan a 5G NSA overlay at 3.5 GHz on existing LTE sites in Atoll. What do you check before …). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **ran_optimization-021** (After enabling a new MIMO feature, user downlink throughput fell 30 percent in one region.…). Now: Duplexing (FDD vs. TDD), Lab: Build a Link Budget.
+- [ ] **ran_optimization-023** (Design coverage and capacity for a 40,000-seat stadium. Compare active DAS, passive DAS an…). Now: FDMA, TDMA, CDMA, Lab: Build a Link Budget.
+- [ ] **ran_optimization-024** (You refarm 5 MHz of 900 MHz GSM spectrum to LTE. What are the planning steps and the inter…). Now: Thermal Noise and SNR, Lab: Visualize Channel Sharing, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **rf_impairments-002** (How does LO phase noise affect OFDM?). Now: Antenna Arrays and Beamforming, Lab: Visualize Channel Sharing.
+- [ ] **rf_impairments-008** (How would you design an AGC loop for a burst receiver?). Now: Sources of Interference (partial).
+- [ ] **rf_impairments-009** (You see EVM degrade at high input level and a raised noise floor. How do you confirm ADC c…). Now: Sources of Interference (partial).
+- [ ] **rf_impairments-012** (A receiver has 1 percent gain mismatch and 1 degree phase mismatch between I and Q. Roughl…). Now: Antenna Arrays and Beamforming.
+- [ ] **rf_impairments-015** (What is transmitter LO leakage or carrier feedthrough, how does it appear on a spectrum an…). Now: AM Demodulation, Modulate and demodulate an AM signal.
+- [ ] **rf_impairments-017** (Outline the feedback receiver and training loop for DPD. What matters about the observatio…). Now: FM Demodulation.
+- [ ] **rf_impairments-020** (Design an AGC for a receiver that must handle a 90 dB input range with a 10-bit ADC. How d…). Now: Analog vs Digital Signals.
+- [ ] **rf_impairments-021** (A transmitter shows 3 percent EVM at low power regardless of back-off. What causes would y…). Now: Sources of Interference.
+- [ ] **rf_impairments-023** (How would you estimate and correct a frequency-dependent IQ imbalance in a wideband transm…). Now: Sources of Interference (partial).
+- [ ] **rf_impairments-024** (A strong out-of-band signal reduces your receiver sensitivity by 6 dB. What mechanisms are…). Now: Thermal Noise and SNR.
+- [ ] **rf_impairments-026** (You pick the LO and IF frequencies for a dual-conversion receiver. How do you check that m…). Now: Thermal Noise and SNR.
+- [ ] **rf_impairments-027** (A 14-bit ADC samples a 1 GHz IF and has 68 dB SNR from thermal and quantization noise. Wha…). Now: Thermal Noise and SNR, Lab: Calculate Max Data Rates, Compare AM and FM under noise.
+- [ ] **rf_impairments-028** (EVM gets worse as PA drive increases, though the output power is still below P1dB. Why, an…). Now: Sources of Interference (partial), Lab: Modulate and Demodulate an AM Signal, Compare AM and FM under noise.
+- [ ] **rf_impairments-029** (What is envelope tracking and how does it improve efficiency for LTE and NR uplink signals…). Now: AM — Concept and Math, Modulate and demodulate an AM signal.
+- [ ] **rf_impairments-030** (Design DPD for a 100 MHz NR carrier. What sample rate, observation bandwidth and basis do …). Now: Thermal Noise and SNR.
+- [ ] **rf_impairments-031** (Derive or estimate how integrated phase noise limits EVM for an OFDM signal. For 0.5 degre…). Now: Antenna Arrays and Beamforming.
+- [ ] **rf_impairments-032** (A transmitter shows a spur that moves as you change the baseband sample rate, not the carr…). Now: Sources of Interference (partial).
+- [ ] **rf_impairments-033** (A 5G base-station transmitter must hit -45 dBc ACLR and 3.5 percent EVM at 100 MHz. How do…). Now: Sources of Interference (partial).
+- [ ] **rf_impairments-035** (In a zero-IF receiver, every analog gain step causes a DC step and a phase jump that corru…). Now: Sources of Interference (partial).
+- [ ] **rf_impairments-037** (Your DPD coefficient update works in the lab but sometimes diverges in the field. What are…). Now: Sources of Interference (partial).
+- [ ] **rf_test-002** (Why must you calibrate a vector network analyzer before measuring S-parameters, and what d…). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-005** (Why do engineers often put a 6 dB attenuator at an instrument's input port when measuring …). Now: Sources of Interference (partial), Spectrum analyzer — window figures of merit & peak detection.
+- [ ] **rf_test-006** (A repeated gain measurement varies by 0.5 dB between runs on the bench. What simple things…). Now: Sources of Interference (partial), Spectrum analyzer — window figures of merit & peak detection.
+- [ ] **rf_test-007** (What is the difference between a CW signal generator and a vector signal generator, and wh…). Now: Sources of Interference (partial), Spectrum analyzer — window figures of merit & peak detection.
+- [ ] **rf_test-009** (In Python, how would you use PyVISA to query a spectrum analyzer for a marker peak level, …). Now: Sources of Interference (partial), Spectrum analyzer — window figures of merit & peak detection.
+- [ ] **rf_test-014** (Your transmitter shows 5 percent EVM on one analyzer but 2 percent on another. How do you …). Now: Real-Time Spectrum Analysis, Spectrum analyzer — window figures of merit & peak detection.
+- [ ] **rf_test-015** (In Python, outline an automated test that sweeps output power from -20 to +23 dBm in 1 dB …). Now: Sources of Interference (partial), Lab: Simulate Signal Propagation.
+- [ ] **rf_test-016** (How do you build a measurement uncertainty budget for an RF power measurement, and combine…). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-018** (You measure phase noise on a signal analyzer and the floor does not improve with averaging…). Now: Real-Time Spectrum Analysis, Spectrum analyzer — window figures of merit & peak detection.
+- [ ] **rf_test-019** (What is conformance testing for a cellular UE, and who defines the test cases?). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-021** (During bring-up, your transmitter output has a spur at an offset equal to the reference cl…). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-022** (What functions does a call box (radio communication tester) provide in RF validation?). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-023** (In the lab with a call box, UE downlink throughput is 20 percent below the theoretical val…). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-024** (In Python, how would you parse a 1 GB modem log to compute per-second block error rate and…). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-025** (What kinds of OTA chambers exist, and when would you choose an anechoic chamber over a rev…). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-026** (On a spectrum analyzer, a signal at 2f appears 40 dBc below the carrier. How do you tell w…). Now: Filter Types, Spectrum analyzer — window figures of merit & peak detection.
+- [ ] **rf_test-028** (How do you build a BLER versus SNR curve for a receiver in the lab, and what do you read f…). Now: Sources of Interference (partial), Lab: Calculate Max Data Rates, Compare AM and FM under noise.
+- [ ] **rf_test-029** (Design a Python test framework for RF validation across 50 devices on a production line. W…). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-030** (A transmit EVM test fails 1 percent of units, passing on a retest. How do you find the cau…). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-031** (How do you ensure absolute power accuracy across a multi-instrument test station, and how …). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-032** (What are the new challenges when testing a 5G NR FR2 device versus an LTE device?). Now: Sources of Interference (partial), Wireless channel emulator.
+- [ ] **rf_test-033** (You multiply a clean 100 MHz reference up to a 28 GHz LO. Derive how the reference phase n…). Now: Thermal Noise and SNR, Lab: Calculate Max Data Rates, Wireless channel emulator.
+- [ ] **rf_test-034** (You measure a strong signal with a spectrum analyzer and see intermodulation products that…). Now: Sources of Interference (partial), Spectrum analyzer — window figures of merit & peak detection.
+- [ ] **rf_test-035** (You need to demonstrate a BLER below 1 percent with 95 percent confidence in a test. How m…). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-037** (First silicon of a transceiver has no receive signal at all. Walk through your bring-up de…). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-038** (Your validation schedule slips and the release date does not move. How do you decide what …). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-039** (How would you structure nightly regression testing of modem firmware across bands, bandwid…). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rf_test-040** (You measured EIRP over a sphere using 15-degree steps in both theta and phi. How do you co…). Now: Sources of Interference (partial), Lab: Generate Spectrograms.
+- [ ] **rfic_design-001** (For a two-port amplifier, what do S11, S21, S12 and S22 each tell you, and why does S12 ma…). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-002** (Why do we match a transistor input to 50 ohms, and what does an L-match do on a Smith char…). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-004** (Why might you choose SiGe HBT or GaN instead of bulk CMOS for a particular RF block?). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-005** (What is the difference between a passive and an active mixer, and what is conversion gain?). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-006** (A new LNA prototype oscillates at some frequency outside its band. What simple stability c…). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-008** (A VCO has -110 dBc/Hz phase noise flat from 100 kHz to 1 MHz offset at 2.4 GHz. Estimate t…). Now: Sources of Interference (partial), Lab: Visualize EM Waves.
+- [ ] **rfic_design-009** (You design a 2.4 GHz LNA. How do inductive source degeneration and input matching trade no…). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-010** (Compare class A, AB, B and E power amplifiers for an LTE handset. Which would you choose f…). Now: Sources of Interference (partial), Modulate and demodulate an AM signal.
+- [ ] **rfic_design-011** (What is load-pull measurement, and what do the contours of constant output power and effic…). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-012** (Measured P1dB of your amplifier is 6 dB lower than simulation. List the first things you c…). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-013** (In an RFIC mixer, what causes LO leakage and self-mixing, and how are they mitigated?). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-014** (Design considerations for a 5 GHz LC VCO: how do you pick inductor Q, varactor, and the cr…). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-015** (A PA delivers 30 dBm output from a 3.5 V supply drawing 450 mA with 20 dB gain. Compute dr…). Now: Sources of Interference (partial), Lab: Calculate Max Data Rates.
+- [ ] **rfic_design-016** (Your on-chip spiral inductor measures a lower Q and lower self-resonance than the foundry …). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-017** (What layout practices improve isolation between an LNA and a VCO on the same die?). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-018** (Explain how a Doherty power amplifier raises back-off efficiency and why its bandwidth and…). Now: AM — Concept and Math, Lab: Modulate and Demodulate an AM Signal, Modulate and demodulate an AM signal.
+- [ ] **rfic_design-019** (A fractional-N PLL shows fractional spurs and an elevated in-band noise. What causes them …). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-020** (Two -30 dBm blockers create an IM3 product on your channel that must stay below -110 dBm a…). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-021** (Your VCO frequency pulls when the PA turns on in the same chip. What mechanism is this and…). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **rfic_design-022** (Why is designing a 28 GHz CMOS PA difficult, and what techniques do you use to reach 20 dB…). Now: Sources of Interference (partial), Lab: Simulate Signal Propagation.
+- [ ] **rfic_design-025** (Describe a time first silicon did not meet a spec, and how you worked with layout, test an…). Now: Sources of Interference (partial), Lab: Visualize Radiation Patterns.
+- [ ] **sampling-003** (A signal occupies 70 to 80 MHz. What is the lowest sampling rate that avoids aliasing, and…). Now: Reconstruction and DAC, Lab: Compare Analog and Digital Audio, Sampling & aliasing playground.
+- [ ] **sampling-005** (What does dither do and when would you add it?). Now: Reconstruction and DAC, Lab: Compare Analog and Digital Audio, Sampling & aliasing playground.
+- [ ] **sampling-006** (How many bits of effective resolution do you gain by oversampling by 4 and filtering, and …). Now: Reconstruction and DAC, Lab: Compare Analog and Digital Audio, Detect a signal in noise.
+- [ ] **sampling-007** (What is ENOB and how would you measure it for an ADC?). Now: Reconstruction and DAC, Lab: Compare Analog and Digital Audio, Sampling & aliasing playground.
+- [ ] **sampling-008** (Derive the SNR limit set by sampling-clock jitter for a sine input.). Now: Reconstruction and DAC, Lab: Compare Analog and Digital Audio, Detect a signal in noise.
+- [ ] **sampling-010** (Why do receivers use complex (I/Q) baseband sampling instead of real sampling?). Now: Reconstruction and DAC, Lab: Compare Analog and Digital Audio, Sampling & aliasing playground.
+- [ ] **sampling-018** (An ADC capture of a QAM signal shows spikes in the spectrum and a raised noise floor. Wher…). Now: Reconstruction and DAC, Lab: Compare Analog and Digital Audio, Sampling & aliasing playground.
+- [ ] **sampling-021** (An ADC has 70 dB SNR at low input frequency, and the clock has 150 fs RMS jitter. What tot…). Now: Reconstruction and DAC, Lab: Calculate Max Data Rates, Detect a signal in noise.
+- [ ] **sampling-022** (How are ENOB and SFDR related to SINAD and what does each tell you about a converter in a …). Now: Reconstruction and DAC, Lab: Compare Analog and Digital Audio.
+- [ ] **sampling-023** (Choose sigma-delta loop order and OSR for an audio ADC needing 100 dB SQNR in a 20 kHz ban…). Now: Reconstruction and DAC, Lab: Compare Analog and Digital Audio, Sampling & aliasing playground.
+- [ ] **sampling-025** (A 4-channel time-interleaved ADC at 4 Gsps has offset and gain mismatch. Where do the spur…). Now: Reconstruction and DAC, Lab: Compare Analog and Digital Audio.
+- [ ] **sampling-026** (Write a Python routine that computes SFDR and THD from a captured sine wave. What steps an…). Now: Aliasing — What Happens When You Under-sample, Lab: Hear and See Aliasing, Sampling & aliasing playground.
+- [ ] **sampling-027** (Choose sample rate, resolution and architecture for a receiver ADC covering 200 MHz of agg…). Now: Reconstruction and DAC, Lab: Calculate Max Data Rates, Sampling & aliasing playground.
+- [ ] **sampling-028** (Derive the output of a first-order sigma-delta modulator in terms of signal and quantizati…). Now: Reconstruction and DAC, Lab: Compare Analog and Digital Audio, Sampling & aliasing playground.
+- [ ] **sampling-029** (SNR of your 12-bit ADC is 62 dB at 100 MHz input but 71 dB at 10 MHz. How do you tell jitt…). Now: Reconstruction and DAC, Lab: Calculate Max Data Rates, Sampling & aliasing playground.
+- [ ] **sampling-030** (Compare direct RF sampling and IF sampling at 150 MHz for a receiver. What are the trade-o…). Now: Reconstruction and DAC, Lab: Compare Analog and Digital Audio, Sampling & aliasing playground.
+- [ ] **satcom_ntn-007** (Name key DVB-S2X additions compared with DVB-S2 and what each gains.). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **satcom_ntn-008** (In 3GPP NTN, how does the UE obtain uplink timing advance when round-trip delay is tens or…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **satcom_ntn-011** (A LEO user terminal cannot lock the downlink carrier even though the signal is strong. Wha…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **satcom_ntn-012** (In Python, compute slant range and one-way delay to a satellite at altitude h as seen at e…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **satcom_ntn-015** (What had to change in 5G NR for NTN, given that delays and Doppler are far above terrestri…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **satcom_ntn-017** (How can a high-throughput GEO satellite reuse the same frequency in neighboring beams, and…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **satcom_ntn-018** (A satellite TWTA is driven near saturation. How does that affect APSK waveforms, and how d…). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **satcom_ntn-019** (During rain fades your forward-link ACM drops frames and the throughput collapses despite …). Now: Thermal Noise and SNR, Lab: Build a Link Budget.
+- [ ] **satcom_ntn-020** (Differential delay across an NTN beam can be several milliseconds. Why does that threaten …). Now: OFDM — The Foundation of Modern Wireless, Lab: Visualize Channel Sharing.
+- [ ] **sdr-002** (What are the basic ideas of a GNU Radio flowgraph, and why do you add a throttle when ther…). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **sdr-003** (Your UHD receiver prints O or D characters and your recorded signal has gaps. What does it…). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **sdr-005** (Write, in outline, a custom GNU Radio Python block that outputs short-term energy. How do …). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **sdr-006** (Outline UHD Python or C++ code that records 10 seconds of IQ at 20 MSPS to a file. What do…). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **sdr-007** (The spectrum shows a spike at the center frequency and a weak mirror image of a tone. What…). Now: Frequency Resolution and Windowing, Project: Design a Wireless Link.
+- [ ] **sdr-008** (How do you get phase-coherent reception from several USRPs for a MIMO or direction finding…). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **sdr-009** (You stream 4 channels at 50 MSPS with 16-bit I and Q over 10 Gigabit Ethernet. Does the li…). Now: Putting It All Together — End-to-End Wireless System, Lab: Decode a WiFi Frame.
+- [ ] **sdr-011** (In a TDD prototype on USRPs your transmitted burst lands at the wrong time and the other s…). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **sdr-012** (You move a USRP prototype to an RFSoC platform. How do you partition the DSP and what chan…). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **short_range-002** (In single-sided two-way ranging, the initiator measures a round trip of 1000.0 microsecond…). Now: WiFi (802.11) — Architecture and Generations, Lab: Visualize EM Waves.
+- [ ] **short_range-003** (What is LC3 in Bluetooth LE Audio and why is it better than the older SBC codec?). Now: WiFi (802.11) — Architecture and Generations, Lab: Decode a WiFi Frame.
+- [ ] **short_range-004** (Explain the difference between connected isochronous streams and broadcast isochronous str…). Now: WiFi (802.11) — Architecture and Generations, Lab: Decode a WiFi Frame.
+- [ ] **short_range-008** (With single-sided two-way ranging and a 1 ms reply delay, two devices have clocks 20 ppm a…). Now: WiFi (802.11) — Architecture and Generations, Lab: Decode a WiFi Frame.
+- [ ] **short_range-009** (What is the scrambled timestamp sequence in 802.15.4z and what attack does it address?). Now: WiFi (802.11) — Architecture and Generations, Lab: Decode a WiFi Frame, Decode a WiFi (802.11) frame.
+- [ ] **short_range-010** (In Bluetooth channel sounding, phase-based ranging compares phase measured at different to…). Now: ASK, FSK, PSK — Keying a Carrier, Lab: Visualize Channel Sharing, Wireless channel emulator.
+- [ ] **short_range-011** (Design the isochronous settings for an LE Audio gaming headset with about 30 ms end-to-end…). Now: WiFi (802.11) — Architecture and Generations, Lab: Decode a WiFi Frame.
+- [ ] **short_range-013** (Write C code to compute time of flight from the six timestamps of double-sided two-way ran…). Now: WiFi (802.11) — Architecture and Generations, Lab: Decode a WiFi Frame.
+- [ ] **short_range-014** (A BLE file transfer achieves only 20 kbps although the link is clean. What parameters and …). Now: WiFi (802.11) — Architecture and Generations, Decode a WiFi (802.11) frame.
+- [ ] **short_range-015** (Compare RSSI, Bluetooth channel sounding and UWB for a digital car key that must resist re…). Now: WiFi (802.11) — Architecture and Generations, Lab: Decode a WiFi Frame.
+- [ ] **short_range-016** (How do you handle multipath in multi-tone phase-based ranging, and what limits accuracy?). Now: WiFi (802.11) — Architecture and Generations, Wireless channel emulator.
+- [ ] **short_range-017** (Design an Auracast system for an airport lounge with eight different audio streams. What d…). Now: WiFi (802.11) — Architecture and Generations, Lab: Decode a WiFi Frame.
+- [ ] **short_range-018** (A UWB tag ranging to a fixed anchor shows distance jumps of about 1 m when someone walks p…). Now: WiFi (802.11) — Architecture and Generations, Lab: Decode a WiFi Frame.
+- [ ] **short_range-020** (A phone shares 2.4 GHz between Wi-Fi, LE Audio, Thread and UWB-assist radios. How would yo…). Now: WiFi (802.11) — Architecture and Generations, Lab: Decode a WiFi Frame.
+- [ ] **spectral-020** (A power amplifier's ACLR is 38 dBc before and 50 dBc after DPD, as measured from the obser…). Now: Power Spectral Density, Lab: Generate Spectrograms.
+- [ ] **sync-004** (How does an LTE UE find a cell?). Now: none.
+- [ ] **sync-005** (What is in an NR SS/PBCH block and how is beam sweeping done?). Now: none.
+- [ ] **sync-012** (Why can a Costas loop recover BPSK carrier phase without knowing the data, and what ambigu…). Now: none.
+- [ ] **sync-015** (In 802.11a/g at 20 MHz, the short training symbols repeat every 16 samples and the long tr…). Now: Lab: Visualize Channel Sharing, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **sync-016** (A 28 GHz UE uses 120 kHz spacing and a 10 ppm crystal. What residual CFO in ppm do you nee…). Now: none.
+- [ ] **sync-023** (Two repeated 64-sample halves at 20 MHz are used for CFO. At 10 dB SNR the phase-differenc…). Now: Lab: Calculate Max Data Rates.
+- [ ] **system_design-004** (Outline the acquisition and tracking stages of a GPS receiver.). Now: Applications — Radar, Sonar and Communications, Project: Design a Wireless Link.
+- [ ] **system_design-007** (How would you partition an LTE/NR protocol stack across DSP, CPU and accelerators?). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **system_design-009** (What is the O-RAN split 7.2x and what are its trade-offs?). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **system_design-010** (Design a visible light communication link using an LED and photodiode.). Now: The Electromagnetic Spectrum, Project: Design a Wireless Link.
+- [ ] **system_design-011** (Walk through a superheterodyne versus a direct-conversion receiver front end. Which impair…). Now: AM Demodulation, Project: Design a Wireless Link.
+- [ ] **system_design-013** (Compare a fixed-function accelerator, a DSP or vector core, and a CPU in a modem for energ…). Now: Why Process Signals Digitally?, Project: Design a Wireless Link.
+- [ ] **system_design-017** (You are building an SDR with an RF front end, an FPGA and a host PC over USB 3 or Ethernet…). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **system_design-018** (A receiver needs 1 percent EVM floor at 64-QAM. Roughly how is that split across phase noi…). Now: Sources of Interference, Project: Design a Wireless Link, Compare AM and FM under noise.
+- [ ] **system_design-020** (An LDPC decoder in your modem meets timing in the FPGA but the throughput on the board is …). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **system_design-021** (Design the front end and baseband of a dual-frequency L1/L5 GNSS receiver. What are the ma…). Now: Applications — Radar, Sonar and Communications, Project: Design a Wireless Link.
+- [ ] **system_design-025** (Describe the architecture of a satellite modem that must track a LEO satellite pass with D…). Now: Applications — Radar, Sonar and Communications, Project: Design a Wireless Link.
+- [ ] **system_design-026** (Customer says the radio must support a 25 dB dynamic range of input power and an ACLR of -…). Now: Putting It All Together — End-to-End Wireless System, Lab: Read a Spectrum Analyzer's Windows.
+- [ ] **system_design-027** (A 20 MHz LTE receiver samples at 30.72 Msps with 12-bit I and Q. How many Mbit/s of raw da…). Now: Putting It All Together — End-to-End Wireless System, Lab: Visualize Channel Sharing, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **system_design-028** (Your decoder accelerator uses DMA and interrupts to talk to the CPU, and latency is a prob…). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **system_design-029** (Design a complete 5G NR UE receiver for a 100 MHz carrier at FR1, from antenna to transpor…). Now: DSP in Communications, Project: Design a Wireless Link.
+- [ ] **system_design-030** (You must set the ADC resolution and sampling rate for a 4G/5G multi-band receiver supporti…). Now: Analog vs Digital Signals, Lab: Calculate Max Data Rates, Compare AM and FM under noise.
+- [ ] **system_design-033** (Your GNSS receiver must keep tracking with a jammer 40 dB above the signal. List system-le…). Now: DSP Applications Overview, Project: Design a Wireless Link.
+- [ ] **system_design-034** (Decide how to split a software-defined NR PHY between general-purpose CPU with SIMD and a …). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **system_design-036** (Estimate the compute load, in GOPS, of a 20 MHz 4x4 MIMO LTE receiver doing FFT, channel e…). Now: DSP in Communications, Lab: Visualize Channel Sharing, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **system_design-037** (Design the data flow and memory architecture for a modem handling HARQ for 16 processes in…). Now: DSP on Embedded Systems, Project: Design a Wireless Link.
+- [ ] **system_design-038** (Design a multi-channel coherent SDR for direction finding with eight receive channels. How…). Now: DSP in Communications, Project: Design a Wireless Link.
+- [ ] **system_design-041** (Product management asks you to add a new frequency band to an existing modem platform in s…). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **system_design-042** (Compare a transparent bent-pipe payload with a regenerative on-board-processing payload fo…). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **system_design-043** (For an O-RAN deployment with 7.2x split, estimate the fronthaul bandwidth for a 100 MHz, 4…). Now: DSP in Communications, Lab: Visualize Channel Sharing.
+- [ ] **system_design-045** (After a silicon bring-up, your modem shows a 1.5 dB loss in peak throughput SNR compared t…). Now: Putting It All Together — End-to-End Wireless System, Compare AM and FM under noise.
+- [ ] **system_design-046** (In an O-RAN 7.2x split, what is the difference between a Category A and a Category B radio…). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **system_design-050** (Design the timing and synchronization architecture for an O-RAN fronthaul with a centraliz…). Now: Putting It All Together — End-to-End Wireless System, Project: Design a Wireless Link.
+- [ ] **wlan-004** (What are the main PHY features of Wi-Fi 7?). Now: Bluetooth, Zigbee, LoRa, Lab: Decode a WiFi Frame, Decode a WiFi (802.11) frame.
+- [ ] **wlan-013** (How does downlink MU-MIMO work in Wi-Fi, and what is its overhead?). Now: Bluetooth, Zigbee, LoRa, Lab: Decode a WiFi Frame.
+- [ ] **wlan-015** (Design a rate adaptation algorithm for a Wi-Fi station. What inputs and trade-offs do you …). Now: Bluetooth, Zigbee, LoRa, Project: Design a Wireless Link.
+- [ ] **wlan-017** (What is multi-link operation in Wi-Fi 7 and what is the difference between STR and EMLSR c…). Now: Bluetooth, Zigbee, LoRa, Lab: Decode a WiFi Frame.
+- [ ] **wlan-019** (What is preamble puncturing in 802.11be and why is it useful?). Now: Bluetooth, Zigbee, LoRa, Lab: Visualize Channel Sharing, Decode a WiFi (802.11) frame.
+- [ ] **wlan-022** (Write C code for a small rate selector that tracks success per MCS with exponential averag…). Now: Bluetooth, Zigbee, LoRa, Lab: Decode a WiFi Frame, Decode a WiFi (802.11) frame.
+- [ ] **wlan-028** (You must reach low latency for cloud gaming over Wi-Fi 7. How would you use MLO, TID-to-li…). Now: Bluetooth, Zigbee, LoRa, Lab: Decode a WiFi Frame.
+- [ ] **wlan-029** (MU-MIMO gain disappears for walking users. Why, and how would you adapt the AP?). Now: Duplexing (FDD vs. TDD), Lab: Visualize Channel Sharing, Multiple-access sandbox — FDMA, TDMA, CDMA, OFDMA.
+- [ ] **wlan-030** (Trigger-based uplink OFDMA packets from some clients fail at the AP, but the same clients …). Now: Bluetooth, Zigbee, LoRa, Lab: Decode a WiFi Frame.
+- [ ] **wlan-031** (How does 6 GHz operation differ from 5 GHz in the US for Wi-Fi 6E and 7, and what coexiste…). Now: Bluetooth, Zigbee, LoRa, Lab: Visualize EM Waves.
+- [ ] **z_transform-018** (Derive the stability conditions for the second-order polynomial 1 + a1 z^-1 + a2 z^-2 and …). Now: Region of Convergence, Lab: Pole-Zero Diagrams, Pole-zero / z-plane explorer — DSP 101.

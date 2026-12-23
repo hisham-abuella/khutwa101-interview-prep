@@ -1,0 +1,2074 @@
+{
+ "note": "Corrections to questions that come from khutwa101.com, from a model review checked by a second model (December 2026). tools/apply_overrides.py writes them into the app and data/questions.json; the sync runs it after copying. Take them into the site too (TODO-website.md), then they can be removed here.",
+ "questions": {
+  "antennas-001": {
+   "a": [
+    "AF = sum_{n=0}^{N-1} e^{jn psi} with psi = kd cos theta + beta (theta from the array axis; sin theta if measured from broadside)",
+    "closed form |AF| = |sin(N psi/2) / sin(psi/2)|, peak N at psi = 0",
+    "steer the main lobe to theta0 with beta = -kd cos theta0",
+    "d <= lambda/2 avoids grating lobes over the scan range (strictly less than lambda/2 if scanning all the way to endfire)",
+    "field adds as N, so array gain is about N (10 log N dB) over one element"
+   ]
+  },
+  "antennas-002": {
+   "a": [
+    "Element spacing larger than lambda/2 plus steering produces aliased main lobes: the array samples the aperture in space, so other directions also add in phase",
+    "keep d < lambda/(1+|sin theta_max|), which is lambda/2 for scanning to endfire",
+    "if the spacing cannot shrink: limit the scan range, use irregular (aperiodic or overlapped) subarray or element layouts, or rely on the element pattern to suppress the lobe"
+   ]
+  },
+  "antennas-003": {
+   "a": [
+    "Analog: one RF chain with a phase shifter per element, low cost and power, but one beam (one stream) at a time and the same weights across the whole band",
+    "digital: a full RF chain with ADC/DAC per element, per-subcarrier weights, many simultaneous beams and full spatial multiplexing, at the highest power and cost",
+    "hybrid: a few RF chains each driving an analog subarray or the full array, so the number of streams is limited by the number of RF chains; used at mmWave",
+    "trade-off is flexibility and multiplexing gain against power, cost and data-converter bandwidth"
+   ]
+  },
+  "antennas-004": {
+   "q": "A 64-element half-wavelength linear array uses 4-bit phase shifters. Estimate the phase step and RMS phase error, the gain loss and the sidelobe level they cause, and roughly how large the beam-pointing error is compared with the beamwidth.",
+   "ar": "مصفوفة خطية من أربعة وستين عنصرًا بتباعد نصف طول موجة تستخدم phase shifters بأربع بتات. قدّر خطوة الطور وخطأ الطور RMS، وفقد الكسب ومستوى الفصوص الجانبية الناتجين عنهما، وما مقدار خطأ توجيه الحزمة تقريبًا مقارنةً بعرض الحزمة.",
+   "eg": "linear array من أربعة وستين عنصر بتباعد نص طول موجة بتستخدم phase shifters بـ أربع bits. قدّر الـ phase step والـ RMS phase error، والـ gain loss ومستوى الـ sidelobes اللي بيعملوهم، وخطأ توجيه الـ beam تقريبًا قد إيه مقارنةً بالـ beamwidth.",
+   "a": [
+    "Quantization step 360/16 = 22.5 degrees; error uniform within +/- half a step, RMS = step/sqrt(12), about 6.5 degrees (0.113 rad)",
+    "gain loss is about sigma^2 in rad^2, about 0.056 dB, so negligible",
+    "sidelobes: periodic quantization lobes at roughly -6 dB per bit, about -24 dB; if the errors are randomized the average level is sigma^2/N, about -37 dB below the main beam for N = 64",
+    "pointing error is a small fraction of a beamwidth and shrinks as the array grows, of the order of 1 percent of the 1.6 degree beamwidth here; the beam can be steered in steps much finer than the phase step",
+    "randomize the rounding (phase dither between elements) to break up the periodic lobes"
+   ]
+  },
+  "antennas-005": {
+   "q": "A 64-element phased array radiates 10 dBm of conducted power from each element, combined coherently. What EIRP can it reach, in terms of the element gain, and how does EIRP scale with the number of elements?",
+   "ar": "مصفوفة phased array من أربعة وستين عنصرًا يُشع كل عنصر فيها عشرة dBm من القدرة الموصَّلة conducted power، وتُجمع الإشارات بشكل متماسك. ما EIRP الذي يمكنها بلوغه بدلالة كسب العنصر element gain، وكيف يتغير EIRP مع عدد العناصر؟",
+   "eg": "phased array من أربعة وستين عنصر، كل عنصر بيطلّع عشرة dBm من الـ conducted power، والإشارات بتتجمع coherently. إيه الـ EIRP اللي ممكن توصله بدلالة الـ element gain، والـ EIRP بيتغير إزاي مع عدد العناصر؟"
+  },
+  "antennas-008": {
+   "q": "What is the gain, radiation pattern and input impedance of a half-wave dipole, and how long is one at 2.4 GHz?",
+   "ar": "ما كسب ونمط إشعاع ومعاوقة دخل ثنائي القطب بنصف الطول half-wave dipole، وكم طوله عند اثنين فاصلة أربعة gigahertz؟",
+   "eg": "إيه الـ gain والـ radiation pattern والـ input impedance بتوع half-wave dipole، وطوله كام عند اتنين فاصلة أربعة gigahertz؟"
+  },
+  "antennas-012": {
+   "q": "For a uniform linear array of N elements at half-wavelength spacing, give the approximate half-power beamwidth at broadside (evaluate it for N = 16) and how the beamwidth and gain change when steering to 60 degrees from broadside.",
+   "ar": "لمصفوفة خطية منتظمة من N عنصرًا بتباعد نصف طول موجة، أعطِ عرض الحزمة عند نصف القدرة التقريبي في الاتجاه المتعامد broadside (واحسبه عندما N تساوي ستة عشر)، وكيف يتغير عرض الحزمة والكسب عند التوجيه إلى ستين درجة عن الـ broadside.",
+   "eg": "لـ uniform linear array من N عنصر بتباعد نص طول موجة، هات الـ half-power beamwidth التقريبي في اتجاه الـ broadside (واحسبه لما N تبقى ستاشر)، وإزاي الـ beamwidth والـ gain بيتغيّروا لما توجّه الـ beam لستين درجة عن الـ broadside.",
+   "a": [
+    "HPBW is about 0.886 lambda/(N d cos theta0) in radians, about 102/N degrees at half-wavelength spacing broadside",
+    "for 16 elements broadside it is about 6.4 degrees",
+    "beam broadens by 1/cos(theta0) when steered, so about double at 60 degrees (the approximation fails near endfire)",
+    "for a planar array, or with real elements, the gain also drops by about cos theta0 (3 dB at 60 degrees) because the projected aperture shrinks; an ideal linear array of isotropic elements at lambda/2 keeps directivity about N"
+   ]
+  },
+  "antennas-013": {
+   "q": "For a 28 GHz phased array that must keep quantization lobes at least 30 dB below the main beam, how many phase-shifter bits do you need, and what is the effect of phase quantization on sidelobes and gain?",
+   "ar": "لمصفوفة phased array بتردد ثمانية وعشرين gigahertz يجب أن تبقى فيها فصوص التكميم أدنى من الحزمة الرئيسية بما لا يقل عن ثلاثين ديسيبل، كم بتًا من مغيّر الطور phase shifter تحتاج، وما أثر تكميم الطور على الفصوص الجانبية والكسب؟",
+   "eg": "لـ phased array بتردد تمانية وعشرين gigahertz لازم الـ quantization lobes فيها تبقى أقل من الـ main beam بتلاتين ديسيبل على الأقل، كام بت من الـ phase shifter محتاج، وإيه تأثير الـ phase quantization على الـ sidelobes والـ gain؟",
+   "a": [
+    "a b-bit shifter has steps of 360/2^b degrees; 5 bits gives 11.25 degrees",
+    "phase error is roughly uniform within plus or minus half a step",
+    "periodic quantization error creates quantization lobes whose peak is about minus 6 dB per bit, so 5 bits (about minus 30 dB) meets the target and 4 bits (about minus 24 dB) does not",
+    "random phase offsets across elements break the periodicity and spread the error into raised average sidelobes",
+    "gain loss is about pi^2/(3 x 4^b): about 0.2 dB for 3 bits, negligible for 5 to 6 bits",
+    "amplitude errors and calibration often matter more than the bit count beyond 5 or 6 bits"
+   ]
+  },
+  "antennas-020": {
+   "q": "Design the beam sweeping for a 8 x 8 (64-element) 28 GHz panel with half-wavelength spacing to cover a 120 degree azimuth sector. How many azimuth beams do you need, and how much should neighbouring beams overlap?",
+   "ar": "صمّم مسح الحزم beam sweeping للوحة من ثمانية في ثمانية (أربعة وستين عنصرًا) عند ثمانية وعشرين gigahertz بتباعد نصف طول موجة لتغطية قطاع azimuth من مئة وعشرين درجة. كم حزمة azimuth تحتاج، وما مقدار التداخل الواجب بين الحزم المتجاورة؟",
+   "eg": "صمّم beam sweeping للوحة تمانية في تمانية (أربعة وستين عنصر) عند تمانية وعشرين gigahertz بتباعد نص طول موجة علشان تغطي azimuth sector مية وعشرين درجة. محتاج كام azimuth beam، والـ overlap بين الـ beams اللي جنب بعض يبقى قد إيه؟"
+  },
+  "antennas-021": {
+   "a": [
+    "element failures or amplitude and phase errors, found by element-by-element tests",
+    "part of the array in antiphase (a 180 degree polarity, cable or sign error) gives a difference-like pattern with a split main lobe",
+    "mutual coupling and active impedance variation with scan",
+    "phase-shifter nonlinearity or wrong calibration table",
+    "reflections or alignment errors in the chamber, or a probe closer than the far-field distance 2D^2/lambda",
+    "compare against simulation with embedded element patterns, and toggle elements to localize"
+   ]
+  },
+  "antennas-022": {
+   "type": "concept"
+  },
+  "audio_speech-014": {
+   "a": [
+    "split the signal into frames of length N with hop N/2, multiply by a Hann window",
+    "apply an FFT of each frame, and keep the magnitude for processing and the phase for reconstruction",
+    "inverse FFT each frame and overlap-add at the hop positions",
+    "periodic Hann with 50 percent overlap satisfies the constant overlap-add (COLA) condition, so the shifted windows sum to a constant (1)",
+    "if a window is also applied at synthesis, the product of the analysis and synthesis windows must satisfy COLA (for example a sqrt-Hann pair), or the output must be divided by the summed window product",
+    "cost is O(N log N) per frame; take care at the edges by padding"
+   ]
+  },
+  "automotive_comms-010": {
+   "q": "20 CAN frames with 8 data bytes and 11-bit standard identifiers are sent every 10 ms on a 500 kbit/s bus. Estimate bus load and worst case with stuffing.",
+   "ar": "يُرسَل عشرون إطار CAN بثمانية بايتات بيانات ومعرّفات قياسية من أحد عشر بتًا كل عشرة ميلي ثوانٍ على ناقل بخمسمئة kilobits في الثانية. قدّر حمل الناقل وأسوأ حالة مع bit stuffing.",
+   "eg": "بيتبعت عشرين frame CAN بتمن بايتات داتا وstandard identifier حداشر bit كل عشر ميلي ثانية على bus بخمسميت kilobits في التانية. قدّر حمل الـ bus وأسوأ حالة مع الـ stuffing."
+  },
+  "automotive_comms-016": {
+   "q": "In C, write a bitwise CRC-8 SAE J1850 (polynomial 0x1D, init 0xFF, final XOR 0xFF) as defined in the AUTOSAR CRC library. In an end-to-end protected message, why add a counter and a data ID as well as the CRC?",
+   "ar": "بلغة C، اكتب CRC-8 SAE J1850 على مستوى البتات، كثيرة الحدود hex واحد D، والقيمة الابتدائية hex F F، وXOR النهائي hex F F، كما هو معرّف في مكتبة CRC في AUTOSAR. في رسالة محمية end-to-end، لماذا تضيف عدادًا ومعرّف بيانات data ID إلى جانب الـ CRC؟",
+   "eg": "بـ C، اكتب CRC-8 SAE J1850 على مستوى الـ bits، بـ polynomial هيكس واحد D، وقيمة ابتدائية هيكس F F، وXOR نهائي هيكس F F، زي ما هو متعرّف في مكتبة الـ CRC في AUTOSAR. في رسالة متأمّنة end-to-end، ليه بتضيف counter وdata ID جنب الـ CRC؟"
+  },
+  "behavioral-018": {
+   "q": "As a junior engineer you notice a test result that looks wrong but everyone else accepts it. What do you do, and what outcome do you aim for? Use a real example if you have one.",
+   "ar": "بصفتك مهندسًا مبتدئًا لاحظتَ نتيجة اختبار تبدو خاطئة، لكن الجميع يقبلونها. ماذا تفعل، وما النتيجة التي تسعى إليها؟ استخدم مثالًا حقيقيًا إن كان لديك.",
+   "eg": "كمهندس junior لاحظت نتيجة test شكلها غلط، بس كل الناس قابلاها. هتعمل إيه، وإيه النتيجة اللي بتسعى لها؟ استخدم مثال حقيقي لو عندك."
+  },
+  "behavioral-041": {
+   "a": [
+    "states that export-controlled data needs access control by authorised-person status under the export rules (for example US-person status or a licence), need-to-know and approved systems",
+    "states that classified information additionally needs a personnel security clearance, need-to-know and accredited facilities and systems",
+    "works with the security officer and export compliance for training and audits",
+    "has clear marking and storage procedures, also for logs, slides and email",
+    "sets up processes for onboarding, travel and open-source contributions",
+    "creates a culture where people report mistakes quickly"
+   ]
+  },
+  "biomed_sensor-003": {
+   "q": "Write Python code or clear pseudocode (NumPy/SciPy allowed) for a Pan-Tompkins style R-peak detector for ECG sampled at 250 Hz. Show each processing stage in order, with its window lengths in samples, and say which edge cases you handle.",
+   "ar": "اكتب بلغة Python شيفرة أو pseudocode واضحًا (يُسمح باستخدام NumPy/SciPy) لكاشف قمم R على طريقة Pan-Tompkins لإشارة ECG مأخوذة العينات عند مئتين وخمسين hertz. اعرض كل مرحلة معالجة بالترتيب مع أطوال نوافذها بعدد العينات، واذكر الحالات الحدّية التي تعالجها.",
+   "eg": "اكتب كود Python أو pseudocode واضح (مسموح بـ NumPy/SciPy) لـ R-peak detector على طريقة Pan-Tompkins لإشارة ECG متسجلة عند ميتين وخمسين hertz. وضّح كل مرحلة processing بالترتيب وطول الـ window بتاعها بعدد الـ samples، وقول إيه الـ edge cases اللي بتتعامل معاها.",
+   "a": [
+    "band-pass filter around 5 to 15 Hz to emphasize QRS energy",
+    "differentiate to get slope, then square for positive and emphasize large slopes",
+    "moving-window integration of about 150 ms, which is about 38 samples at 250 Hz",
+    "adaptive thresholds with a refractory period of about 200 ms (50 samples) to avoid double counts",
+    "map back to raw-signal peaks and compute RR intervals; edge cases are noise bursts and missed beats"
+   ]
+  },
+  "capacity-002": {
+   "a": [
+    "Start from R <= C = B log2(1 + SNR) with SNR = (Eb/N0)(R/B)",
+    "with spectral efficiency eta = R/B this gives Eb/N0 >= (2^eta - 1) / eta",
+    "the bound falls as eta falls; as eta goes to zero (unlimited bandwidth, the power-limited regime) it tends to ln 2 = 0.693",
+    "that is -1.59 dB, the ultimate Shannon limit; any finite spectral efficiency needs more."
+   ]
+  },
+  "capacity-005": {
+   "a": [
+    "Slow fading means the channel is fixed over a codeword, so the supportable rate log2(1 + |h|^2 snr) is random",
+    "without CSI at the transmitter no positive rate can be guaranteed; for Rayleigh fading the strict Shannon capacity is zero",
+    "epsilon-outage capacity is the largest rate R with P(log2(1 + |h|^2 snr) < R) <= epsilon, i.e. the rate supported with probability 1 - epsilon",
+    "for Rayleigh fading at small epsilon it is about log2(1 + epsilon x snr), far below the AWGN value, which is why diversity matters",
+    "ergodic capacity assumes coding across many fades, so it applies only to fast fading or deep interleaving."
+   ]
+  },
+  "capacity-009": {
+   "level": "L2"
+  },
+  "capacity-010": {
+   "a": [
+    "channel inversion sets transmit power proportional to 1/|h|^2 so the received SNR is constant",
+    "zero-outage capacity is log2(1 + snr / E[1/|h|^2]), with snr the average SNR",
+    "for Rayleigh fading E[1/|h|^2] is infinite, so the zero-outage capacity is zero",
+    "truncated inversion only transmits when |h|^2 exceeds a cutoff gamma0, giving P(|h|^2 > gamma0) x log2(1 + snr / E0), where E0 is the integral of p(g)/g over g > gamma0 (the expectation of 1/|h|^2 taken over the on-states only, not the conditional mean; for Rayleigh fading E0 = E1(gamma0))",
+    "the cutoff is optimized; inversion gives a constant rate for delay-sensitive traffic but uses power worse than water-filling"
+   ]
+  },
+  "capacity-011": {
+   "q": "A Rayleigh fading link has average SNR of 10 dB and the receiver knows the channel. Is the ergodic capacity above or below the AWGN value, and by roughly how much? (You may use the exponential integral value E1(0.1) ≈ 1.82.)",
+   "ar": "وصلة خفوت Rayleigh متوسط SNR فيها عشرة ديسيبل والمستقبل يعرف القناة. هل السعة الإرغودية فوق قيمة AWGN أم تحتها، وبكم تقريباً؟ (يمكنك استخدام قيمة التكامل الأسي exponential integral: قيمة E1 عند صفر فاصلة واحد تساوي تقريبًا واحد فاصلة ثمانية اثنين.)",
+   "eg": "لينك Rayleigh fading متوسط الـ SNR فيه عشرة ديسيبل والمستقبل عارف القناة. الـ ergodic capacity فوق قيمة AWGN ولا تحتها، وبكام تقريباً؟ (ممكن تستخدم قيمة الـ exponential integral: الـ E1 عند صفر فاصلة واحد تقريبًا واحد فاصلة تمانية اتنين.)",
+   "a": [
+    "AWGN capacity at 10 dB is log2(11), about 3.46 bits per second per Hz",
+    "ergodic capacity is E[log2(1 + snr |h|^2)]; log is concave, so by Jensen it is lower than the AWGN value",
+    "the closed form is e^(1/snr) E1(1/snr) / ln 2, which gives about 2.9 at 10 dB",
+    "the loss is about 0.55 bits per second per Hz, and shrinks at low SNR",
+    "this assumes CSI at the receiver only, and at high SNR the loss tends to about 2.5 dB, from the Euler constant term"
+   ]
+  },
+  "capacity-013": {
+   "q": "Write Python (NumPy) code that estimates, by Monte Carlo simulation, the ergodic capacity and the 10 percent outage capacity of an Nr x Nt i.i.d. Rayleigh channel at a given average SNR, with equal power allocation and no channel knowledge at the transmitter. Explain each step and how you would check the result.",
+   "ar": "اكتب شيفرة Python (NumPy) تقدّر، بمحاكاة Monte Carlo، السعة الإرغودية وسعة الانقطاع عند عشرة بالمئة لقناة Rayleigh مستقلة ومتماثلة التوزيع بأبعاد Nr في Nt عند SNR متوسط معطى، مع توزيع قدرة متساوٍ ودون معرفة بالقناة عند المرسل. اشرح كل خطوة وكيف تتحقق من النتيجة.",
+   "eg": "اكتب كود Python (NumPy) يقدّر بـ Monte Carlo simulation الـ ergodic capacity والـ outage capacity عند عشرة في المية لقناة Rayleigh i.i.d. بأبعاد Nr في Nt عند average SNR معيّن، مع توزيع قدرة متساوي ومن غير channel knowledge عند المرسل. اشرح كل خطوة وإزاي هتتأكد من النتيجة."
+  },
+  "chest_eq-003": {
+   "q": "Derive the maximum pilot spacing in frequency (in subcarriers) and in time (in OFDM symbols) for a channel with maximum delay tau_max and maximum Doppler fd, given subcarrier spacing Δf and symbol duration Tsym. What is the trade-off?",
+   "ar": "اشتق أقصى تباعد للـ pilots في التردد (بعدد الحوامل الفرعية) وفي الزمن (بعدد رموز OFDM) لقناة بأقصى تأخير tau_max وأقصى Doppler قدره fd، علمًا بأن تباعد الحوامل الفرعية Δf ومدة الرمز Tsym. ما المفاضلة؟",
+   "eg": "اشتق أقصى مسافة بين الـ pilots في التردد (بعدد الـ subcarriers) وفي الزمن (بعدد الـ OFDM symbols) لقناة أقصى delay فيها tau_max وأقصى Doppler فيها fd، لو الـ subcarrier spacing هو Δf ومدة الـ symbol هي Tsym. إيه الـ trade-off؟"
+  },
+  "chest_eq-006": {
+   "a": [
+    "Front-loaded for low latency (early channel estimate, decoding can start before the slot ends)",
+    "additional positions (up to 3 for single-symbol DMRS) for high Doppler",
+    "type 1 (comb-2, denser in frequency) and type 2 (more ports, sparser) patterns, single- or double-symbol",
+    "ports separated by FDM across CDM groups and by orthogonal cover codes in frequency and time inside a group",
+    "precoded with data so the UE sees the effective channel."
+   ]
+  },
+  "chest_eq-007": {
+   "a": [
+    "Use null (unused) subcarriers, or differences between adjacent pilot estimates, or the residual between received pilots and the filtered channel estimate",
+    "average over many resource elements and symbols to reduce the variance of the estimate, per antenna or per resource block if interference is coloured",
+    "watch the biases: the difference method overestimates when the channel changes between the pilots (visible at high SNR), the residual method underestimates because the channel estimate absorbs part of the noise, and decision-directed estimates underestimate at low SNR because of wrong decisions, so apply a correction factor",
+    "the estimate should include interference and channel-estimation error, not only thermal noise",
+    "it matters because wrong LLR scaling degrades soft decoding (turbo, sum-product LDPC, combining across antennas and retransmissions) and MMSE weights."
+   ]
+  },
+  "chest_eq-019": {
+   "q": "At 28 GHz and 30 km/h, estimate the maximum Doppler shift and the coherence time (use Tc of about 0.423 / f_D). How many 120 kHz-spacing slots fit in a coherence time?",
+   "ar": "عند ثمانية وعشرين gigahertz وثلاثين kilometers في الساعة، قدّر أقصى إزاحة Doppler وزمن التماسك (استخدم Tc يساوي تقريبًا صفر فاصلة أربعمئة وثلاثة وعشرين مقسومًا على f_D). كم slot بتباعد مئة وعشرين kilohertz يتسع في زمن تماسك واحد؟",
+   "eg": "عند تمانية وعشرين gigahertz وتلاتين kilometers في الساعة، قدّر أقصى Doppler shift والـ coherence time (استخدم Tc تقريبًا صفر فاصلة أربعمية تلاتة وعشرين على f_D). كام slot بتباعد مية وعشرين kilohertz بتتحط في coherence time واحد؟"
+  },
+  "chest_eq-022": {
+   "q": "For a flat Rayleigh channel of unit variance, with one unit-energy pilot and noise variance sigma squared, compare the LS and MMSE MSE. What are the two numbers at an SNR of 0 dB?",
+   "ar": "لقناة Rayleigh مسطحة بتباين واحد، مع pilot واحد بطاقة وحدة وتباين ضجيج سيغما تربيع، قارن بين متوسط مربع الخطأ للمربعات الصغرى وMMSE. ما الرقمان عند نسبة إشارة إلى ضجيج صفر ديسيبل؟",
+   "eg": "لقناة Rayleigh flat بتباين واحد، مع pilot واحد بطاقة وحدة وتباين noise سيجما تربيع، قارن بين الـ MSE بتاع least squares والـ MMSE. الرقمين كام عند SNR صفر ديسيبل؟"
+  },
+  "chest_eq-031": {
+   "a": [
+    "1638 pilots, so interpolation matrix is 3276 x 1638 complex",
+    "that is about 5.4 million complex multiply-accumulates per symbol per link",
+    "multiply by antennas and layers (for example 16 links), so about 86 million per symbol",
+    "computing the matrix needs a 1638 x 1638 inversion, of order Np^3 or about 4.4e9 operations, each time the delay profile or SNR changes, so reuse the matrices as long as the profile is unchanged",
+    "reduce with low-rank approximation (SVD or DFT basis of 20 to 40 taps) so cost drops to roughly an FFT"
+   ]
+  },
+  "chest_eq-033": {
+   "a": [
+    "IFFT the LS estimate to get the channel impulse response",
+    "keep the first L taps, with L at least the CP length or maximum delay, and zero the rest, since noise is spread across all taps",
+    "FFT back to get the denoised frequency response",
+    "fractional delays leak energy into the tail taps and edge subcarriers cause leakage, so use windowing or guard extension; taps before the timing reference wrap to the end of the IFFT, so keep a few taps there too",
+    "with pilots on every D-th subcarrier, IFFT the Np pilot estimates, zero-pad the delay domain to N and FFT back to interpolate; the delay spread must be below N / D samples or the impulse response aliases; cost is O(N log N)"
+   ]
+  },
+  "coding-008": {
+   "a": [
+    "Fits the encoder output to the exact number of coded bits the allocated resources can carry",
+    "coded bits sit in a circular buffer and are read out from a start point",
+    "reading fewer bits than the buffer holds punctures the code, wrapping around repeats bits",
+    "the redundancy version sets the start point, so HARQ retransmissions send different bits",
+    "NR adds bit interleaving after bit selection, and limited-buffer rate matching can shorten the buffer."
+   ]
+  },
+  "coding-015": {
+   "q": "A rate-1/2 coded BPSK link reaches BER 1e-5 at Eb/N0 of 4 dB, while uncoded BPSK needs about 9.6 dB. What is the coding gain, and how far is the code from the Shannon limit for rate 1/2?",
+   "ar": "وصلة BPSK مشفرة بمعدل نصف تبلغ BER عشرة أس سالب خمسة عند Eb على N صفر قدره أربعة ديسيبل، بينما يحتاج BPSK غير المشفر نحو تسعة فاصل ستة ديسيبل. ما كسب الترميز، وكم تبعد الشفرة عن حد Shannon لمعدل النصف؟",
+   "eg": "لينك BPSK مشفر بمعدل نص بيوصل لـ BER عشرة أُس سالب خمسة عند Eb على N صفر أربعة ديسيبل، بينما BPSK من غير تشفير محتاج حوالي تسعة وستة من عشرة ديسيبل. الـ coding gain كام، والـ code بعيد قد إيه عن الـ Shannon limit للـ rate نص؟"
+  },
+  "coding-023": {
+   "q": "A layered LDPC decoder for NR base graph 1 processes one layer (base-graph row) per clock with Z = 384 lanes. It runs the full base graph (all rows, lowest code rate). At 400 MHz and 10 iterations, what is the information throughput?",
+   "ar": "مفكك LDPC طبقي لـ NR base graph واحد يعالج طبقة واحدة (صفًّا واحدًا من الـ base graph) في كل دورة ساعة مع Z يساوي ثلاثمئة وأربعة وثمانين مساراً، ويشغّل الـ base graph كاملًا (كل الصفوف، أدنى معدل ترميز). عند أربعمئة megahertz وعشر تكرارات، ما إنتاجية المعلومات؟",
+   "eg": "مفكك LDPC layered لـ NR base graph واحد بيعالج layer واحدة (row واحد من الـ base graph) في كل clock مع Z بتساوي تلتميت وأربعة وتمانين lane، وبيشغّل الـ base graph كله (كل الـ rows، أقل code rate). عند أربعميت megahertz وعشر iterations، الـ information throughput كام؟"
+  },
+  "coding-024": {
+   "a": [
+    "SCL keeps L candidate paths, and the true codeword is often among them but not the best by metric",
+    "the decoder checks the CRC for each candidate and outputs the best one that passes",
+    "this gives a large gain over plain SCL or SC, because the CRC acts as extra outer code",
+    "CRC bits reduce the code rate and add false alarm risk, of order L x 2^-CRC bits",
+    "if no path passes the CRC, the decoder declares failure and the block is dropped; in NR, polar codes carry control and broadcast data, so there is no HARQ combining, and for a PDCCH candidate a failure simply means no DCI was found there"
+   ]
+  },
+  "coding_dsp-005": {
+   "q": "Write an efficient fixed-point (Q15 data and coefficients) FIR filter in C for a DSP with MAC instructions. Explain how you size the accumulator and what you do to help the compiler.",
+   "ar": "اكتب بلغة C فلتر FIR فعّالًا بالفاصلة الثابتة fixed-point (بيانات ومعاملات بصيغة Q15) لمعالج DSP يدعم تعليمات MAC. اشرح كيف تحدد حجم المراكم accumulator، وما الذي تفعله لمساعدة الـ compiler.",
+   "eg": "اكتب FIR filter كفء بـ fixed-point (data وcoefficients بصيغة Q15) بلغة C لـ DSP بيدعم تعليمات الـ MAC. اشرح إزاي بتحدد حجم الـ accumulator، وبتعمل إيه علشان تساعد الـ compiler."
+  },
+  "coding_dsp-012": {
+   "q": "Write the MATLAB or Python code to plot the frequency response of a filter given its coefficients b and a. Say what you plot (which quantities and which axes).",
+   "ar": "اكتب كود MATLAB أو Python لرسم الاستجابة الترددية لفلتر إذا أُعطيت معاملاته b و a. اذكر ما الذي ترسمه (أي الكميات وأي المحاور).",
+   "eg": "اكتب كود MATLAB أو Python يرسم الـ frequency response لـ filter لو معاك الـ coefficients بتاعته b و a. قول إنت بترسم إيه (أنهي كميات وأنهي محاور)."
+  },
+  "coding_dsp-013": {
+   "a": [
+    "Multiply by exp(j 2 pi f n / Fs)",
+    "estimate with the autocorrelation of a repeated preamble at lag L (angle of the sum of x[n+L] conj(x[n]) times Fs / (2 pi L)), or the angle of consecutive-sample products",
+    "state the unambiguous range: the angle is only valid within plus or minus pi, so |f| must be below Fs / (2 L), beyond which the estimate wraps; a longer lag is more accurate but has a smaller range."
+   ]
+  },
+  "coding_dsp-021": {
+   "q": "In MATLAB, you simulate QPSK with unit symbol energy (Es = 1) over AWGN at Eb/N0 = 6 dB. Write the lines that set the noise variance and generate the complex noise, and say how many bits you simulate.",
+   "ar": "في MATLAB تحاكي QPSK بطاقة رمز تساوي واحدًا (Es = 1) عبر قناة AWGN عند Eb على N zero يساوي ستة ديسيبل. اكتب الأسطر التي تضبط تباين الضوضاء وتولّد الضوضاء المركبة، واذكر كم بتًا تحاكي.",
+   "eg": "في MATLAB بتعمل simulation لـ QPSK بطاقة رمز بتساوي واحد (Es = 1) على قناة AWGN عند Eb على N zero بيساوي ستة ديسيبل. اكتب السطور اللي بتظبط تباين الـ noise وبتولّد الـ complex noise، وقول بتعمل simulation لكام بت.",
+   "a": [
+    "Es/N0 = Eb/N0 + 10*log10(2) for QPSK, since two bits per symbol: 6 dB + 3 dB = 9 dB, about 7.9 linear",
+    "with unit symbol energy, noise variance is N0 = 1/(Es/N0), about 0.126, split N0/2 per real dimension, about 0.063 (sigma about 0.25): n = sqrt(N0/2)*(randn(size(s)) + 1j*randn(size(s)))",
+    "simulate until at least about 100 errors, which gives roughly 10 percent relative accuracy: about 4e4 bits at this BER",
+    "compare with theory Q(sqrt(2*Eb/N0)), about 2.4e-3 at 6 dB"
+   ]
+  },
+  "coding_dsp-025": {
+   "a": [
+    "keep count, running mean and M2 (Welford update): delta = x - mean; mean += delta/n; M2 += delta*(x - mean)",
+    "variance is M2/(n-1) for the sample estimate (M2/n for the population estimate)",
+    "the naive form (sum of squares - (sum)^2/n)/(n-1) subtracts two large, nearly equal numbers and suffers catastrophic cancellation when the mean is large compared with the spread; it can even come out negative",
+    "the running sum of squares also grows without bound, losing precision (or overflowing in fixed point) on a long stream, while Welford uses constant memory and stays numerically stable"
+   ]
+  },
+  "coding_dsp-026": {
+   "a": [
+    "scipy.signal.chirp(t, f0=1000, f1=5000, t1=1, method='linear') with t = arange(fs)/fs",
+    "spectrogram shows a straight line in time-frequency with slope 4 kHz per second",
+    "longer window gives finer frequency resolution but smears time; the balance is where the sweep inside one window equals the bin width, N = fs/sqrt(k) = 20000/sqrt(4000), about 316 samples, so use 256 or 512 samples (about 13 to 26 ms)",
+    "choose overlap such as 50 to 75 percent and a Hann window to limit leakage"
+   ]
+  },
+  "coding_dsp-032": {
+   "a": [
+    "per sample: y = b0*x + z1; z1 = b1*x - a1*y + z2; z2 = b2*x - a2*y with a0 normalized to 1",
+    "store five coefficients per section (b0, b1, b2, a1, a2) in one contiguous array and two state values (z1, z2) per section; loop over sections, each output feeds the next",
+    "denormal numbers in decaying state can stall the CPU; flush to zero or add a tiny dither",
+    "order sections and pair poles with zeros to control dynamic range, since float state can still lose precision when poles sit close to the unit circle"
+   ]
+  },
+  "coding_dsp-036": {
+   "a": [
+    "generate many random symbols and compute max|x|^2 / mean|x|^2 for each; use at least about 100/p symbols for the lowest probability p you report (about 1e5 symbols for the 0.1 percent point)",
+    "oversample at least 4x by zero-padding the IFFT input (zeros in the middle of the spectrum), since Nyquist-rate samples miss true peaks",
+    "CCDF is the empirical fraction of symbols above each threshold",
+    "expect roughly 11.5 to 12 dB at the 0.1 percent point with 4x oversampling; Nyquist-rate samples read a few tenths of a dB lower",
+    "theory check: CCDF is about 1 - (1 - exp(-z))^N for Nyquist samples, and PAPR grows only slowly, roughly with ln N"
+   ]
+  },
+  "coding_dsp-040": {
+   "q": "Write a Python script that reads a modem log and prints BLER per MCS. Each useful line looks like 'slot=1234 mcs=17 harq=ACK' (or NACK); other lines may be present or damaged. Explain how you handle bad lines and MCS values with few samples.",
+   "ar": "اكتب سكربت Python يقرأ سجل modem ويطبع BLER لكل MCS. كل سطر مفيد يكون على الشكل 'slot=1234 mcs=17 harq=ACK' (أو NACK)، وقد توجد أسطر أخرى أو أسطر تالفة. اشرح كيف تتعامل مع الأسطر التالفة ومع قيم MCS ذات العينات القليلة.",
+   "eg": "اكتب سكريبت Python يقرا الـ log بتاع modem ويطبع BLER لكل MCS. كل سطر مفيد شكله 'slot=1234 mcs=17 harq=ACK' (أو NACK)، وممكن يبقى فيه سطور تانية أو سطور بايظة. اشرح إزاي بتتعامل مع السطور البايظة ومع قيم الـ MCS اللي عيناتها قليلة."
+  },
+  "coding_dsp-041": {
+   "q": "In C, write pack and unpack functions for signed (two's complement) 12-bit ADC samples held in int16_t, so that two samples occupy three bytes, most significant bits first. What are the edge cases?",
+   "ar": "اكتب بلغة C دالتي pack وunpack لعينات ADC موقّعة (two's complement) بطول اثني عشر بتًا مخزّنة في int16_t، بحيث تشغل كل عينتين ثلاثة بايتات، مع وضع البتات الأعلى أهمية أولًا. ما الحالات الحدّية؟",
+   "eg": "اكتب بلغة C functions للـ pack والـ unpack لعينات ADC signed (two's complement) طولها اتناشر بت متخزنة في int16_t، بحيث كل عينتين ياخدوا تلات بايتات، والـ most significant bits الأول. إيه الـ edge cases؟"
+  },
+  "coding_dsp-043": {
+   "q": "Write Python (NumPy/SciPy) code that estimates the noise floor in dBm/Hz from captured I/Q samples that also contain signals. Assume you know the sample rate and the calibration from full scale to dBm. Explain what makes the estimate robust.",
+   "ar": "اكتب كود Python (NumPy/SciPy) يقدّر أرضية الضوضاء بوحدة dBm لكل هرتز من عينات I/Q ملتقَطة تحتوي أيضًا على إشارات. افترض أنك تعرف معدل أخذ العينات ومعايرة التحويل من full scale إلى dBm. اشرح ما الذي يجعل التقدير متينًا.",
+   "eg": "اكتب كود Python (NumPy/SciPy) يقدّر الـ noise floor بوحدة dBm لكل هرتز من I/Q samples ملتقَطة فيها كمان signals. افترض إنك عارف الـ sample rate والـ calibration من الـ full scale للـ dBm. اشرح إيه اللي بيخلّي التقدير robust."
+  },
+  "coding_dsp-053": {
+   "a": [
+    "the gain update depends on the previous output (y = g*x feeds the detector), so in general a pure vector formula does not apply and a per-sample loop is needed",
+    "log-domain update: g += mu*(log(ref) - log(|y|)) with separate attack and decay rates",
+    "speed it up with numba or block-wise gain updates (inside a block the gain is constant, so the detector can be filtered with scipy.signal.lfilter); the one fully vectorizable case is a log-domain loop with a single fixed mu and no clamping, which is a linear first-order recursion in dB, g[n+1] = (1-mu)*g[n] + mu*(ref_dB - x_dB[n]), that lfilter can run",
+    "clamp the gain range and verify settling time and steady-state error"
+   ]
+  },
+  "coding_dsp-054": {
+   "q": "Design a verification harness for a chain of three models: a MATLAB floating-point reference, a C fixed-point model and RTL. The C model and RTL must be bit-identical. What does the flow look like, and how do you judge each step?",
+   "ar": "صمّم إطار تحقق لسلسلة من ثلاثة نماذج: مرجع MATLAB بالفاصلة العائمة، ونموذج C بالفاصلة الثابتة، وRTL. يجب أن يتطابق نموذج C وRTL بت لبت. كيف يبدو المسار، وكيف تحكم على كل خطوة؟",
+   "eg": "صمّم verification harness لسلسلة من تلات موديلات: reference بـ MATLAB floating-point، وموديل C بـ fixed-point، والـ RTL. موديل الـ C والـ RTL لازم يطلعوا متطابقين بت ببت. الـ flow بيبقى شكله إيه، وبتحكم على كل خطوة إزاي؟"
+  },
+  "detection-002": {
+   "q": "Derive the matched filter for a known pulse s(t) of energy E received in additive white Gaussian noise with two-sided power spectral density N0/2, and derive the peak output SNR it achieves.",
+   "ar": "اشتق matched filter لنبضة معروفة s(t) طاقتها E مستقبَلة في ضجيج غاوسي أبيض جمعي كثافته الطيفية للقدرة ثنائية الجانب N0/2، واشتق SNR الذروة عند الخرج الذي يحققه.",
+   "eg": "اشتق الـ matched filter لـ pulse معروفة s(t) طاقتها E جاية في additive white Gaussian noise الـ two-sided power spectral density بتاعته N0/2، واشتق الـ peak output SNR اللي بيحققه."
+  },
+  "detection-004": {
+   "a": [
+    "Coherent correlation fails as phase rotates across the sequence",
+    "split into short segments and combine non-coherently",
+    "differential (delay-and-multiply) correlation, or a repeated preamble with autocorrelation between the repeats",
+    "bank of frequency hypotheses, each with a coherent correlator",
+    "sequence choice matters: a chirp-like sequence such as Zadoff-Chu keeps a correlation peak under CFO but shifts it in time (detection survives, timing is biased), while an m-sequence loses its peak."
+   ]
+  },
+  "detection-006": {
+   "a": [
+    "Constant amplitude, zero cyclic autocorrelation at nonzero lags",
+    "low PAPR, and the DFT of a Zadoff-Chu sequence is also constant amplitude",
+    "cyclic shifts of one root give orthogonal sequences, different roots have low cross-correlation",
+    "used for the LTE PSS, PRACH preambles, SRS and uplink DMRS (the NR PSS uses an m-sequence instead)",
+    "weakness: a frequency offset shifts the correlation peak in time (delay-Doppler ambiguity)."
+   ]
+  },
+  "detection-007": {
+   "a": [
+    "matched filter adds the signal coherently and the noise incoherently, so output SNR = E / sigma^2 = number of samples times the per-sample SNR (white noise)",
+    "processing gain is 10 log10(1000) = 30 dB",
+    "output SNR = -10 + 30 = +20 dB",
+    "requires known waveform and timing; gain equals time-bandwidth product for a chirp"
+   ],
+   "q": "A pulse of 1000 samples is received in white noise at an SNR of -10 dB per sample. What SNR does a matched filter reach at its peak?",
+   "ar": "نبضة من ألف عينة تُستقبَل في ضجيج أبيض بـ SNR لكل عينة سالب عشرة dB. ما الـ SNR الذي يبلغه المرشّح المتوافق عند ذروته؟",
+   "eg": "نبضة فيها ألف عينة جاية في white noise والـ SNR لكل عينة سالب عشرة dB. إيه الـ SNR اللي بيوصله الـ matched filter عند الـ peak؟"
+  },
+  "detection-013": {
+   "q": "A known real signal of energy E is received in white Gaussian noise of variance sigma^2 per sample and detected with a correlator (matched filter). What ratio E / sigma^2, as a number and in dB, gives Pd = 0.9 at Pfa = 1e-4?",
+   "ar": "إشارة حقيقية معروفة طاقتها E تُستقبَل في ضجيج غاوسي أبيض تباينه sigma^2 لكل عينة وتُكشف بكاشف ارتباط (matched filter). ما النسبة E / sigma^2، كرقم وبوحدة dB، التي تعطي Pd تساوي صفر فاصلة تسعة عند Pfa تساوي عشرة أس سالب أربعة؟",
+   "eg": "إشارة real معروفة طاقتها E جاية في white Gaussian noise تباينه sigma^2 لكل عينة، وبتتكشف بـ correlator (matched filter). إيه النسبة E / sigma^2، كرقم وبالـ dB، اللي بتدّي Pd بتساوي صفر فاصلة تسعة عند Pfa بتساوي عشرة أس سالب أربعة؟"
+  },
+  "detection-015": {
+   "a": [
+    "carrier offset rotates phase across the preamble, so the coherent sum shrinks by a sinc-shaped factor of the total rotation",
+    "at 1 Msps, 64 samples last 64 microseconds; 15.625 kHz times 64 microseconds is exactly one cycle, so the coherent sum nulls",
+    "split into segments, correlate coherently within each and combine magnitudes noncoherently: with 4 segments of 16 the offset costs only about 0.9 dB in each segment (a quarter cycle each), and noncoherent combining adds its own loss against ideal coherent integration",
+    "or use autocorrelation of a repeated preamble (Schmidl-Cox), or search a bank of frequency hypotheses spaced well under 1 / T"
+   ]
+  },
+  "detection-016": {
+   "type": "concept"
+  },
+  "detection-017": {
+   "q": "A CA-CFAR uses 16 reference cells with a desired Pfa of 1e-6 in exponential (square-law) noise. What threshold multiplier must be applied to the average of the reference cells?",
+   "ar": "يستخدم CA-CFAR ستّ عشرة خلية مرجعية بـ Pfa مرغوبة تساوي عشرة أس سالب ستة في ضجيج أسّي، أي مربّعي القانون. ما معامل ضرب العتبة الذي يجب تطبيقه على متوسط الخلايا المرجعية؟",
+   "eg": "CA-CFAR بيستخدم ست عشرة reference cell وPfa مطلوبة بتساوي عشرة أس سالب ستة في ضوضاء exponential، يعني square-law. إيه معامل ضرب الـ threshold اللي لازم يتطبق على متوسط الـ reference cells؟"
+  },
+  "detection-023": {
+   "type": "concept"
+  },
+  "detection-024": {
+   "q": "In an LTE cell search the PSS correlator finds the wrong root or no peak at -6 dB SNR with a 7 kHz offset. How do you debug?",
+   "ar": "في البحث عن الخلية في LTE يجد مرتبط PSS الجذر الخطأ أو لا يجد ذروة عند سالب ستة dB من SNR مع انزياح سبعة kilohertz. كيف تتتبّع المشكلة؟",
+   "eg": "في LTE cell search الـ PSS correlator بيلاقي root غلط أو مبيلاقيش peak عند سالب ستة dB SNR مع offset سبعة kilohertz. إزاي بتعمل debug المشكلة؟"
+  },
+  "detection-026": {
+   "type": "estimation"
+  },
+  "dft_fft-009": {
+   "q": "State Parseval's theorem for the unnormalized N-point DFT. What scaling makes the time-domain and frequency-domain energies equal, and where does this matter in practice, for example in an OFDM transmitter?",
+   "ar": "اذكر نظرية Parseval لـ DFT غير المُطبَّع بطول N نقطة. ما التحجيم الذي يجعل الطاقة في المجال الزمني مساوية للطاقة في المجال الترددي، وأين يهم ذلك عمليًا، مثلًا في مرسل OFDM؟",
+   "eg": "اذكر الـ Parseval's theorem للـ DFT الـ unnormalized بطول N نقطة. إيه الـ scaling اللي بيخلّي الطاقة في الـ time domain تساوي الطاقة في الـ frequency domain، وده بيفرق فين عمليًا، زي مثلًا في OFDM transmitter؟"
+  },
+  "dft_fft-012": {
+   "q": "Your FFT output for a complex (I/Q) tone at bin k shows its peak at the mirror bin N-k instead. What went wrong?",
+   "ar": "خرج FFT لنغمة مركّبة (I/Q) عند bin رقم k يُظهر قمتها عند bin المرآة N ناقص k بدلًا من ذلك. ما الذي حدث؟",
+   "eg": "خرج الـ FFT لـ tone مركّبة (I/Q) عند الـ bin رقم k بيظهر الـ peak بتاعها عند الـ mirror bin اللي هو N ناقص k بدل كده. إيه اللي حصل؟"
+  },
+  "dft_fft-013": {
+   "q": "An LTE receiver for a 20 MHz carrier uses a 2048-point FFT at 30.72 Msps. What is the bin spacing and what does that equal in LTE? Also give the useful OFDM symbol duration and how many of the 2048 bins carry subcarriers.",
+   "ar": "مستقبل LTE لحامل عرضه عشرون ميغاهرتز يستخدم FFT من ألفين وثمانية وأربعين نقطة عند ثلاثين فاصل اثنين وسبعين مليون عينة في الثانية. ما تباعد الـ bins وما الذي يساويه في LTE؟ واذكر أيضًا المدة المفيدة لرمز OFDM، وكم bin من الألفين وثمانية وأربعين يحمل حوامل فرعية.",
+   "eg": "مستقبل LTE لـ carrier عرضه عشرين ميغاهرتز بيستخدم FFT بألفين وتمانية وأربعين نقطة عند تلاتين وإتنين وسبعين من مية مليون عينة في التانية. تباعد الـ bins كام، وده بيساوي إيه في LTE؟ وقول كمان المدة المفيدة لـ OFDM symbol، وكام bin من الألفين وتمانية وأربعين بيشيلوا subcarriers."
+  },
+  "dft_fft-015": {
+   "a": [
+    "leakage comes from the finite observation window: the spectrum is convolved with the window kernel, spreading a tone into neighboring bins",
+    "aliasing comes from sampling below twice the highest frequency: content above Fs/2 folds to a wrong frequency",
+    "leakage changes with window type and record length and vanishes for a tone exactly on a bin; aliasing does not",
+    "an aliased tone shifts in absolute frequency when Fs is changed slightly while a true tone stays put, and it can move the opposite way when the input frequency is raised",
+    "leakage is reduced with tapered windows or coherent sampling; aliasing only by filtering before sampling (analog before the ADC, digital before decimation) or by a higher sampling rate"
+   ]
+  },
+  "dft_fft-023": {
+   "a": [
+    "radix-4 needs only log4 N stages, and about 25 percent fewer nontrivial complex multiplications than radix-2",
+    "radix-4 butterflies multiply by +/-1 and +/-j internally, which cost only swaps and sign changes",
+    "in an iterative (memory-based) design fewer stages means fewer passes over the memory; in a pipelined design only about half as many stages need a complex multiplier (about log4 N instead of log2 N), which saves area and power, while latency stays about N samples",
+    "radix-2^2 gets the radix-4 multiplier count while keeping simple radix-2 butterflies, and it handles any power-of-two N easily (an odd log2 N just ends with one plain radix-2 stage); plain radix-4 needs N a power of 4 or a mixed radix-4 and radix-2 design"
+   ]
+  },
+  "dft_fft-031": {
+   "a": [
+    "CRB on angular frequency is var(w) >= 6 / (SNR * N (N^2 - 1)) in rad^2 per sample squared, with SNR = A^2 / sigma^2 per sample (for a real sinusoid the factor is 12)",
+    "in Hz multiply by (Fs / 2 pi)^2, so the standard deviation falls as N^-1.5",
+    "with SNR = 10 and Fs = 1 MHz, a 10 Hz standard deviation needs N^3 = 6 Fs^2 / (4 pi^2 SNR sigma_f^2), about 1.5e8, so about 534 samples",
+    "FFT peak plus interpolation (Jacobsen with Candan's bias correction) approaches the CRB with a rectangular window; with Hann or other windows the formula needs a window-specific correction",
+    "below a threshold SNR, outliers to wrong bins make the error far exceed the CRB"
+   ],
+   "q": "State the Cramer-Rao bound for estimating the frequency of one complex tone in white noise, and estimate how many samples give a 10 Hz standard deviation at 1 Msps and 10 dB SNR per sample.",
+   "ar": "اذكر حد Cramer-Rao لتقدير تردد نغمة مركّبة واحدة في ضجيج أبيض، وقدّر كم عينة تعطي انحرافاً معيارياً قدره عشرة hertz عند مليون عينة في الثانية وSNR عشرة ديسيبل لكل عينة.",
+   "eg": "اذكر حد Cramer-Rao لتقدير تردد tone complex واحدة في white noise، وقدّر كام عينة بتدي انحراف معياري عشرة hertz عند مليون عينة في التانية وSNR عشرة ديسيبل لكل عينة."
+  },
+  "dsp_performance-001": {
+   "q": "What is SIMD, and how many 16-bit integers or 32-bit floats does a 128-bit NEON register process per instruction? Why is the real speedup usually below that number, and what must the data look like for SIMD to work well?",
+   "ar": "ما هو SIMD، وكم عددًا صحيحًا بطول ستة عشر بتًا أو عددًا عشريًا float بطول اثنين وثلاثين بتًا يعالجه سجل NEON بطول مئة وثمانية وعشرين بتًا في كل تعليمة؟ لماذا يكون التسريع الفعلي عادةً أقل من هذا العدد، وكيف يجب أن تكون البيانات لكي يعمل SIMD جيدًا؟",
+   "eg": "إيه هو SIMD، وكام integer طوله ستاشر بت أو float طوله اتنين وتلاتين بت بيعالجهم register من NEON طوله مية وتمانية وعشرين بت في كل instruction؟ ليه الـ speedup الحقيقي غالبًا بيبقى أقل من الرقم ده، والداتا لازم تبقى شكلها إيه علشان الـ SIMD يشتغل كويس؟"
+  },
+  "dsp_performance-004": {
+   "a": [
+    "load with vld1q_s16 and multiply-accumulate widening with vmlal_s16 on low and high halves into int32x4 accumulators",
+    "use several independent accumulators to hide multiply-accumulate latency",
+    "reduce horizontally at the end, for example vaddvq_s32 on AArch64, and process leftover elements with a scalar tail loop",
+    "each product can reach 2^30, so an int32 accumulator can overflow after only a few full-scale terms: bound the input level or block length, or widen to 64-bit periodically (for example vpadalq_s32)"
+   ]
+  },
+  "dsp_performance-005": {
+   "q": "Write code or pseudocode (key intrinsics are enough, NEON or AVX) that multiplies two arrays of complex floats element by element when the data is stored as interleaved I/Q. Which memory layout would make this easier, and why?",
+   "ar": "اكتب كودًا أو pseudocode (تكفي أهم الـ intrinsics، بـ NEON أو AVX) يضرب مصفوفتين من الأعداد المركبة float عنصرًا بعنصر عندما تكون البيانات مخزّنة بصيغة IQ متداخلة. أي تخطيط للذاكرة يجعل ذلك أسهل، ولماذا؟",
+   "eg": "اكتب كود أو pseudocode (كفاية أهم الـ intrinsics، NEON أو AVX) يضرب arrays من complex floats عنصر بعنصر لما الداتا متخزنة IQ متداخلة. أنهي memory layout يخلّي ده أسهل، وليه؟"
+  },
+  "dsp_performance-006": {
+   "a": [
+    "ask for a report: -fopt-info-vec-missed on GCC or -Rpass-missed=loop-vectorize (with -Rpass-analysis=loop-vectorize) on Clang",
+    "possible pointer aliasing between input and output; add restrict or pragmas",
+    "loop-carried dependence, function calls inside, or non-unit stride access",
+    "floating-point reductions need reassociation (-ffast-math or an explicit omp simd reduction pragma); an uncountable loop or data-dependent early exit also blocks it, and the cost model may judge a short loop unprofitable"
+   ]
+  },
+  "dsp_performance-007": {
+   "q": "Estimate the arithmetic intensity of a 4096-point single-precision complex FFT (assume about 5 N log2 N flops) whose data is read from and written back to DRAM once, and decide if it is memory- or compute-bound on a 100 GFLOPS, 20 GB/s core.",
+   "ar": "قدّر الكثافة الحسابية arithmetic intensity لـ FFT مركّب بدقة مفردة بحجم أربعة آلاف وستة وتسعين نقطة (افترض نحو 5 N log2 N عملية flop)، تُقرأ بياناته من DRAM وتُكتب إليها مرة واحدة، وقرر إن كان محدودًا بالذاكرة أم بالحساب على نواة قدرتها مئة GFLOPS وعرض نطاق ذاكرتها عشرون gigabyte في الثانية.",
+   "eg": "قدّر الـ arithmetic intensity لـ FFT مركّب single-precision حجمه أربعة تلاف وستة وتسعين نقطة (افترض حوالي 5 N log2 N flops)، داتاه بتتقرا من DRAM وبتتكتب لها مرة واحدة، وقرر لو هو memory-bound ولا compute-bound على core قدرتها مية GFLOPS وعرض نطاق ذاكرتها عشرين gigabyte في الثانية."
+  },
+  "dsp_performance-011": {
+   "q": "Write a short timing harness in Python or C (pseudocode is fine) that compares two implementations of a DSP kernel, and explain each step you take to make the comparison trustworthy.",
+   "ar": "اكتب أداة قياس زمن قصيرة timing harness بلغة Python أو C (يُقبل الـ pseudocode) تقارن بين تنفيذين لنواة DSP، واشرح كل خطوة تتخذها لتكون المقارنة موثوقة.",
+   "eg": "اكتب timing harness قصير بـ Python أو C (الـ pseudocode ماشي) يقارن بين implementation تنين لـ DSP kernel، واشرح كل خطوة بتعملها علشان المقارنة تتوثق."
+  },
+  "dsp_performance-015": {
+   "q": "Estimate, in GFLOPS, the FFT compute for 4 antennas at 30 kHz subcarrier spacing with 4096-point FFTs, 14 symbols per 0.5 ms slot. Assume about 5 N log2 N flops per complex FFT.",
+   "ar": "قدّر، بوحدة GFLOPS، حجم حساب FFT لأربعة هوائيات عند تباعد حوامل ثلاثين kilohertz وFFT بحجم أربعة آلاف وستة وتسعين نقطة، مع أربعة عشر رمزًا في كل slot مدته نصف ميلي ثانية. افترض نحو 5 N log2 N عملية flop لكل FFT مركّب.",
+   "eg": "قدّر، بالـ GFLOPS، حجم حساب الـ FFT لأربع antennas عند تباعد subcarriers تلاتين kilohertz وFFT حجمه أربعة تلاف وستة وتسعين نقطة، مع أربعتاشر symbol في كل slot مدته نص ميلي ثانية. افترض حوالي 5 N log2 N flops لكل complex FFT."
+  },
+  "embedded-002": {
+   "a": [
+    "DMA moves samples between peripheral and memory without CPU work or an interrupt per sample; the CPU is interrupted once per block (half and full transfer)",
+    "double (ping-pong) buffering: the CPU processes one buffer while DMA fills the other, with no copy overhead",
+    "each buffer must be processed within one buffer period, otherwise an overrun overwrites samples; buffer size trades latency against interrupt rate",
+    "cache coherency issues need invalidation or non-cacheable buffers"
+   ]
+  },
+  "embedded-005": {
+   "a": [
+    "Total soft channel bits: 1,827,072 for cat 4 from the spec (3GPP TS 36.306), or estimated from the peak rate: 150 Mbit/s × 1 ms × 8 HARQ processes × about 1.5 (limited-buffer rate matching) is about 1.8 million",
+    "multiply by LLR width: 4 bits gives about 7.3 Mbit (0.91 MB), 8 bits gives about 14.6 Mbit (1.83 MB)",
+    "shared over HARQ processes and transport blocks: 1,827,072 / (2 × 8) is about 114,000 LLRs per transport block with 2 spatial layers and 8 processes; with carrier aggregation the total is also split over carriers",
+    "compression options (fewer LLR bits, limited-buffer rate matching)"
+   ]
+  },
+  "embedded-036": {
+   "q": "In C, how do you compare two 32-bit timestamps from a 1 MHz tick counter safely when the counter wraps, and what limit does that impose? How long does the counter take to wrap?",
+   "a": [
+    "use signed difference: (int32_t)(a - b) < 0 means a is before b",
+    "works with modular arithmetic as long as the true interval is below 2^31 ticks, which is about 35.8 minutes at 1 MHz",
+    "at a 1 MHz tick, 32 bits wrap in about 71.6 minutes",
+    "use 64-bit counters when intervals can be longer"
+   ],
+   "ar": "في C، كيف تقارن بأمان بين ختمي زمن بطول اثنين وثلاثين بتًا من عدّاد نبضات بتردد واحد ميغاهرتز عندما يلتف العدّاد، وما القيد الذي يفرضه ذلك؟ وكم يستغرق العدّاد حتى يلتف؟",
+   "eg": "في C، إزاي تقارن بين two timestamps طول كل واحد اتنين وتلاتين بت جايين من tick counter بتردد واحد MHz بشكل آمن لما الـ counter يلف، وإيه القيد اللي ده بيفرضه؟ وياخد قد إيه عشان يلف؟"
+  },
+  "embedded-044": {
+   "a": [
+    "CPU and bus can reorder memory accesses, so writes may become visible to a device out of order",
+    "DMB enforces ordering: memory accesses before it are observed before those after it, without waiting for them to complete",
+    "DSB waits until all earlier memory accesses and cache or TLB maintenance operations have completed; ISB flushes the pipeline so following instructions see changed system state (e.g. after writing a system control register)",
+    "DMA example: after writing the DMA descriptor, issue a barrier (DMB, or DSB if cache maintenance was done) before the register write that starts the DMA",
+    "device memory attributes help but do not replace barriers between normal memory and device registers",
+    "if the descriptor is in cacheable memory, clean the cache lines before the barrier so the DMA engine sees the data"
+   ]
+  },
+  "ew_sigint_df-003": {
+   "q": "Give examples of noise jamming and deception jamming against a radar, explain the J/S ratio and how it changes with range, and name ways the radar or receiver can counter jamming.",
+   "ar": "أعطِ أمثلة على التشويش الضجيجي والتشويش الخادع ضد الرادار، واشرح نسبة J إلى S وكيف تتغير مع المدى، واذكر طرقًا يستطيع بها الرادار أو المستقبل مقاومة التشويش.",
+   "eg": "هات أمثلة على الـ noise jamming والـ deception jamming ضد الرادار، واشرح نسبة J على S وبتتغير إزاي مع المسافة، وقول طرق يقدر بيها الرادار أو الـ receiver يقاوم الـ jamming."
+  },
+  "ew_sigint_df-008": {
+   "type": "concept"
+  },
+  "ew_sigint_df-013": {
+   "q": "Design an anti-jam GNSS receiver using an adaptive antenna array. How many jammers can it null and what are the trade-offs?",
+   "ar": "صمم مستقبل GNSS مضاداً للتشويش باستخدام مصفوفة هوائيات تكيفية. كم مشوشاً يستطيع أن يلغي، وما المفاضلات؟",
+   "eg": "صمم مستقبل GNSS من نوع anti-jam بيستخدم adaptive antenna array. يقدر يعمل null لكام jammer، وإيه الـ trade-offs؟"
+  },
+  "ew_sigint_df-017": {
+   "a": [
+    "energy detection (radiometer) is simple but needs knowledge of noise power and long integration",
+    "cyclostationary analysis exploits chip-rate spectral correlation features",
+    "delay-and-multiply reveals a chip-rate line, and squaring a BPSK signal reveals a line at twice the carrier",
+    "if the spreading code is known or can be estimated, despreading (matched filtering) recovers the processing gain; without it only blind feature detectors are available",
+    "detection gain grows with integration time and bandwidth; noise uncertainty limits sensitivity"
+   ]
+  },
+  "filters-002": {
+   "type": "concept",
+   "q": "What coefficient symmetry gives an FIR filter linear phase? Name the four linear-phase types, and say which zeros each type forces at DC or Nyquist and so which filters it cannot realize.",
+   "a": [
+    "Symmetric h[n] = h[N-1-n] or antisymmetric h[n] = -h[N-1-n] coefficients give linear (generalized linear) phase with group delay (N-1)/2 samples",
+    "type I: odd length, symmetric; type II: even length, symmetric; type III: odd length, antisymmetric; type IV: even length, antisymmetric",
+    "type II forces a zero at Nyquist, type III at DC and Nyquist, type IV at DC; type I has no forced zero",
+    "so type II cannot be a highpass, type III cannot be a lowpass or a highpass, type IV cannot be a lowpass; types III and IV suit differentiators and Hilbert transformers, and type I fits any magnitude response"
+   ],
+   "ar": "ما تماثل المعاملات الذي يمنح فلتر FIR طورًا خطيًا؟ سمِّ الأنواع الأربعة ذات الطور الخطي، وبيّن الأصفار التي يفرضها كل نوع عند DC أو Nyquist، ومن ثَمّ الفلاتر التي لا يستطيع تحقيقها.",
+   "eg": "إيه تماثل الـ coefficients اللي بيدي FIR filter طور خطي؟ سمّي الأنواع الأربعة اللي طورها خطي، وقول كل نوع بيفرض أصفار فين عند DC أو Nyquist، وبالتالي إيه الفلاتر اللي مايقدرش يعملها."
+  },
+  "filters-004": {
+   "a": [
+    "Window method: truncate the ideal impulse response with a window; closed form and simple, but passband and stopband ripple are nearly equal and fixed by the window, and band edges are not set exactly",
+    "Parks-McClellan: iterative Remez exchange that minimizes the maximum weighted error (minimax), giving equiripple passband and stopband",
+    "per-band weights let passband and stopband ripple be set independently, with exact band edges",
+    "for the same spec the equiripple design needs the fewest taps; the window design is longer because its error is largest near the band edge and over-designed elsewhere",
+    "Parks-McClellan is iterative, can fail to converge for very long filters and leaves the transition band uncontrolled (possible overshoot with wide transition bands or multiband designs)"
+   ]
+  },
+  "filters-007": {
+   "a": [
+    "Direct-form poles are very sensitive to coefficient quantization: each root of a high-order polynomial depends on every coefficient, worst when poles are clustered near the unit circle",
+    "in second-order sections each pole pair depends on only two coefficients, so sensitivity stays low and stability is easy to check per section",
+    "pairing poles with nearby zeros and ordering and scaling the sections controls round-off noise and internal overflow",
+    "per-section structure: direct form I is common in fixed point (one accumulator, tolerant of intermediate overflow), transposed direct form II in floating point"
+   ]
+  },
+  "filters-010": {
+   "q": "Design a second-order IIR notch to remove 50 Hz interference from a signal sampled at 1 kHz. Give the pole and zero locations and explain what sets the notch width.",
+   "ar": "صمم notch filter من نوع IIR من الرتبة الثانية لإزالة تداخل خمسين hertz من إشارة معدل أخذ عيناتها ألف hertz. أعطِ مواقع الأقطاب والأصفار، واشرح ما الذي يحدد عرض الـ notch.",
+   "eg": "صمم notch filter من نوع IIR من الدرجة التانية عشان تشيل تداخل خمسين hertz من signal معدل الـ sampling بتاعها ألف hertz. قول أماكن الـ poles والـ zeros، واشرح إيه اللي بيحدد عرض الـ notch."
+  },
+  "filters-013": {
+   "a": [
+    "Creates the analytic signal x + j x_hat, which has no negative-frequency content",
+    "90 degree phase shift with unit gain over a band",
+    "single-sideband generation and image rejection",
+    "envelope and instantaneous phase or frequency",
+    "FIR approximation is antisymmetric (type III or IV); in type III every other tap (even offsets from the centre) is zero, the other path needs a matching delay, and the response cannot reach DC"
+   ]
+  },
+  "filters-024": {
+   "a": [
+    "update w[n+1] = w[n] + mu * e[n] * x[n], with e[n] = d[n] - w^T x[n] for real data",
+    "for white input R = 0.5 I, so trace(R) = 32 * 0.5 = 16 and every eigenvalue is 0.5",
+    "conservative mean-square bound mu < 2 / (3 * trace(R)) = 0.042; the mean-convergence bound 2 / lambda_max = 4 is far looser",
+    "misadjustment approx mu * trace(R) / 2 = 0.01 * 16 / 2 = 0.08, about 8 percent excess MSE",
+    "learning-curve (MSE) time constant approx 1 / (2 * mu * lambda) = 100 samples; the mean weights converge with 1 / (mu * lambda) = 200 samples; eigenvalue spread in colored input slows the slowest mode"
+   ]
+  },
+  "filters-027": {
+   "q": "A CIC decimator with R=16, N=4 stages and differential delay 1 feeds a lowpass. How much droop does it have at Fs_out/8, Fs_out/4 and Fs_out/2, where Fs_out is the output rate, and how do you compensate it?",
+   "ar": "مخفّض معدل CIC بـ R يساوي ستة عشر وأربع مراحل وتأخير تفاضلي differential delay يساوي واحداً يغذي مرشح تمرير منخفض. ما مقدار الهبوط droop عند Fs_out/8 وFs_out/4 وFs_out/2، حيث Fs_out هو معدل الخرج، وكيف تعوّضه؟",
+   "eg": "CIC decimator بـ R بتساوي ستاشر وأربع مراحل وdifferential delay بواحد بيغذي فلتر lowpass. الـ droop بيبقى قد إيه عند Fs_out/8 وFs_out/4 وFs_out/2، وFs_out هو معدل الخرج، وإزاي بتعوّضه؟"
+  },
+  "filters-034": {
+   "a": [
+    "1 microsecond is 20 symbols at 20 Msym/s, so use a T/2 fractionally spaced equalizer with at least 40 taps, typically 48 or more with margin",
+    "for a channel with deep spectral nulls a linear equalizer enhances noise, so add a decision-feedback section of about 20 symbol-spaced taps covering the post-cursor span, and watch for error propagation",
+    "start with LMS or NLMS on a known preamble, then switch to decision-directed mode for tracking",
+    "RLS if training is short or convergence time is critical, but at O(N^2) cost",
+    "step size is set by tracking speed versus misadjustment, tied to Doppler; use leakage or regularization to keep the taps from drifting"
+   ]
+  },
+  "fixed_point-001": {
+   "q": "What does Q15 mean, what range and resolution does it give, and what format do you get when you multiply two Q15 numbers?",
+   "ar": "ماذا يعني Q fifteen، وما المدى والدقة اللذان يوفرهما، وما الصيغة التي تحصل عليها عند ضرب عددين بصيغة Q fifteen؟",
+   "eg": "يعني إيه Q fifteen، وإيه الـ range والـ resolution اللي بيوفرهم، ولما تضرب رقمين Q fifteen في بعض بتطلع بأنهي format؟"
+  },
+  "fixed_point-002": {
+   "q": "Write a Q15 multiply in C (int16_t inputs and output) with rounding and saturation.",
+   "ar": "اكتب في C عملية ضرب Q fifteen (مدخلات ومخرج من نوع int16_t) مع rounding وsaturation.",
+   "eg": "اكتب في C عملية ضرب Q fifteen (الـ inputs والـ output من نوع int16_t) بـ rounding وsaturation."
+  },
+  "fixed_point-003": {
+   "a": [
+    "Two's complement wraps silently; this is harmless for intermediate sums as long as the final result is back in range (modular arithmetic)",
+    "a wrapped output jumps from near +full scale to near -full scale, a huge error, and can cause overflow oscillations in IIR filters",
+    "saturation clips to the nearest limit, so the error is small and bounded; use it at outputs and wherever a result is stored in a narrower word",
+    "saturation is nonlinear and costs logic or cycles, and saturating an intermediate sum loses the wrap-back property, so it is applied at chosen points, often with DSP saturating instructions or a saturation mode",
+    "in C, signed overflow is undefined behaviour, so intended wrap must be done on unsigned or wider types"
+   ]
+  },
+  "fixed_point-004": {
+   "a": [
+    "Two's complement truncation drops bits, so it always rounds toward minus infinity; the mean error is about -LSB/2",
+    "this is a DC offset, and it builds up in feedback paths and cascades (integrators, CIC, IIR, long accumulations)",
+    "round-to-nearest (add half an LSB, then truncate) leaves only a small positive bias from ties always rounding up; it is negligible when many bits are dropped, but not when only one or two are",
+    "convergent rounding (round half to even) removes the remaining tie bias"
+   ]
+  },
+  "fixed_point-007": {
+   "a": [
+    "Iterative shift-and-add micro-rotations by the angles atan(2^-i), with the direction of each chosen by a sign test",
+    "rotation mode drives the residual angle to zero and gives sine and cosine; vectoring mode drives y to zero and gives atan2 and magnitude",
+    "about one bit of accuracy per iteration",
+    "constant gain of about 1.647, corrected by pre-scaling or one final multiply",
+    "no multipliers, only shifts, adds and a small angle table",
+    "used in NCOs, mixers and phase or frequency estimation in hardware"
+   ]
+  },
+  "fixed_point-009": {
+   "q": "Your receiver needs 30 dB SNR for 256-QAM. You budget the total implementation noise (ADC, filters, FFT, channel estimation) at 5 dB below the allowed noise, so -35 dB relative to the signal. What does each of the four blocks get if the budget is split equally, and how much sensitivity does this cost?",
+   "a": [
+    "Total implementation noise budget is -35 dB EVM (30 dB plus 5 dB margin), about 1.8%",
+    "noise powers add, so four equal blocks get about -41 dB each (-35 minus 6 dB)",
+    "this costs about 1.65 dB of sensitivity, since thermal SNR must rise to about 31.65 dB",
+    "in practice the split is unequal: give more to the costly blocks (ADC) and keep some margin unassigned"
+   ],
+   "ar": "يحتاج مستقبِلك إلى ثلاثين dB من SNR لـ two fifty-six QAM. تخصص لضوضاء التنفيذ الكلية (ADC والمرشحات وFFT وتقدير القناة) ميزانية أقل بخمسة dB من الضوضاء المسموح بها، أي سالب خمسة وثلاثين dB نسبةً إلى الإشارة. ما نصيب كل كتلة من الكتل الأربع إذا قُسّمت الميزانية بالتساوي، وكم يكلّف ذلك من الحساسية؟",
+   "eg": "الـ receiver بتاعك محتاج تلاتين dB SNR لـ two fifty-six QAM. إنت عامل budget لإجمالي الـ implementation noise (الـ ADC والـ filters والـ FFT والـ channel estimation) أقل بخمسة dB من الـ noise المسموح بيها، يعني سالب خمسة وتلاتين dB بالنسبة للـ signal. كل block من الأربعة هتاخد كام لو قسمت الـ budget بالتساوي، وده هيكلفك كام في الـ sensitivity؟"
+  },
+  "fixed_point-010": {
+   "q": "The fixed-point receiver model matches the floating-point BER at low and medium SNR, but at high SNR its BER curve flattens into a floor or gets worse. Why, and how do you find the block responsible?",
+   "ar": "نموذج المستقبِل بالنقطة الثابتة يطابق BER نموذج النقطة العائمة عند SNR منخفض ومتوسط، لكن عند SNR عالٍ يتسطّح منحنى BER الخاص به في أرضية خطأ error floor أو يسوء. لماذا، وكيف تجد الكتلة المسؤولة؟",
+   "eg": "الـ fixed-point receiver model بيطابق الـ BER بتاع الـ floating-point عند SNR واطي ومتوسط، لكن عند SNR عالي منحنى الـ BER بتاعه بيفرش ويعمل error floor أو بيسوء. ليه، وإزاي تلاقي الـ block المسؤولة؟"
+  },
+  "fixed_point-011": {
+   "type": "estimation"
+  },
+  "fixed_point-013": {
+   "a": [
+    "each addition can grow the magnitude, and N terms need up to ceil(log2(N)) extra bits",
+    "guard bits let intermediate sums exceed the 32-bit product range without overflow",
+    "you saturate or scale only once at the end",
+    "for example, a 256-tap FIR needs 8 guard bits in the worst case, so a 40-bit accumulator"
+   ]
+  },
+  "fixed_point-024": {
+   "q": "Write a short NumPy function that emulates a bit-true Q15 FIR filter: int16 samples and taps in, int16 samples out. Explain which dtypes and operations make the result match a DSP implementation, and how you would check it.",
+   "ar": "اكتب دالة NumPy قصيرة تحاكي مرشح FIR بصيغة Q fifteen مطابقًا للبت bit-true: عينات ومعاملات int16 في الدخل، وعينات int16 في الخرج. اشرح أي أنواع dtype وأي عمليات تجعل النتيجة تطابق تنفيذ DSP، وكيف تتحقق من ذلك.",
+   "eg": "اكتب function قصيرة في NumPy تعمل emulate لـ FIR filter بصيغة Q fifteen متطابق بت ببت bit-true: الـ samples والـ taps داخلين int16، والـ samples طالعة int16. اشرح أنهي dtypes وأنهي عمليات بتخلي النتيجة تطابق implementation الـ DSP، وهتتأكد من ده إزاي."
+  },
+  "fixed_point-027": {
+   "a": [
+    "compute the gain from input to each internal node: the L1 norm of the impulse response guarantees no overflow, L-infinity of the frequency response covers sinusoids, L2 suits random signals",
+    "scale at section inputs and outputs by the computed factors, typically powers of two",
+    "pair each pole pair with its nearest zeros, starting with the poles closest to the unit circle, so each section's peak gain stays small",
+    "ordering is a trade-off: putting the sharpest (highest-Q) section last keeps intermediate peaks and the needed scaling small, putting it first lets later sections filter its round-off noise; try the orders and keep the one with the best output SNR",
+    "verify with extreme and random test signals in the bit-true model"
+   ]
+  },
+  "fpga_asic-001": {
+   "a": [
+    "if any operand in an expression is unsigned, SystemVerilog evaluates the whole expression as unsigned",
+    "the negative sample is then zero-extended instead of sign-extended, giving a large positive product",
+    "fix by casting the gain as $signed({1'b0, gain}), a 9-bit positive signed value",
+    "declare the product signed: 16 + 9 = 25 bits is the safe generic width, and 24 bits are enough because the gain is never negative (worst case -32768 x 255)",
+    "sized literals and part-selects are unsigned too, so check every operand in mixed expressions"
+   ]
+  },
+  "fpga_asic-008": {
+   "type": "concept"
+  },
+  "fpga_asic-015": {
+   "a": [
+    "dual-port memory with a write pointer in the write domain and read pointer in the read domain",
+    "pointers are one bit wider than the address so full and empty can be told apart",
+    "pointers are converted to gray code and synchronized with two flops into the other domain",
+    "empty, in the read domain: the read pointer equals the synchronized write pointer; full, in the write domain: the write pointer equals the synchronized read pointer with the top two gray bits inverted (binary: MSB differs, the rest equal)",
+    "both flags are conservative because the synchronized pointer is late, which is safe: no overflow or underflow",
+    "depth must cover burst plus synchronizer latency, and the faster write clock needs flow control or enough depth"
+   ]
+  },
+  "fpga_asic-021": {
+   "type": "concept"
+  },
+  "fpga_asic-027": {
+   "type": "concept"
+  },
+  "fpga_asic-034": {
+   "type": "concept"
+  },
+  "fpga_asic-038": {
+   "a": [
+    "with K = 7 and 4 memory taps there are 7 x 4 = 28 terms, or 4 x 4 = 16 with odd orders only",
+    "each term is a complex coefficient times a basis sample, so one complex MAC per term per sample",
+    "basis terms x|x|^(k-1) are computed once per sample and reused through delay lines",
+    "at 245.76 MSPS and a DSP clock of 491.52 MHz each multiplier can be time-shared by 2",
+    "so about 8 to 14 complex multipliers, each 3 or 4 DSPs, plus about 10 real multiplies for the basis",
+    "total on the order of 40 to 120 DSP slices, depending on odd-only terms and sharing"
+   ],
+   "q": "A memory-polynomial DPD with order 7 and memory depth 4 runs on 245.76 MSPS in an FPGA with a DSP clock of 491.52 MHz. Estimate the number of complex multipliers needed.",
+   "ar": "يعمل DPD بكثير حدود ذاكرية memory-polynomial من الرتبة سبعة وعمق ذاكرة أربعة عند مئتين وخمسة وأربعين فاصلة ستة وسبعين MSPS في FPGA بساعة DSP قدرها أربعمئة وواحد وتسعون فاصلة اثنين وخمسون ميغاهرتز. قدّر عدد المضاعِفات المركبة اللازمة.",
+   "eg": "DPD بـ memory-polynomial من رتبة سبعة وعمق ذاكرة أربعة بيشتغل عند ميتين وخمسة وأربعين فاصلة ستة وسبعين MSPS في FPGA بـ DSP clock أربعمية وواحد وتسعين فاصلة اتنين وخمسين ميجاهرتز. قدّر عدد الـ complex multipliers المطلوبة."
+  },
+  "future_6g-002": {
+   "q": "Compare free-space path loss at 140 GHz with 3.5 GHz over the same distance, such as 100 m, and say what this implies for sub-THz cells.",
+   "ar": "قارن فقد المسار في الفضاء الحر عند مئة وأربعين gigahertz بثلاثة فاصلة خمسة gigahertz على المسافة نفسها، مثل مئة متر، وبيّن ما يعنيه ذلك لخلايا ما دون التيراهرتز.",
+   "eg": "قارن الـ free-space path loss عند مية وأربعين gigahertz بتلاتة فاصلة خمسة gigahertz على نفس المسافة، زي مية متر، وقول ده معناه إيه لخلايا الـ sub-THz."
+  },
+  "future_6g-015": {
+   "a": [
+    "unambiguous range is c over 2 delta f, which is 1250 m at 120 kHz, so farther targets alias back, which explains repeats",
+    "a pilot comb with larger spacing reduces unambiguous range further, so check pilot spacing",
+    "the fixed peak at zero range is direct leakage or self-interference from transmit to receive",
+    "fix with self-interference cancellation, range gating, background subtraction or clutter filtering",
+    "resolve the ambiguity with a smaller subcarrier spacing, or denser sensing pilots if a comb is used; more bandwidth only improves range resolution, not unambiguous range"
+   ]
+  },
+  "gnss_nav-004": {
+   "a": [
+    "thermal noise is -174 dBm/Hz + 10 log10(2e6), about -111 dBm, ignoring noise figure",
+    "SNR is therefore about -19 dB before despreading",
+    "C/N0 is about -130 + 174 = 44 dB-Hz, ignoring noise figure",
+    "1 ms coherent correlation gives post-correlation SNR = C/N0 + 10 log10(T), about 44 - 30 = 14 dB",
+    "the gain, about 33 dB, is 10 log10(2e6 x 1e-3): despreading narrows 2 MHz to the 1 kHz post-correlation bandwidth; about 30 dB of it is the 1023-chip code gain",
+    "the receiver noise figure, a few dB, subtracts from this"
+   ]
+  },
+  "gnss_nav-006": {
+   "q": "In Python or C, write a 10-stage LFSR, all stages initialized to 1, that generates the GPS G1 sequence with polynomial 1 + x^3 + x^10. What length should it produce, and how is G1 used to form a C/A code?",
+   "ar": "بلغة Python أو C، اكتب LFSR من عشر مراحل، مع تهيئة كل المراحل إلى 1، يولّد تسلسل GPS G1 بكثيرة الحدود واحد زائد x أس ثلاثة زائد x أس عشرة. ما الطول الذي يجب أن ينتجه، وكيف يُستخدم G1 لتكوين شفرة C/A؟",
+   "eg": "بـ Python أو C، اكتب LFSR من عشر مراحل، وكل المراحل مبدوءة بـ 1، يولّد تسلسل GPS G1 بكثيرة الحدود واحد زائد x أُس تلاتة زائد x أُس عشرة. الطول اللي لازم يطلعه كام، وإزاي الـ G1 بيتستخدم عشان يتكوّن الـ C/A code؟"
+  },
+  "gnss_nav-007": {
+   "a": [
+    "circular correlation via FFT: IFFT of FFT(signal) times conj(FFT(code)) for the local PRN replica",
+    "one pass searches all code phases for a given Doppler bin",
+    "for 1 ms coherent integration, Doppler bin spacing is about 500 to 667 Hz, that is 1 / (2T) to 2 / (3T)",
+    "satellite motion gives up to about +/- 5 kHz for a static user; receiver oscillator offset widens the search, often to +/- 10 kHz",
+    "cost scales with N log N per Doppler bin per PRN; peak-to-second-peak or peak-to-noise ratio sets detection"
+   ]
+  },
+  "gnss_nav-018": {
+   "a": [
+    "linearize about an initial position and clock bias, often the Earth center and zero",
+    "each row of H is the negative unit line-of-sight vector to the satellite plus a 1 for the clock term (clock bias expressed in metres, c*dt)",
+    "residual = measured pseudorange - (predicted geometric range + clock bias)",
+    "solve delta = (H^T H)^-1 H^T residual, update, repeat until delta is small, typically under 5 iterations",
+    "weights by elevation or C/N0, handle fewer than 4 satellites, and compute DOP from (H^T H)^-1"
+   ]
+  },
+  "gnss_nav-019": {
+   "a": [
+    "jamming raises the noise floor: AGC gain drops, C/N0 falls across all satellites, tracking is lost",
+    "spoofing shows strong signals with abnormally high and uniform C/N0 across PRNs, and the same C/N0 and Doppler variations on all PRNs as the antenna moves, because they come from one transmitter",
+    "sudden jumps in time or position, or disagreement with INS or clock",
+    "monitor correlation-peak shape for distortions and duplicates",
+    "cross-check with an independent source such as INS, a second antenna, or navigation message authentication"
+   ]
+  },
+  "gnss_nav-027": {
+   "a": [
+    "widelane phase is phi_WL = phi1 - phi5 in cycles, or in metres (f1*L1 - f5*L5) / (f1 - f5), with integer ambiguity N1 - N5",
+    "its frequency is f1 - f5, about 399 MHz",
+    "wavelength c / (f1 - f5) is about 75 cm, much larger than 19 cm on L1",
+    "larger wavelength makes integer ambiguity resolution easier, at the cost of phase noise in metres amplified about 5 times",
+    "Melbourne-Wubbena combines widelane phase with narrowlane code to estimate the widelane ambiguity",
+    "widelane is then used to resolve the narrowlane ambiguity in PPP-AR or RTK"
+   ]
+  },
+  "gnss_nav-028": {
+   "a": [
+    "unassisted receiver must acquire a satellite and then decode ephemeris from subframes 1 to 3, 6 s per subframe, about 18 to 30 s",
+    "assistance provides approximate time, position, ephemeris, almanac and Doppler",
+    "a narrower code-phase and Doppler search lowers acquisition time and search cost",
+    "with assisted ephemeris the receiver need not decode the broadcast message at low C/N0",
+    "coarse time assistance (about +/- 2 s) narrows the Doppler search but not the code phase, which still needs the full 1023-chip search; fine time is needed to narrow it"
+   ]
+  },
+  "gnss_nav-030": {
+   "a": [
+    "separate or wideband RF path for 1176.45 MHz with its own filtering and LNA matching, or a dual-band antenna",
+    "L5 needs about 20 MHz or more bandwidth, so a higher ADC sample rate and more processing",
+    "baseband needs 10.23 Mchip/s correlators, data and pilot channels, and longer secondary-code handling",
+    "new inter-frequency biases appear: the satellite L1-L5 group delay (broadcast TGD and ISC terms) must be applied, and the receiver L1-L5 hardware delay must be calibrated for timing, ionosphere estimation or mixing single- and dual-frequency measurements (a bias common to all satellites is otherwise absorbed by the clock estimate)",
+    "pilot tracking allows long coherent integration for weak-signal and multipath performance"
+   ]
+  },
+  "linalg-003": {
+   "a": [
+    "Q is unitary, so Q^H y = R x + Q^H n keeps the noise white and loses no information",
+    "the triangular R enables successive detection (back substitution with interference cancellation) and sphere decoding (tree search)",
+    "computed with Givens rotations (CORDIC-friendly in hardware) or Householder reflections",
+    "numerically stable because it works on H directly and does not square the condition number as forming H^H H does."
+   ]
+  },
+  "linalg-020": {
+   "a": [
+    "compute the Gram matrix G = H^H H + sigma^2 I and solve G x = H^H y, using Cholesky or LDL^H",
+    "Gram matrix is Hermitian, so compute only half (36 of the 64 entries)",
+    "forming H^H H squares the condition number of H (the sigma^2 I term only softens it), so it needs roughly twice the word length, and QR on the extended matrix [H; sigma I] is the alternative when that is too costly",
+    "dynamic range of the diagonal and pivots is the main fixed-point risk, so use block floating point or scaling per subcarrier and wider accumulators for the sums over antennas",
+    "division and reciprocal square root can use a look-up table with Newton iteration",
+    "verify the output error versus a floating-point reference across the SNR and the condition numbers",
+    "reuse the factorization across symbols if the channel is static in the coherence time"
+   ]
+  },
+  "linalg-021": {
+   "q": "A 16-element uniform linear array with half-wavelength spacing must resolve two sources 3 degrees apart near broadside with 100 snapshots. Compare MUSIC, root-MUSIC and ESPRIT in accuracy, complexity and calibration needs.",
+   "ar": "يجب أن تفصل مصفوفة خطية منتظمة من ستة عشر عنصرًا بتباعد نصف طول موجي بين مصدرين تفصل بينهما ثلاث درجات قرب الاتجاه العمودي (broadside) بمئة لقطة. قارن بين MUSIC وroot-MUSIC وESPRIT في الدقة والتعقيد والحاجة إلى المعايرة.",
+   "eg": "uniform linear array من ستاشر عنصر بتباعد نص طول موجي لازم تفصل بين مصدرين بينهم تلات درجات قريب من الـ broadside بمية snapshot. قارن بين MUSIC وroot-MUSIC وESPRIT في الدقة والـ complexity والاحتياج للـ calibration."
+  },
+  "linalg-023": {
+   "a": [
+    "RLS minimises the weighted sum of lambda^(n-i) |e(i)|^2, which gives normal equations R(n) w = r(n) with R(n) = lambda R(n-1) + x x^H and r(n) = lambda r(n-1) + x d*",
+    "apply the matrix inversion lemma (Woodbury) to this rank-one update to propagate P = R^-1 without inverting",
+    "gain k = P x / (lambda + x^H P x), a priori error e = d - w^H x, update w = w + k e*, and P = (P - k x^H P)/lambda",
+    "cost is O(N^2) per sample against O(N) for LMS",
+    "convergence is much faster (about 2N samples) and independent of eigenvalue spread, unlike LMS",
+    "the standard form can lose symmetry and positive definiteness in finite precision, so use QR-RLS or regularisation",
+    "lambda close to one gives low misadjustment but slow tracking"
+   ]
+  },
+  "link_budget-001": {
+   "a": [
+    "Tx power, antenna gains and cable losses, path loss model (about 105.5 dB free space at 900 MHz over 5 km), receiver noise figure, bandwidth, required SNR",
+    "sensitivity = -174 + 10logB + NF + SNRreq",
+    "margin for fading and penetration."
+   ]
+  },
+  "link_budget-004": {
+   "a": [
+    "Noise floor -174 + 69.5 = -104.5 dBm (50 RBs occupy 9 MHz)",
+    "-97 - (-104.5) = 7.5 dB, so NF + required SNR + implementation margin - diversity gain = 7.5 dB; one number cannot separate them, so the split is an assumption",
+    "the spec's assumed split: NF about 9 dB, SINR about -1 dB for the QPSK rate-1/3 reference channel, about 2.5 dB implementation margin, minus 3 dB for two-antenna receive diversity (9 - 1 + 2.5 - 3 = 7.5 dB)"
+   ]
+  },
+  "link_budget-010": {
+   "type": "estimation",
+   "level": "L2"
+  },
+  "link_budget-024": {
+   "q": "For a CDMA-type uplink (for example WCDMA), explain how cell load enters the uplink link budget and compute the interference margin (noise rise) at 50 percent load, using the load-factor model.",
+   "ar": "في وصلة صاعدة من نوع CDMA (مثل WCDMA)، اشرح كيف يدخل حمل الخلية في ميزانية الوصلة الصاعدة، واحسب هامش التداخل (noise rise) عند حمل خمسين في المئة باستخدام نموذج load factor.",
+   "eg": "في uplink من نوع CDMA (زي WCDMA)، اشرح إزاي الـ cell load بيدخل في الـ uplink link budget، واحسب الـ interference margin (noise rise) عند load خمسين في المية باستخدام الـ load-factor model."
+  },
+  "lte_nr-002": {
+   "a": [
+    "PDSCH: user data, also SIBs and paging",
+    "PDCCH: DCI, the downlink scheduling assignments and uplink grants",
+    "PCFICH: size of the control region (CFI); PHICH: HARQ ACK/NACK for uplink (PUSCH) transmissions",
+    "PBCH: the MIB; PMCH: MBMS multicast/broadcast data"
+   ]
+  },
+  "lte_nr-005": {
+   "q": "What is timing advance in LTE, how is it related to the UE-to-eNB distance, and what maximum value and cell range does it cover?",
+   "a": [
+    "UE transmits earlier to align uplink at the eNB",
+    "TA = round-trip delay = 2 d / c",
+    "LTE max 1282 steps of 16 Ts is about 0.67 ms, about 100 km cells",
+    "initial value in the random access response, then updated by MAC CE."
+   ],
+   "ar": "ما هو timing advance في LTE، وكيف يرتبط بالمسافة بين UE وeNB، وما قيمته القصوى ومدى الخلية الذي يغطيه؟",
+   "eg": "إيه هو الـ timing advance في LTE، وبيرتبط إزاي بالمسافة بين الـ UE والـ eNB، وإيه أقصى قيمة ليه ومدى الـ cell اللي بيغطيه؟"
+  },
+  "lte_nr-014": {
+   "a": [
+    "Cell search: detect PSS/SSS on the SS/PBCH block for timing and physical cell ID, pick the best beam",
+    "Decode PBCH for the MIB, then monitor CORESET 0 / search space 0 for the PDCCH that schedules SIB1 on PDSCH",
+    "Random access from the SIB1 configuration: preamble, RAR with timing advance and grant, Msg3, contention resolution",
+    "RRC setup carries the registration request to the core: authentication, NAS and AS security activation",
+    "RRC reconfiguration with dedicated BWPs, CSI-RS and reporting configuration, data radio bearers",
+    "UE monitors its UE-specific search space and receives DCI format 1_x scheduling the first dedicated PDSCH."
+   ]
+  },
+  "lte_nr-015": {
+   "a": [
+    "Repetitions of data and control channels (up to hundreds or thousands) so the receiver combines energy over time",
+    "Narrow bandwidth: NB-IoT 180 kHz with single-tone uplink at 15 or 3.75 kHz concentrates the UE power (higher power spectral density); LTE-M uses 1.4 MHz narrowbands with frequency hopping",
+    "Low-order modulation and low code rates; the price of coverage is a lower data rate and higher latency",
+    "Maximum coupling loss about 164 dB for NB-IoT and about 156 dB for LTE-M, against about 144 dB for GSM/GPRS and about 141 dB for legacy LTE."
+   ]
+  },
+  "lte_nr-018": {
+   "q": "In Python, write a function that builds the NR physical cell ID from the SSS group index and the PSS sequence index, and its inverse. What are the valid ranges, and why does PCI mod 3 matter when planning neighbour cells?",
+   "ar": "في Python، اكتب دالة تبني physical cell ID في NR من فهرس مجموعة SSS وفهرس متتالية PSS، ودالة عكسية لها. ما المدى الصحيح للقيم، ولماذا تهمّ قيمة PCI mod 3 عند تخطيط الخلايا المجاورة؟",
+   "eg": "بـ Python، اكتب function تبني الـ NR physical cell ID من الـ SSS group index والـ PSS sequence index، وfunction عكسية ليها. إيه المدى الصح للقيم، وليه الـ PCI mod 3 مهم في تخطيط الـ neighbour cells؟"
+  },
+  "lte_nr-020": {
+   "a": [
+    "20 MHz at 15 kHz spacing is 106 resource blocks (TS 38.101-1 table); a reasoned estimate of about 100 to 111 from 20 MHz / 180 kHz minus guard bands is acceptable if the rest follows from it",
+    "106 blocks times 12 subcarriers times 14 symbols gives 17,808 resource elements per slot",
+    "64-QAM carries 6 bits per element, so about 106,848 raw bits per layer per 1 ms slot",
+    "this is before DMRS and control overhead, channel coding rate and other layers"
+   ]
+  },
+  "lte_nr-027": {
+   "q": "At power-on a UE's oscillator may be off by 5 ppm. What frequency error does that cause at 3.5 GHz with 30 kHz subcarrier spacing, and how does a PSS detector cope?",
+   "ar": "عند التشغيل قد يخطئ مذبذب UE بخمسة ppm. ما خطأ التردد الناتج عند ثلاثة فاصلة خمسة gigahertz مع تباعد حوامل فرعية ثلاثين kilohertz، وكيف يتعامل معه كاشف PSS؟",
+   "eg": "عند التشغيل ممكن الـ oscillator بتاع الـ UE يبقى غلطان بخمسة ppm. إيه الـ frequency error الناتج عند تلاتة فاصلة خمسة gigahertz مع subcarrier spacing تلاتين kilohertz، وإزاي الـ PSS detector بيتعامل معاه؟"
+  },
+  "lte_nr-028": {
+   "a": [
+    "preambles from one root are cyclic shifts, orthogonal only if the shift exceeds round-trip delay plus delay spread",
+    "round-trip delay is 2R over c, about 6.7 microseconds per km of cell radius",
+    "the relation: N_CS * T_SEQ / L_RA >= 2R/c + delay spread, so R <= (c/2) * (N_CS * T_SEQ / L_RA - delay spread); as an example, for the long preamble (L_RA = 839, T_SEQ = 800 microseconds) one shift unit is about 0.95 microseconds, about 143 m of radius",
+    "too small a shift lets a far UE's correlation peak fall in a neighbouring shift window, causing false detections and wrong timing advance",
+    "larger cells need larger shifts, so fewer preambles per root and more root sequences to plan",
+    "high-speed cells use restricted sets because Doppler creates extra correlation peaks"
+   ]
+  },
+  "lte_nr-040": {
+   "a": [
+    "the low-band FDD carrier has better uplink coverage and gives uplink slots every slot, so PUCCH there cuts HARQ delay",
+    "the primary cell always carries the PUCCH of the primary PUCCH group, so a PUCCH SCell on the FDD carrier only moves feedback for cells in the secondary PUCCH group; to get HARQ-ACK for the TDD carrier's PDSCH onto the low band, make the FDD carrier the primary cell and the TDD carrier the secondary cell",
+    "cross-carrier scheduling from the FDD cell means DCI timing offsets across different slot lengths must be handled",
+    "weigh UE uplink power and RF chain limits for the two bands, and the uplink load on the low band"
+   ]
+  },
+  "lte_nr-047": {
+   "a": [
+    "P-1 is initial beam search: the gNB sweeps wide transmit beams on SSB or CSI-RS, the UE may sweep its receive beam, and the UE reports the best beams",
+    "P-2 refines the gNB transmit beam with narrower CSI-RS beams while the UE receive beam is fixed, and the UE reports the best CSI-RS resource index with its L1-RSRP",
+    "P-3 lets the UE refine its receive beam while the gNB repeats the same transmit beam (CSI-RS resource set with repetition on); the UE chooses its beam itself and normally sends no report",
+    "in P-1 and P-2 the report is L1-RSRP (or L1-SINR) with the SSB index or CSI-RS resource index, for up to four beams",
+    "TCI states and QCL type D tell the UE which receive beam to use for PDCCH and PDSCH"
+   ]
+  },
+  "lte_nr-058": {
+   "a": [
+    "compare SINR with RSRP: good RSRP and poor SINR points to neighbour interference, overshoot or pilot pollution, where several cells arrive at similar strength with no dominant server",
+    "check rank, MCS and BLER statistics: rank dropping to 1 or low CQI explains a large rate drop",
+    "check whether the secondary carriers dropped and whether PRB share changed due to load",
+    "check the uplink and HARQ-ACK feedback: a weak PUCCH delays or loses ACKs and throttles the scheduler",
+    "rule out core and transport limits, TCP behaviour and handover parameters with a UDP test and server-side captures"
+   ]
+  },
+  "lte_nr-059": {
+   "a": [
+    "conditional handover preconfigures one or more targets with execution conditions, so a lost measurement report no longer causes failure",
+    "DAPS keeps the source link while connecting to the target, giving near zero interruption but needs dual receive capability",
+    "L1/L2 triggered mobility switches cells with a MAC CE cell switch command, based on L1 measurement reports and preconfigured candidate cell configurations, cutting interruption time",
+    "the cost is network resource reserved in several candidate cells and more UE complexity and measurement load"
+   ]
+  },
+  "lte_nr-062": {
+   "q": "Write MATLAB or Python code (pseudocode is acceptable) for a gNB PRACH detector that goes from received samples to preamble ID and timing offset. Explain how you set the detection threshold.",
+   "ar": "اكتب شفرة بلغة MATLAB أو Python (يُقبل pseudocode) لكاشف PRACH في gNB ينتقل من العينات المستقبَلة إلى معرّف preamble وإزاحة التوقيت. اشرح كيف تضبط عتبة الكشف.",
+   "eg": "اكتب كود MATLAB أو Python (الـ pseudocode مقبول) لـ PRACH detector في الـ gNB يمشي من الـ received samples لحد الـ preamble ID والـ timing offset. اشرح إزاي بتظبط الـ detection threshold."
+  },
+  "lte_nr-064": {
+   "a": [
+    "a slot is 0.5 ms and a 2-symbol mini-slot about 71 microseconds, so transmission itself is small",
+    "budget: alignment wait of up to a few symbols, about 0.1 to 0.25 ms, plus the 71 microsecond transmission, plus UE and gNB processing of a few symbols each, gives roughly 0.5 to 1 ms for one attempt, so a HARQ retransmission does not fit inside 1 ms",
+    "uplink grant-free configured grant avoids the scheduling request and grant exchange",
+    "since no retransmission fits, the first attempt must reach 99.999 percent: a robust MCS table and low target BLER, with repetition or diversity, and reliable PDCCH",
+    "in TDD, the uplink-downlink pattern adds waiting time, so a short period or FDD is preferred"
+   ]
+  },
+  "lti_systems-002": {
+   "q": "Write code or pseudocode (any language) for the direct-form convolution of two finite sequences x (length Lx) and h (length Lh), and give the output length and the number of multiplications.",
+   "ar": "اكتب شفرة أو pseudocode (بأي لغة) للالتفاف المباشر لمتتاليتين محدودتين x (طولها Lx) وh (طولها Lh)، وحدد طول الخرج وعدد عمليات الضرب.",
+   "eg": "اكتب كود أو pseudocode (بأي لغة) للـ direct-form convolution لـ sequence-ين محدودتين x (طولها Lx) وh (طولها Lh)، وحدد طول الخرج وعدد عمليات الضرب."
+  },
+  "lti_systems-003": {
+   "q": "When would you implement convolution with an FFT, what are overlap-add and overlap-save, and how would you choose the FFT size relative to the filter length?",
+   "ar": "متى تنفذ convolution باستخدام FFT، وما هما overlap-add وoverlap-save، وكيف تختار حجم FFT بالنسبة إلى طول المرشح؟",
+   "eg": "إمتى تنفذ الـ convolution بالـ FFT، وإيه هما overlap-add وoverlap-save، وإزاي تختار حجم الـ FFT بالنسبة لطول الفلتر؟"
+  },
+  "lti_systems-005": {
+   "a": [
+    "Stable if and only if the impulse response is absolutely summable",
+    "causal if h[n] = 0 for n < 0",
+    "for rational H(z): stable means the ROC contains the unit circle, causal means the ROC is outside the outermost pole",
+    "so causal and stable together requires all poles inside the unit circle."
+   ]
+  },
+  "lti_systems-017": {
+   "q": "You convolve a 1 million sample stream with a 4096-tap filter. Compare the cost of direct convolution and FFT-based overlap-save using 16384-point FFTs.",
+   "ar": "تلفّ تدفقًا من مليون عينة مع مرشّح فيه أربعة آلاف وستة وتسعون معاملًا. قارن كلفة الالتفاف المباشر بكلفة overlap-save المعتمد على FFT باستخدام FFT بحجم ستة عشر ألفًا وثلاثمئة وأربعة وثمانين.",
+   "eg": "بتعمل convolution لـ stream من مليون عينة مع filter فيه أربعة آلاف وستة وتسعين tap. قارن تكلفة الـ direct convolution بتكلفة الـ overlap-save اللي بيعتمد على FFT باستخدام FFT حجمها ستاشر ألف وتلتمية وأربعة وتمانين."
+  },
+  "mimo-009": {
+   "a": [
+    "One cable per port gives a diagonal, full-rank channel, so rank 2 means the setup has only two independent paths: ports combined or split in pairs, or a 2-port emulator",
+    "check for a bad cable, connector or dead RF chain, and for unequal path loss between ports that leaves two weak eigenmodes",
+    "check configuration: maximum layers, UE capability, rank restriction and enough SNR for 4 layers",
+    "cross-coupling or leakage in the setup makes the paths correlated",
+    "use a 4x4 fading emulator to get a realistic full-rank channel"
+   ]
+  },
+  "mimo-012": {
+   "a": [
+    "array gain is N = 64, which is 10 log10(64), about 18 dB",
+    "the N signals arrive in phase at the user, so amplitudes add coherently and received power grows as N squared for a fixed power per antenna",
+    "total transmit power is held fixed, so each antenna sends P over N; the net received power gain is N squared over N = N, and the noise at the user is unchanged",
+    "this needs an accurate channel estimate; on receive the same factor N comes from noise adding incoherently",
+    "phase errors or calibration errors reduce the gain below 18 dB"
+   ]
+  },
+  "mimo-016": {
+   "q": "In Python with numpy, write the code for a zero-forcing detector: a function that takes a batch of 2x2 channel matrices H (shape B x 2 x 2), the received vectors y (shape B x 2) and a QPSK constellation, and returns the detected symbols. Then say what checks you include, what it costs, and how you would test it.",
+   "ar": "بلغة Python مع numpy، اكتب شفرة كاشف zero-forcing: دالة تأخذ دفعة من مصفوفات القناة H بحجم اثنين في اثنين (الشكل B x 2 x 2) ومتجهات الاستقبال y (الشكل B x 2) وكوكبة QPSK، وتعيد الرموز المكتشفة. ثم اذكر الفحوص التي تضمّنها، وما كلفته، وكيف تختبره.",
+   "eg": "بـ Python مع numpy، اكتب كود zero-forcing detector: function بتاخد batch من channel matrices H اتنين في اتنين (الشكل B x 2 x 2) والـ received vectors y (الشكل B x 2) وconstellation QPSK، وترجّع الـ detected symbols. وبعدين قول إيه الـ checks اللي هتضيفها، وتكلفته قد إيه، وهتختبره إزاي."
+  },
+  "mimo-020": {
+   "q": "Estimate the raw peak downlink rate of an NR carrier with 273 PRBs at 30 kHz spacing, 4 layers, 256-QAM and a code rate of about 0.93, before overhead. Then say what reduces it in practice and by roughly how much.",
+   "ar": "قدّر معدل الذروة الخام للوصلة الهابطة لحامل NR بمئتين وثلاثة وسبعين PRB وتباعد ثلاثين kilohertz وأربع طبقات وتضمين 256 QAM ومعدل شفرة نحو صفر فاصل ثلاثة وتسعين، قبل احتساب الحمل الإضافي. ثم اذكر ما الذي يخفّضه عمليًا وبنحو كم.",
+   "eg": "قدّر الـ raw peak downlink rate لحامل NR بمتتين وتلاتة وسبعين PRB وتباعد تلاتين kilohertz وأربع layers وتضمين 256 QAM ومعدل كود حوالي صفر فاصلة تلاتة وتسعين، قبل الـ overhead. وبعدين قول إيه اللي بيقلله في الواقع وبحوالي قد إيه."
+  },
+  "mimo-024": {
+   "a": [
+    "symbols s1, s2 sent as s1, s2 in slot one and -s2*, s1* in slot two, over two transmit antennas, with the channel assumed constant over the two slots",
+    "combine with the conjugated channel: s1_hat = h1* y1 + h2 y2*, and similarly for s2",
+    "the combined output is (|h1|^2 + |h2|^2) s1 plus noise, with no cross term because the code is orthogonal",
+    "detection is a simple symbol-by-symbol decision with linear complexity",
+    "with two receive antennas total diversity order is 2 x 2 = 4"
+   ]
+  },
+  "mimo-027": {
+   "a": [
+    "up to 4 layers use one codeword; 5 to 8 layers use two codewords",
+    "each codeword is its own transport block with its own CRC, MCS, NDI, RV and HARQ ACK/NACK; the two share one HARQ process number",
+    "separate codewords let each group of layers use a coding rate that matches its quality",
+    "layers are distinct spatial streams; the number of layers equals the transmission rank",
+    "this allows successive interference cancellation at the UE to treat codewords differently"
+   ]
+  },
+  "mimo-035": {
+   "a": [
+    "beam failure detection counts instances where the hypothetical PDCCH BLER on the beam failure detection RS exceeds the threshold; check the threshold, the instance max count and the detection timer",
+    "candidate beam RS threshold and the number of configured candidates may be too tight",
+    "rotation misaligns the UE receive beam or panel, not the gNB beam: check how fast the UE tracks its receive beam and switches panels, and whether hand or body blockage hits the active panel",
+    "L1-RSRP reporting periodicity and gNB beam refinement cadence may be too slow",
+    "wider fallback beams or more frequent P2 and P3 refinement trade overhead against robustness"
+   ]
+  },
+  "mimo-036": {
+   "q": "A report has 52 subbands each with 4 bits of PMI and 4 bits of CQI, sent every 5 ms, plus about 14 bits of wideband fields. What is the overhead per user and for 100 users?",
+   "ar": "تقرير فيه اثنان وخمسون نطاقاً فرعياً لكل منها أربعة بتات PMI وأربعة بتات CQI، ويُرسل كل خمس ميلي ثوانٍ، إضافةً إلى نحو أربعة عشر بتاً لحقول النطاق العريض. كم الحمل الإضافي لكل مستخدم ولمئة مستخدم؟",
+   "eg": "تقرير فيه اتنين وخمسين subband كل واحد فيه أربع bits PMI وأربع bits CQI، وبيتبعت كل خمس ميلي ثانية، مع حوالي أربعتاشر bit لحقول الـ wideband. الـ overhead كام لكل مستخدم ولمية مستخدم؟",
+   "a": [
+    "per report 52 x 8 = 416 bits plus 14 wideband bits, so about 430 bits",
+    "per user about 430 bits / 5 ms = 86 kbps",
+    "100 users gives about 8.6 Mbps of uplink control",
+    "this load competes with uplink data, so the periodicity or granularity is traded against accuracy",
+    "compression, wider subbands or fewer beams (Type II design) cut the load; aperiodic reports help"
+   ]
+  },
+  "mimo-038": {
+   "a": [
+    "calibrate the transmit-to-receive gain and phase mismatch of each chain across the band, so uplink channel estimates stay valid for downlink beamforming (reciprocity); only the mismatch relative to a reference chain matters, since a common offset does not hurt beam shape",
+    "internal coupling networks or reference loops inject a tone through each transmit path into receive paths",
+    "over-the-air calibration with a reference antenna or neighbouring panels covers the antenna and radome",
+    "recalibrate periodically, and after temperature change or retune; check drift in the field",
+    "track residual error in beam pattern, null depth and EVM per antenna; low-phase-noise shared LO helps"
+   ]
+  },
+  "mimo-039": {
+   "a": [
+    "order: any order with a clear reason earns credit; a good one is first the checks that are cheap to read from logs and affect every user (ADC saturation, calibration status, pilot SNR), then per-user causes (pairing, power control), then receiver changes, changing one thing at a time",
+    "channel estimation quality: pilot orthogonality, pilot contamination or reuse, and SNR of the DMRS or SRS",
+    "user pairing: highly correlated users make the effective channel ill-conditioned",
+    "receiver choice: MRC suffers inter-user interference; MMSE or ZF helps but needs accurate covariance",
+    "power control: near-far differences swamp weak users, so check target SNR and open-loop parameters",
+    "hardware: calibration, gain imbalance, ADC saturation or antenna impairments"
+   ]
+  },
+  "mimo-040": {
+   "q": "A 3.5 GHz 8x8 array uses half-wavelength spacing. Estimate the aperture width and the broadside half-power beamwidth in one dimension, the gain of the full array, and how the beamwidth changes as the beam is steered away from broadside.",
+   "ar": "مصفوفة ثمانية في ثمانية عند ثلاثة فاصل خمسة gigahertz بتباعد نصف طول موجي. قدّر عرض الفتحة وعرض الحزمة عند نصف القدرة في الاتجاه العمودي في بُعد واحد، وكسب المصفوفة كاملة، وكيف يتغير عرض الحزمة عند توجيهها بعيداً عن الاتجاه العمودي.",
+   "eg": "array تمانية في تمانية عند تلاتة ونص gigahertz بتباعد نص طول موجي. قدّر عرض الـ aperture وعرض الـ beam عند نص القدرة في اتجاه الـ broadside في بُعد واحد، والـ gain بتاع الـ array كلها، وعرض الـ beam بيتغير إزاي لما توجّه الـ beam بعيد عن الـ broadside."
+  },
+  "ml_wireless-003": {
+   "a": [
+    "Rel-18 studied (TR 38.843) two CSI use cases: spatial-frequency CSI compression with a two-sided model (UE encoder, gNB decoder) and time-domain CSI prediction with a one-sided, UE-side model",
+    "aim: better reconstruction accuracy (SGCS) or throughput than the Type II codebooks at the same or lower feedback overhead, and less CSI ageing with prediction",
+    "two-sided models need training collaboration between UE and network vendors (joint or separate, sequential training; dataset or model exchange), one reason compression stayed a study topic after Rel-18",
+    "generalization across scenarios, antenna configurations and payload sizes",
+    "lifecycle management: data collection, model activation and switching, performance monitoring and fall-back to the codebook"
+   ]
+  },
+  "ml_wireless-004": {
+   "q": "Design a classifier that identifies the modulation (for example BPSK, QPSK, 16-QAM, 64-QAM) of a received signal from its I/Q samples. What inputs or features, model, training data and evaluation would you use, and what would you compare it with?",
+   "ar": "صمّم مصنِّفًا يحدد نوع التضمين (مثل BPSK وQPSK و16-QAM و64-QAM) لإشارة مستقبَلة من عيّنات I/Q الخاصة بها. ما المدخلات أو الخصائص والنموذج وبيانات التدريب وطريقة التقييم التي تستخدمها، وبماذا تقارنه؟",
+   "eg": "صمم modulation classifier بيعرف نوع الـ modulation (زي BPSK وQPSK و16-QAM و64-QAM) لإشارة مستقبَلة من الـ I/Q samples بتاعتها. هتستخدم إيه كـ inputs أو features، وأنهي model، وأنهي training data، وهتعمل evaluation إزاي، وهتقارنه بإيه؟",
+   "a": [
+    "inputs: hand-made features such as higher-order cumulants into a small classifier, or raw I/Q into a CNN",
+    "training data that varies SNR, CFO, timing and phase offset and channel, so the model does not learn one condition",
+    "evaluate accuracy against SNR with a confusion matrix, on held-out conditions (other channels, over-the-air captures) to test generalization",
+    "compare with likelihood-based classifiers (maximum likelihood is optimal when the model is known but costly and sensitive to mismatch)"
+   ]
+  },
+  "ml_wireless-012": {
+   "a": [
+    "input is the precoder or eigenvector per subband in the spatial-frequency domain, or its angle-delay transform",
+    "the UE encoder compresses to a short latent vector that is quantized (scalar or vector quantization, trained with the quantizer in the loop) and sent over uplink feedback",
+    "payload: a fixed number of bits, typically tens to a few hundred per report (the range evaluated in TR 38.843), chosen to match the Type II overhead it replaces, with a few configurable sizes",
+    "the gNB decoder reconstructs the precoder, trained jointly with the encoder to maximise cosine similarity (SGCS) or minimise a related loss such as NMSE",
+    "two-sided models need coordination: training across vendors or a dataset and model sharing process in 3GPP discussions",
+    "compare against Rel-16/17 Type-II codebooks at the same overhead using throughput or SGCS",
+    "check generalisation across scenarios, UE speeds and antenna configurations"
+   ]
+  },
+  "ml_wireless-019": {
+   "q": "A neural demapper has 500k parameters and must run on every resource element of a 100 MHz NR carrier with 30 kHz subcarrier spacing (273 PRBs), 28 symbols per millisecond. Estimate the compute in multiply-accumulates per second and say whether it is realistic in a UE.",
+   "ar": "لدى demapper عصبي خمسمئة ألف معامل ويجب أن يعمل على كل عنصر مورد في حامل NR بعرض مئة megahertz وتباعد حوامل فرعية ثلاثين kilohertz (مئتان وثلاثة وسبعون PRB)، ثمانية وعشرون رمزًا في كل millisecond. قدّر الحمل الحسابي بعدد عمليات multiply-accumulate في الثانية وقل هل هو واقعي في UE.",
+   "eg": "neural demapper فيه خمسمية ألف parameter ولازم يشتغل على كل resource element في NR carrier عرضه مية megahertz والـ subcarrier spacing تلاتين kilohertz (ميتين تلاتة وسبعين PRB)، تمانية وعشرين symbol في كل millisecond. قدّر الـ compute بعدد الـ multiply-accumulates في الثانية وقول هل ده واقعي في UE."
+  },
+  "ml_wireless-032": {
+   "q": "Estimate the overhead saved when an AI model needs only 16 of 64 SSB-like beam measurements to predict the best beam, if each measurement takes one OFDM symbol at 30 kHz subcarrier spacing and the burst is repeated every 20 ms.",
+   "ar": "قدّر الحمل الذي يُوفَّر عندما يحتاج نموذج ذكاء اصطناعي إلى ست عشرة فقط من أربعة وستين قياس حزمة شبيهة بـ SSB للتنبؤ بأفضل حزمة، إذا كان كل قياس يستغرق رمز OFDM واحدًا والتباعد بين الحوامل ثلاثون kHz وتتكرر الرشقة كل عشرين millisecond.",
+   "eg": "قدّر الـ overhead اللي بيتوفر لما AI model يحتاج ستاشر بس من أربعة وستين قياس beam شبه SSB عشان يتنبأ بأحسن beam، لو كل قياس بياخد OFDM symbol واحد والـ subcarrier spacing تلاتين kHz والـ burst بيتكرر كل عشرين millisecond.",
+   "a": [
+    "exhaustive sweep needs 64 symbols versus 16 with prediction: a 4 to 1 cut in measurement resources and UE measurement power",
+    "with 30 kHz subcarrier spacing one symbol is about 36 micro seconds, so 64 symbols take about 2.3 ms and 16 symbols about 0.57 ms",
+    "over a 20 ms period overhead falls from about 11.4 percent to about 2.9 percent of time",
+    "trade the saving against accuracy: top-1 or top-K accuracy and mean RSRP loss in dB versus the exhaustive sweep",
+    "fall-back sweeps are needed on a schedule or when quality drops",
+    "64 SSB beams are an FR2 case at 120 kHz SCS, about 8.9 micro second symbols, so times shrink 4 times but the 4 to 1 saving holds"
+   ]
+  },
+  "multirate-011": {
+   "a": [
+    "design a lowpass FIR with cutoff about 0.8 * Fs/(2M) and enough taps for stopband attenuation",
+    "filter with lfilter or convolve, then keep every Mth sample, x[::M]",
+    "account for filter group delay of (N-1)/2 samples when aligning outputs",
+    "prefer library routines: scipy.signal.resample_poly is a polyphase FIR that does not compute the discarded samples; scipy.signal.decimate defaults to an order-8 Chebyshev type I IIR with zero-phase filtering and should be applied in stages when M is above about 13"
+   ]
+  },
+  "multirate-014": {
+   "q": "Convert 96 kHz audio to 44.1 kHz with a single-stage polyphase rational resampler. Assume a 20 kHz passband and about 100 dB of stopband attenuation. What ratio, prototype filter length (Kaiser estimate) and multiplies per output sample should you expect, and how could you cut the cost?",
+   "ar": "حوّل صوتاً من ستة وتسعين kilohertz إلى أربعة وأربعين فاصل واحد kilohertz بمُعيد عينات polyphase نسبي من مرحلة واحدة. افترض نطاق تمرير حتى عشرين kilohertz وتخميداً نحو مئة ديسيبل في نطاق الإيقاف. ما النسبة وطول المرشح النموذجي (بتقدير Kaiser) وعدد عمليات الضرب لكل عينة خرج المتوقع، وكيف يمكنك خفض الكلفة؟",
+   "eg": "حوّل صوت من ستة وتسعين kilohertz لأربعة وأربعين وواحد من عشرة kilohertz بـ polyphase rational resampler من stage واحدة. افترض passband لحد عشرين kilohertz وحوالي مية ديسيبل attenuation في الـ stopband. النسبة كام، وطول الـ prototype filter كام (بتقدير Kaiser)، وكام عملية ضرب لكل عينة خرج تتوقع، وإزاي ممكن تقلل التكلفة؟"
+  },
+  "multirate-017": {
+   "q": "You need a fractional delay of 0.37 samples on a complex baseband signal that is 10 MHz wide (band edge at 5 MHz), sampled at 40 Msps. Compare linear interpolation with a Farrow filter.",
+   "ar": "تحتاج إلى تأخير كسري قدره صفر فاصل سبعة وثلاثون عينة على إشارة complex baseband عرضها عشرة megahertz (حافة النطاق عند خمسة megahertz) مأخوذة عند أربعين مليون عينة في الثانية. قارن بين الاستكمال الخطي ومرشح Farrow.",
+   "eg": "محتاج fractional delay بسبعة وتلاتين من مية عينة على إشارة complex baseband عرضها عشرة megahertz (الـ band edge عند خمسة megahertz) مأخوذة عند أربعين مليون عينة في التانية. قارن بين الـ linear interpolation وفلتر Farrow.",
+   "a": [
+    "linear interpolation is a 2-tap filter with droop and image error; at the band edge 5 MHz (0.125 Fs) its gain falls about 0.64 dB and the complex error is about 7% (about -23 dB), so the error grows with frequency",
+    "Farrow uses polynomial branches in the delay mu: y = sum of mu^m * (FIR_m * x), so mu is a single runtime parameter",
+    "cubic Lagrange Farrow with 4 taps gives an error of about 0.8% (about -42 dB) at 5 MHz, because the band edge (0.125 Fs) is a little above 0.1 Fs; a tighter error target needs more taps, higher order or oversampling",
+    "ideal fractional delay is a sinc shifted by 0.37 samples, truncated and windowed; Farrow approximates it for any mu without coefficient redesign"
+   ]
+  },
+  "multirate-019": {
+   "a": [
+    "a naive FIR running at 100 Msps with, say, 64 taps needs 64 multiplies per input sample, about 6.4 billion MAC/s; a polyphase decimating FIR computes only the kept outputs, 64 x 6.25 Msps = about 400 million MAC/s (half that using coefficient symmetry)",
+    "a CIC uses only adders and registers: N integrators at the input rate and N combs at the low rate (6.25 Msps), no multipliers",
+    "for, say, N = 4 that is about 400 million adds/s at the input rate plus 25 million adds/s at the low rate, and adders are far cheaper than multipliers",
+    "tradeoff is passband droop, limited attenuation of alias bands near the output Nyquist, and bit growth of N log2(R) = 16 bits"
+   ]
+  },
+  "ofdm-002": {
+   "a": [
+    "15 kHz subcarrier spacing, so the useful symbol is 1/15 kHz = 66.7 us, plus CP",
+    "100 RBs x 12 = 1200 used subcarriers (18 MHz occupied), the rest of the 20 MHz is guard band",
+    "FFT 2048 is the next power of two above 1200 used subcarriers",
+    "sampling rate = FFT size x spacing = 2048 x 15 kHz = 30.72 MHz"
+   ]
+  },
+  "ofdm-010": {
+   "a": [
+    "Lower PAPR, so less PA back-off: pick it for a power-limited transmitter",
+    "Similar total complexity to OFDM (one FFT and one IFFT), but in plain SC-FDE both sit in the receiver, so the transmitter is simple",
+    "Cost: a linear FDE enhances noise at deep spectral nulls (MMSE trades this for residual ISI) and there is no per-subcarrier bit or power loading, so coded OFDM with adaptive loading does better on highly frequency-selective channels, especially with high-order modulation",
+    "OFDM is more flexible for frequency-domain scheduling and per-subcarrier MIMO",
+    "Examples: satellite links, the LTE and NR uplink (DFT-spread OFDM, a single-carrier-like waveform), mmWave single-carrier modes such as 802.11ad"
+   ]
+  },
+  "ofdm-028": {
+   "q": "Using NR numerologies, choose the subcarrier spacing and the CP type (normal or extended) for a 5.9 GHz vehicle link at 250 km/h with a maximum excess delay of 3 microseconds. Justify the choice with numbers.",
+   "ar": "باستخدام numerologies الخاصة بـ NR، اختر تباعد الموجات الحاملة ونوع CP (عادي أو ممتد) لوصلة مركبات عند خمسة فاصل تسعة gigahertz وسرعة مئتين وخمسين kilometers في الساعة وأقصى تأخير زائد قدره ثلاث ميكروثوانٍ. علّل اختيارك بالأرقام.",
+   "eg": "باستخدام الـ numerologies بتاعة NR، اختار الـ subcarrier spacing ونوع الـ CP (normal ولا extended) لـ vehicle link عند خمسة وتسعة من عشرة gigahertz وسرعة متتين وخمسين kilometers في الساعة وأقصى excess delay تلات ميكروثانية. برّر اختيارك بالأرقام."
+  },
+  "ofdm-029": {
+   "q": "Write Python (NumPy) code, or clear pseudocode, that simulates an OFDM link over a multipath channel whose length exceeds the CP and measures the resulting SIR (no noise). Show the main steps: symbol generation, channel, receiver, and how you compute the SIR and sweep the CP length.",
+   "ar": "اكتب شيفرة Python (NumPy) أو pseudocode واضحاً يحاكي وصلة OFDM عبر قناة متعددة المسارات يتجاوز طولها CP ويقيس SIR الناتج (من دون ضوضاء). بيّن الخطوات الرئيسية: توليد الرموز، والقناة، والمستقبل، وكيف تحسب SIR وتمسح طول CP.",
+   "eg": "اكتب كود Python (NumPy) أو pseudocode واضح يعمل simulation للينك OFDM على قناة multipath طولها أكبر من الـ CP، ويقيس الـ SIR الناتج (من غير noise). وضّح الخطوات الأساسية: توليد الـ symbols، والقناة، والـ receiver، وإزاي بتحسب الـ SIR وتعمل sweep لطول الـ CP."
+  },
+  "ofdm-034": {
+   "a": [
+    "starting early, still inside the CP, only multiplies each subcarrier by a linear phase ramp, which channel estimation absorbs",
+    "starting late takes samples from the next symbol, so ISI and ICI appear",
+    "early timing is safe only while the window stays within the ISI-free part of the CP, after the channel's delay spread",
+    "target the window start a few samples earlier than the estimated symbol start, so it sits inside the ISI-free part of the CP with margin for estimate jitter",
+    "track the timing drift with pilots and re-center when the channel delay profile changes"
+   ]
+  },
+  "oran_vran-004": {
+   "q": "In C, write code that extracts the 12-bit section ID and the 10-bit start PRB from the 4-byte section header of an O-RAN user-plane packet. The header is big-endian and holds, from the most significant bit: sectionId (12 bits), rb (1 bit), symInc (1 bit), startPrbu (10 bits), numPrbu (8 bits). What do you watch for?",
+   "ar": "اكتب بلغة C كودًا يستخرج section ID بطول اثني عشر بت وstart PRB بطول عشرة بت من الـ section header ذي الأربعة بايت في حزمة user-plane من O-RAN. الـ header بترتيب big-endian ويحوي، بدءًا من البت الأعلى: sectionId (اثنا عشر بت)، وrb (بت واحد)، وsymInc (بت واحد)، وstartPrbu (عشرة بت)، وnumPrbu (ثمانية بت). وما الذي تنتبه له؟",
+   "eg": "اكتب بلغة C كود يطلّع الـ section ID اللي طوله اتناشر بت، والـ start PRB اللي طوله عشرة بت، من الـ section header بتاع الأربع بايت في packet من الـ user-plane في O-RAN. الـ header بترتيب big-endian وفيه، من أعلى بت: sectionId (اتناشر بت)، وrb (بت واحد)، وsymInc (بت واحد)، وstartPrbu (عشرة بت)، وnumPrbu (تمن بت). وإيه اللي بتاخد بالك منه؟"
+  },
+  "oran_vran-005": {
+   "a": [
+    "273 PRBs times 12 subcarriers is 3276 per symbol, with 14 symbols per 0.5 ms slot, so 28000 symbols per second and about 91.7 million resource elements per second",
+    "16-bit I plus 16-bit Q is 32 bits, so 91.7e6 times 32 is about 2.9 Gbit/s per layer, before headers",
+    "9-bit mantissas plus one exponent byte per PRB are 224 bits per 12 elements, giving about 1.7 Gbit/s per layer",
+    "multiply by layers or antenna streams, 4 layers needing roughly 6.9 Gbit/s compressed (11.7 Gbit/s uncompressed), so a 10 Gbit/s link carries 4 layers only with compression",
+    "add eCPRI, Ethernet and O-RAN header overhead, and C-plane traffic"
+   ]
+  },
+  "oran_vran-016": {
+   "a": [
+    "category A radio units do no precoding: the DU precodes and sends one IQ stream per precoded stream (antenna port), so fronthaul load scales with the number of precoded streams",
+    "category B radio units do the precoding: the DU sends the spatial layers, with precoding and beamforming information on the C-plane",
+    "fronthaul then scales with layers, not precoded streams: for example 8 layers instead of 32 streams is about four times less; beamforming in the RU with weights from the DU exists in both categories, so neither needs one stream per antenna element",
+    "unprecoded layers are still constellation points, so modulation compression can be used, which cuts the bits per sample further",
+    "the cost is more processing, calibration and weight handling in the RU, more C-plane traffic, and harder multi-vendor interoperability"
+   ]
+  },
+  "oran_vran-024": {
+   "a": [
+    "option 2 is the F1 CU-DU split above RLC: MAC and HARQ stay in the DU at the remote side, so latency tolerance is milliseconds and bandwidth is low, near user throughput",
+    "option 6 splits at MAC and PHY, with small bandwidth near the transport block rate, but HARQ is in the central MAC, so the tight HARQ timing crosses the interface",
+    "option 7.2x carries frequency-domain IQ, bandwidth scaling with layers or streams and occupied bandwidth, and a latency budget of the order of 100 microseconds one-way",
+    "option 8 carries time-domain IQ as in CPRI, with the highest bandwidth, constant with load and scaling with antennas and sample rate",
+    "in options 6, 7.2x and 8 the HARQ loop crosses the fronthaul, which limits fibre length to roughly 10 to 20 km, so lower splits trade centralization and coordination gain for fibre and latency demands"
+   ]
+  },
+  "probability-001": {
+   "a": [
+    "Sum of many independent thermal contributions (central limit theorem)",
+    "analytically tractable: fully described by mean and covariance, stays Gaussian through linear filters, gives closed-form Q-function error rates",
+    "for a given noise power, Gaussian is the worst case (maximum entropy), so a design made for it is conservative",
+    "Gaussian describes the amplitude distribution; white (flat spectrum) is a separate property, and impulsive noise or interference can break the Gaussian model"
+   ]
+  },
+  "probability-002": {
+   "q": "Express the BER of BPSK in AWGN in terms of the Q-function, and state roughly what Eb/N0 in dB is needed for a BER of 1e-5.",
+   "ar": "عبّر عن BER لـ BPSK في AWGN بدلالة دالة Q، واذكر تقريبًا قيمة Eb/N0 بالديسيبل اللازمة للحصول على BER يساوي 1e-5.",
+   "eg": "عبّر عن الـ BER لـ BPSK في AWGN بدلالة الـ Q-function، وقول تقريبًا الـ Eb/N0 بالـ dB اللي محتاجها عشان توصل لـ BER بـ 1e-5."
+  },
+  "probability-003": {
+   "a": [
+    "Average the AWGN result Q(sqrt(2 gamma)) over the exponential distribution of the instantaneous SNR gamma, whose mean is g = average Eb/N0",
+    "Pb = 0.5(1 - sqrt(g/(1+g))), about 1/(4g) at high SNR",
+    "BER falls only as 1/SNR: one decade per 10 dB (diversity order 1), instead of the exponential fall in AWGN",
+    "errors are dominated by deep fades, so diversity (order L gives slope L) is needed rather than more power"
+   ]
+  },
+  "probability-005": {
+   "a": [
+    "MAP maximises the posterior p(s|r), i.e. p(r|s) p(s), so it uses the priors and minimises the probability of error",
+    "ML maximises the likelihood p(r|s) and ignores the priors",
+    "the two are the same when symbols are equiprobable; in AWGN ML is then minimum-distance detection",
+    "MAP matters when priors are unequal or available from a decoder: soft-output (BCJR) and iterative decoding"
+   ]
+  },
+  "probability-009": {
+   "q": "You estimate a channel gain h from N pilot observations x[n] = h + w[n] (unit pilots, w[n] white Gaussian noise of variance sigma^2) and have a zero-mean Gaussian prior on h with variance sigma_h^2. How do the MLE and MAP estimates differ, and when do they coincide?",
+   "ar": "تقدّر كسب قناة h من N مشاهدة بيلوت x[n] = h + w[n] (بيلوتات وحدية، وw[n] ضوضاء غاوسية بيضاء تباينها sigma^2) ولديك توزيع مسبق غاوسي صفري المتوسط لـ h تباينه sigma_h^2. بماذا يختلف مقدّرا MLE وMAP، ومتى يتطابقان؟",
+   "eg": "بتقدّر channel gain h من N ملاحظة pilot x[n] = h + w[n] (unit pilots، وw[n] white Gaussian noise الـ variance بتاعها sigma^2) وعندك prior Gaussian متوسطه صفر لـ h والـ variance بتاعه sigma_h^2. إيه الفرق بين MLE وMAP، وإمتى بيتطابقوا؟"
+  },
+  "probability-010": {
+   "a": [
+    "error counts are roughly Poisson, so a count K has a standard deviation of about sqrt(K): 25 plus or minus 5, 30 plus or minus 5.5",
+    "the difference of 5 has a standard deviation of about sqrt(55), roughly 7.4, so it is under one sigma and not significant",
+    "relative accuracy of one estimate is about 1/sqrt(K), 20 percent at 25 errors",
+    "to resolve a 20 percent difference at about 2 sigma, need 0.2 K > 2 sqrt(2.2 K), so K above 220, roughly 220 or more errors per variant",
+    "use common random numbers (same seeds and noise) for both variants to reduce the variance of the difference"
+   ]
+  },
+  "probability-012": {
+   "q": "Using the bound Q(x) <= 0.5 exp(-x^2/2), estimate the BPSK bit error rate at an Eb/N0 of 9.6 dB. How loose is the bound compared with the exact value (use a Q table or a tighter large-x approximation of Q(x), and say which), and why are such bounds still useful?",
+   "ar": "باستخدام الحد Q of x أقل من أو يساوي نصف e أس سالب x squared على اثنين، قدّر BER لـ BPSK عند Eb على N صفر يساوي تسعة فاصلة ستة dB. إلى أي حد يكون الحد فضفاضًا مقارنة بالقيمة الدقيقة (استخدم جدول Q أو تقريبًا أدق لـ Q of x عند x الكبيرة، واذكر أيهما استخدمت)، ولماذا تظل مثل هذه الحدود مفيدة؟",
+   "eg": "باستخدام الـ bound Q of x أقل من أو بيساوي نص e أس سالب x squared على اتنين، قدّر BER لـ BPSK عند Eb على N صفر بيساوي تسعة فاصلة ستة dB. الـ bound ده loose قد إيه مقارنة بالقيمة الدقيقة (استخدم Q table أو approximation أدق لـ Q of x عند x الكبيرة، وقول استخدمت أنهي واحد)، وليه الـ bounds دي لسه مفيدة؟",
+   "a": [
+    "BPSK BER is Q(sqrt(2 Eb/N0)); 9.6 dB is 9.12 linear, so the argument is sqrt(18.2), about 4.27",
+    "the bound gives 0.5 exp(-9.12), about 5.5e-5",
+    "the exact Q(4.27) is about 1e-5, so the bound is about 5.6 times loose but has the right exponent",
+    "the approximation Q(x) about exp(-x^2/2) / (x sqrt(2 pi)) gives about 1.0e-5, accurate for large x",
+    "bounds give closed-form exponents for union bounds and diversity analysis, such as pairwise error probability in coded or fading systems"
+   ]
+  },
+  "probability-016": {
+   "q": "A scalar state follows a random walk x[k] = x[k-1] + w (process variance Q) and is measured as z[k] = x[k] + v (measurement variance R). Write the Kalman predict step, derive the measurement update by minimising the posterior variance, and explain what the Kalman gain does.",
+   "ar": "تتبع حالة قياسية مسار random walk وفق x[k] = x[k-1] + w (تباين العملية Q)، وتُقاس بالعلاقة z[k] = x[k] + v (تباين القياس R). اكتب خطوة التنبؤ في مرشّح Kalman، واشتق تحديث القياس بتصغير التباين اللاحق، واشرح ماذا يفعل كسب Kalman.",
+   "eg": "عندك scalar state ماشية random walk بـ x[k] = x[k-1] + w (الـ process variance هي Q)، وبتتقاس بـ z[k] = x[k] + v (الـ measurement variance هي R). اكتب الـ predict step بتاعة الـ Kalman filter، واشتق الـ measurement update عن طريق تصغير الـ posterior variance، واشرح الـ Kalman gain بيعمل إيه."
+  },
+  "probability-022": {
+   "a": [
+    "mean squared error = variance + bias squared",
+    "an unbiased estimator can have a high variance, and a small bias may reduce MSE overall",
+    "example: LMMSE or regularised channel estimation shrinks the LS estimate toward zero, reducing noise at low SNR",
+    "example: averaging shorter segments (Welch) or smoothing a spectrum estimate across frequency adds bias (coarser resolution, smeared peaks) and reduces variance",
+    "the best trade depends on SNR and the amount of data"
+   ]
+  },
+  "probability-025": {
+   "a": [
+    "state: position, velocity, attitude, and IMU biases (accelerometer and gyroscope) in an error-state or full-state filter",
+    "process model: IMU strapdown propagation with noise from velocity and angle random walk and bias random walk",
+    "measurement: GNSS position and velocity with covariance from the receiver",
+    "use an extended Kalman filter as the system is nonlinear, with outlier gating via the innovation test",
+    "check consistency with NEES and NIS statistics against chi-square bounds",
+    "observability: heading (yaw) and the horizontal accelerometer biases need manoeuvres (horizontal acceleration or turns) to become observable; roll and pitch are observable from gravity even at rest, up to the tilt error caused by horizontal accelerometer bias"
+   ]
+  },
+  "probability-026": {
+   "a": [
+    "for zero or few failures, upper bound for Poisson count is about 3 / N when there are zero errors at 95 percent",
+    "with a few observed errors, use the Clopper-Pearson upper bound or a chi-square formula",
+    "10 errors in 1e6 frames gives a one-sided 95 percent upper bound of about 1.7e-5 (Poisson upper limit about 17.0 events)",
+    "example: zero errors in N frames gives an upper bound 3/N, so 1.5e5 frames suffice for a bound of 2e-5 if there are zero errors",
+    "consider importance sampling for much rarer events",
+    "if the true FER is 1e-5, a 1.5e5-frame run shows at least one error about 78 percent of the time, so plan around 1e6 frames"
+   ]
+  },
+  "propagation-001": {
+   "q": "Compute free-space path loss at 3.5 GHz over 1 km. How does it scale with distance, and how do real environments differ from free space?",
+   "ar": "احسب فقد المسار في الفضاء الحر عند ثلاثة فاصلة خمسة gigahertz على مسافة كيلومتر واحد. كيف يتغير مع المسافة، وكيف تختلف البيئات الحقيقية عن الفضاء الحر؟",
+   "eg": "احسب الـ free-space path loss عند تلاتة فاصلة خمسة gigahertz على مسافة كيلومتر واحد. بيتغير إزاي مع المسافة، والبيئات الحقيقية بتختلف إزاي عن الـ free space؟"
+  },
+  "propagation-003": {
+   "q": "Compute the maximum Doppler shift at 120 km/h at 2 GHz and the coherence time (use Tc = 0.423/fd). What does the coherence time mean for the receiver?",
+   "ar": "احسب أقصى انزياح Doppler عند مئة وعشرين كيلومترًا في الساعة وتردد اثنين gigahertz، ثم احسب زمن التماسك (استخدم Tc يساوي صفر فاصلة أربعمئة وثلاثة وعشرين مقسومًا على fd). ماذا يعني زمن التماسك بالنسبة إلى المستقبِل؟",
+   "eg": "احسب الـ maximum Doppler shift عند مية وعشرين كيلومتر في الساعة وتردد اتنين gigahertz، وبعدين احسب الـ coherence time (استخدم Tc يساوي صفر فاصلة أربعمية تلاتة وعشرين على fd). الـ coherence time معناه إيه بالنسبة للـ receiver؟"
+  },
+  "propagation-007": {
+   "a": [
+    "Higher free-space loss for a fixed antenna gain, because the effective aperture of each element shrinks with wavelength squared",
+    "blockage by bodies, foliage and buildings, with weak diffraction and high penetration loss, so links depend on LOS or strong reflections",
+    "oxygen absorption near 60 GHz and rain attenuation at some bands",
+    "compensated by large arrays and beamforming, which fit in the same physical area",
+    "denser cells."
+   ]
+  },
+  "propagation-008": {
+   "q": "In a Rayleigh fading channel, what is the probability that instantaneous received power falls 10 dB below the mean, and 20 dB below? What does the trend tell you about relying on fade margin alone?",
+   "ar": "في قناة خفوت Rayleigh، ما احتمال أن تنخفض القدرة المستقبَلة اللحظية عشرة dB تحت المتوسط، وعشرين dB تحته؟ ماذا يخبرك هذا الاتجاه عن الاعتماد على هامش الخفوت وحده؟",
+   "eg": "في Rayleigh fading channel، إيه احتمال إن القدرة المستقبَلة اللحظية تنزل عشرة dB تحت المتوسط، وعشرين dB تحته؟ الـ trend ده بيقولك إيه عن الاعتماد على الـ fade margin لوحده؟"
+  },
+  "propagation-014": {
+   "q": "A UE moves at 30 km/h on 3.5 GHz. Compute the maximum Doppler and the coherence time (use Tc of about 0.423 / fd), and compare with a 5 ms CSI reporting period: what does it mean for the reports?",
+   "ar": "يتحرك UE بسرعة ثلاثين كيلومترًا في الساعة عند ثلاثة فاصلة خمسة gigahertz. احسب أقصى Doppler وزمن التماسك (استخدم Tc بقيمة تقارب صفر فاصلة أربعمئة وثلاثة وعشرين مقسومًا على fd)، وقارنه بفترة إبلاغ CSI مدتها خمسة millisecond: ماذا يعني ذلك بالنسبة إلى التقارير؟",
+   "eg": "UE بيتحرك بتلاتين كيلومتر في الساعة عند تلاتة فاصلة خمسة gigahertz. احسب أقصى Doppler وزمن الـ coherence (استخدم Tc حوالي صفر فاصلة أربعمية تلاتة وعشرين على fd)، وقارنه بفترة CSI reporting خمسة millisecond: ده معناه إيه بالنسبة للـ reports؟"
+  },
+  "propagation-015": {
+   "q": "An urban channel has 1 microsecond RMS delay spread. Estimate the coherence bandwidth (state the definition you use) and decide whether an NR 20 MHz carrier with 15 kHz subcarrier spacing, and one resource block of it, are flat.",
+   "ar": "قناة حضرية فيها انتشار تأخير RMS قدره واحد microsecond. قدّر عرض نطاق التماسك (واذكر التعريف الذي تستخدمه)، وقرّر هل حامل NR بعرض عشرين megahertz وبتباعد حوامل فرعية خمسة عشر kilohertz، وكتلة موارد واحدة منه، مسطّحان.",
+   "eg": "قناة urban فيها RMS delay spread واحد microsecond. قدّر الـ coherence bandwidth (وقول التعريف اللي بتستخدمه)، وقرر هل NR carrier عرضه عشرين megahertz بـ subcarrier spacing خمستاشر kilohertz، وresource block واحد منه، flat."
+  },
+  "propagation-024": {
+   "a": [
+    "the stochastic model A draws angular blocking regions around the UE: one self-blocking region with a fixed 30 dB loss and several (K = 4) non-self-blocking regions whose loss comes from a simplified knife-edge formula in angle, and attenuates clusters whose arrival angles fall inside them",
+    "the geometric model B places rectangular blocking screens, such as people or vehicles, at explicit positions and computes knife-edge diffraction attenuation from the four edges",
+    "model A is generic and computationally cheap, suited to large system-level studies where only blockage statistics matter",
+    "model B gives time and space consistent blockage for moving blockers, so it suits beam tracking and beam recovery studies",
+    "only the 30 dB self-blocking is fixed: the non-self-blocking loss in both models depends on wavelength (higher frequency, deeper shadow) and on geometry and orientation, and both need a realistic blocker number, size and distance"
+   ]
+  },
+  "protocol_stack-007": {
+   "a": [
+    "the UE sends RRC Connection Request on the common control channel (SRB0) as Msg3 of random access, carrying the UE identity (S-TMSI or a random value) and the establishment cause",
+    "the eNB answers with RRC Connection Setup, giving SRB1 and radio resource configuration",
+    "the UE replies with RRC Connection Setup Complete carrying the first NAS message, such as the attach request, and the selected PLMN",
+    "then the eNB sends the initial UE message over S1, and security activation and reconfiguration follow"
+   ]
+  },
+  "protocol_stack-008": {
+   "q": "In C, write a function that tells whether an LTE RLC acknowledged-mode sequence number with 10-bit numbering lies inside the receiving window. Explain the wrap-around handling.",
+   "ar": "بلغة C، اكتب دالة تحدد هل رقم تسلسل RLC في الوضع المؤكَّد في LTE بترقيم عشرة بتات يقع داخل نافذة الاستقبال. اشرح التعامل مع الالتفاف.",
+   "eg": "بلغة C، اكتب function تحدد هل الـ LTE RLC acknowledged mode sequence number بترقيم عشر bits واقع جوه الـ receiving window. اشرح التعامل مع الـ wrap-around."
+  },
+  "protocol_stack-012": {
+   "a": [
+    "on handover, RLC is re-established and PDCP is re-established with new keys, but for acknowledged-mode bearers the PDCP sequence number and COUNT state are kept, so numbering continues",
+    "the source forwards undelivered and unacknowledged packets with their PDCP sequence numbers to the target over X2 or Xn, with an SN status transfer",
+    "a PDCP status report tells the peer which packets were received, so only the missing ones are retransmitted",
+    "the receiver reorders and discards duplicates using the sequence numbers",
+    "security COUNT must stay in step, or ciphered packets become garbage"
+   ]
+  },
+  "protocol_stack-021": {
+   "a": [
+    "check whether the QCI 1 dedicated bearer was admitted at the target cell and survived handover, since a lost bearer leaves voice without its guaranteed bearer",
+    "check the path switch after handover: whether the serving gateway moved the downlink tunnel (TEID and address) to the target eNB and whether data forwarding worked, since a failed path switch stops one direction only",
+    "check PDCP in the failing direction: COUNT or security key mismatch after handover gives deciphering garbage, and a ROHC context that was not re-established drops packets; also check SPS or grant configuration in uplink",
+    "check for SRVCC or fallback to circuit voice and whether the correct leg was switched",
+    "check SIP and SDP for a changed media address or port (re-INVITE), and the media anchor in the IMS core",
+    "compare RTP sequence numbers and timestamps at several points of the path to find where the packets stop"
+   ]
+  },
+  "protocol_stack-028": {
+   "q": "A TCP flow stalls periodically over RLC AM with a 512 PDU window of 1500 byte PDUs and a 50 ms RLC status round trip. Estimate the window-limited rate and explain the stall.",
+   "ar": "تدفق TCP يتوقف دوريًا عبر RLC AM بنافذة خمسمئة واثني عشر PDU، حجم كل PDU ألف وخمسمئة بايت، وزمن ذهاب وإياب لتقارير الحالة في RLC قدره خمسين milliseconds. قدّر المعدل المحدود بالنافذة واشرح التوقف.",
+   "eg": "TCP flow بيقف دوريًا عبر RLC AM بـ window خمسمية واتناشر PDU، كل PDU ألف وخمسمية byte، وRLC status round trip خمسين milliseconds. قدّر الـ rate المحدود بالـ window واشرح ليه بيقف."
+  },
+  "protocol_stack-031": {
+   "a": [
+    "long-term key K in SIM and core gives CK and IK through AKA, then a core key: KASME in LTE, KAUSF to KSEAF to KAMF in 5G",
+    "from the core key come the NAS encryption and NAS integrity keys, which protect NAS signalling between the UE and the MME or AMF",
+    "the base-station key, KeNB or KgNB, is also derived from the core key, and from it the RRC encryption, RRC integrity and user-plane encryption keys used in PDCP (plus user-plane integrity in 5G)",
+    "algorithms are AES, SNOW 3G or ZUC, and the inputs are COUNT, bearer identity, direction and the key",
+    "an integrity failure comes from a COUNT mismatch, wrong key after handover, or a corrupted or replayed message",
+    "failure on an RRC message makes the UE treat it as a failure and trigger re-establishment or release"
+   ]
+  },
+  "radar-003": {
+   "q": "Using the radar range equation, how much weaker is the echo from the same point target when its range doubles? If you then add 12 dB of transmit power, by what factor does the detection range grow, and what does that tell you about buying range with power?",
+   "ar": "باستخدام معادلة مدى الرادار، كم يضعف الصدى من الهدف النقطي نفسه عندما يتضاعف مداه؟ إذا أضفت بعد ذلك اثني عشر ديسيبل من القدرة المرسلة، فبأي عامل يزداد مدى الكشف، وماذا يخبرك ذلك عن شراء المدى بالقدرة؟",
+   "eg": "باستخدام radar range equation، الصدى من نفس الـ point target بيضعف قد إيه لما المدى بتاعه يتضاعف؟ لو بعد كده زوّدت اتناشر ديسيبل من القدرة المرسلة، مدى الـ detection بيزيد كام مرة، وده بيقولك إيه عن إنك تشتري المدى بالقدرة؟"
+  },
+  "radar-007": {
+   "q": "In Python with numpy, you are given a complex array of shape (num_chirps, samples_per_chirp) from an FMCW radar. Write the code (a short function) that returns a range-Doppler map in dB, and say what each step is for.",
+   "ar": "في Python مع numpy، لديك مصفوفة مركبة بالشكل عدد النبضات في عدد العينات لكل نبضة قادمة من رادار FMCW. اكتب الكود (دالة قصيرة) الذي يُرجع خريطة المدى والدوبلر range-Doppler map بوحدة dB، واذكر الغرض من كل خطوة.",
+   "eg": "في Python مع numpy، معاك array مركّبة شكلها عدد الـ chirps في عدد العينات لكل chirp جاية من رادار FMCW. اكتب الكود (function قصيرة) اللي بترجّع range-Doppler map بالـ dB، وقول كل خطوة لازمتها إيه."
+  },
+  "radar-021": {
+   "q": "A radar coherently integrates 64 pulses. What SNR gain do you get, and by what factor does the detection range for the same target grow at the same Pfa and Pd?",
+   "ar": "رادار يجمع أربعاً وستين نبضة بشكل coherent. كم يبلغ كسب SNR، وبأي عامل يزداد مدى اكتشاف الهدف نفسه عند نفس P F A ونفس P D؟",
+   "eg": "رادار بيعمل coherent integration لأربعة وستين نبضة. هتكسب كام في الـ SNR، ومدى الـ detection لنفس الهدف بيزيد كام مرة بنفس الـ P F A والـ P D؟"
+  },
+  "radar-026": {
+   "a": [
+    "range-Doppler and omega-k are frequency-domain and fast, but both assume a straight, uniformly sampled flight path",
+    "range-Doppler needs range cell migration correction and its approximations hold only for modest aperture and squint",
+    "omega-k handles wide beams and large squint exactly on a straight path, via Stolt interpolation",
+    "backprojection handles arbitrary geometry and motion accurately but costs O(N^3) per image, mitigated by fast factorized variants",
+    "so choose backprojection for a wide-aperture, curved path, since the frequency-domain methods break when the track is not straight",
+    "motion compensation and autofocus such as PGA matter whichever you pick"
+   ]
+  },
+  "radar-031": {
+   "a": [
+    "target moves across range cells over the dwell, so its energy smears in range and each cell holds only part of the dwell, losing coherent gain and broadening the Doppler peak",
+    "in the range-frequency domain the walk is a phase term coupling fast (range) frequency with slow time; the Doppler shift scales with instantaneous frequency",
+    "keystone transform rescales slow-time per fast-frequency to remove the linear range walk without knowing velocity",
+    "after correction integrate coherently along the target path",
+    "Doppler ambiguity needs the fold number, and acceleration (Doppler-frequency migration) needs a Doppler-rate search such as generalized Radon-Fourier or fractional FT"
+   ]
+  },
+  "radar-033": {
+   "a": [
+    "low PRF gives unambiguous range but ambiguous Doppler; high PRF gives unambiguous Doppler but ambiguous range",
+    "medium PRF has both ambiguous, giving a good compromise for detection, clutter and processing load",
+    "for a ground-based surveillance radar range comes first: pick low PRF, with PRF <= c / (2 R_max) so range is unambiguous, accept ambiguous Doppler and use MTI with staggered PRF to move the blind speeds",
+    "using several PRFs gives different folded ranges or velocities, resolved via Chinese remainder theorem or lookup",
+    "blind ranges and blind speeds differ per PRF, so combining PRFs reduces missed detections",
+    "clutter Doppler placement relative to PRF affects filter design"
+   ]
+  },
+  "radar-035": {
+   "type": "concept"
+  },
+  "ran_optimization-002": {
+   "q": "Define RRC setup success rate, E-RAB setup success rate and drop rate, say which KPI family each belongs to, name the other KPI families, and say how these KPIs are computed and monitored.",
+   "ar": "عرّف نسبة نجاح إعداد RRC، ونسبة نجاح إعداد E-RAB، ومعدل الانقطاع drop rate، وبيّن إلى أي عائلة من المؤشرات ينتمي كل منها، واذكر عائلات المؤشرات الأخرى، وبيّن كيف تُحسب هذه المؤشرات وتُراقَب.",
+   "eg": "عرّف نسبة نجاح RRC setup، ونسبة نجاح E-RAB setup، والـ drop rate، وقول كل واحد فيهم بيتبع أنهي عيلة من الـ KPIs، واذكر عيلات الـ KPIs التانية، وقول الـ KPIs دي بتتحسب وبتتراقب إزاي."
+  },
+  "ran_optimization-005": {
+   "a": [
+    "PCI collision, same PCI on cells that overlap, leads to cells being confused in measurements and handover",
+    "PCI confusion is two neighbours of one cell having the same PCI, so the serving cell cannot tell which one the UE reported and may hand over to the wrong one",
+    "in LTE the PSS sequence is chosen from PCI mod 3, so neighbours with the same value use the same PSS and interfere in synchronization",
+    "the LTE CRS frequency shift is PCI mod 6, and with two or more antenna ports cells with the same PCI mod 3 have colliding CRS, which hurts channel estimation and the SINR and CQI the UE measures",
+    "planning keeps direct neighbours, especially sectors of one site, on different PCI mod 3, and reuses a PCI only at a distance large enough to avoid overlap",
+    "related rules: the uplink DMRS group uses PCI mod 30, and the NR PBCH DMRS shift is PCI mod 4"
+   ]
+  },
+  "ran_optimization-013": {
+   "type": "concept"
+  },
+  "ran_optimization-015": {
+   "q": "NR SSB-RSRP is -95 dBm on a 3.5 GHz TDD carrier, but uplink throughput is poor, while LTE FDD at 1.8 GHz on the same site was fine. Estimate the extra path loss at 3.5 GHz, explain what else differs for the uplink, and say what you would do and check.",
+   "ar": "قيمة NR SS-RSRP تساوي سالب خمسة وتسعين dBm على حامل TDD عند ثلاثة فاصلة خمسة gigahertz، لكن إنتاجية الـ uplink ضعيفة، بينما كان LTE FDD عند واحد فاصلة ثمانية gigahertz على الموقع نفسه جيدًا. قدّر فقد المسار الإضافي عند ثلاثة فاصلة خمسة gigahertz، واشرح ما الذي يختلف أيضًا في الـ uplink، وبيّن ما الذي ستفعله وتفحصه.",
+   "eg": "الـ NR SS-RSRP بتساوي سالب خمسة وتسعين dBm على carrier TDD عند تلاتة فاصلة خمسة gigahertz، بس الـ uplink throughput ضعيف، في حين إن الـ LTE FDD عند واحد فاصلة تمانية gigahertz على نفس الـ site كان كويس. قدّر الـ path loss الزيادة عند تلاتة فاصلة خمسة gigahertz، واشرح إيه كمان اللي بيختلف في الـ uplink، وقول هتعمل إيه وهتشيك على إيه."
+  },
+  "ran_optimization-019": {
+   "q": "With a maximum allowed path loss of 127 dB, estimate the urban macro cell radius at 3.5 GHz and at 1.8 GHz using 3GPP UMa NLOS: PL = 13.54 + 39.08 log10(d) + 20 log10(fc), with d in metres and fc in GHz. Then compare the number of sites needed for the same area.",
+   "ar": "بحد أقصى مسموح للفقد في المسار مئة وسبعة وعشرون ديسيبل، قدّر نصف قطر الخلية macro الحضرية عند ثلاثة فاصلة خمسة gigahertz وعند واحد فاصلة ثمانية gigahertz، باستخدام 3GPP UMa NLOS، حيث الفقد PL يساوي ثلاثة عشر فاصلة أربعة وخمسين زائد تسعة وثلاثين فاصلة صفر ثمانية ضرب log عشرة للمسافة d، زائد عشرين ضرب log عشرة للتردد fc، على أن تكون d بالمتر وfc بالـ gigahertz. ثم قارن عدد المواقع المطلوبة لتغطية المساحة نفسها.",
+   "eg": "لو أقصى path loss مسموح بيه مية وسبعة وعشرين ديسيبل، قدّر نصف قطر الـ urban macro cell عند تلاتة فاصلة خمسة gigahertz وعند واحد فاصلة تمانية gigahertz، باستخدام 3GPP UMa NLOS، حيث الـ PL بيساوي تلاتاشر فاصلة أربعة وخمسين زائد تسعة وتلاتين فاصلة صفر تمانية ضرب log عشرة للمسافة d، زائد عشرين ضرب log عشرة للتردد fc، والـ d بالمتر والـ fc بالـ gigahertz. وبعدين قارن عدد الـ sites المطلوبة لنفس المساحة."
+  },
+  "ran_optimization-022": {
+   "a": [
+    "a downlink transmission of one operator hits the uplink reception of the other (base station to base station, the dominant case), and blocking from strong signals desenses the receiver; a UE transmitting uplink also interferes with a nearby UE of the other operator that is receiving downlink",
+    "adjacent-channel leakage ratio of the transmitter and adjacent-channel selectivity of the receiver determine the effect",
+    "best fix is synchronized frame structure with the same uplink-downlink pattern and aligned timing between operators",
+    "otherwise use a guard band, extra filtering, and physical separation or coordinated antenna placement",
+    "regulators often mandate the pattern for this reason, and you verify with spectrum analysis in the uplink"
+   ]
+  },
+  "ran_optimization-023": {
+   "a": [
+    "start from the demand: users in the peak hour, share active at once, and per-user rate, for the uplink as well as downlink",
+    "size the sectors by dividing that demand by the capacity of one sector (bandwidth times the spectral efficiency at the expected SINR and load, per operator and band), plus margin for growth; this gives many small sectors with narrow antennas and spectrum reuse, so interference between sectors needs planning",
+    "active or hybrid DAS carries the signal on fibre, so it has low loss over long runs, makes MIMO and many sectors easier and scales to several operators and bands; passive DAS is cheaper and simpler, but its coax loss and the doubled cabling for MIMO limit it to smaller venues",
+    "small cells offer capacity per unit, but need backhaul and neighbour management",
+    "test the design with a simulation, then with a loaded test event, since a full venue behaves differently from an empty one"
+   ]
+  },
+  "ran_optimization-024": {
+   "a": [
+    "first re-plan the GSM frequency reuse and traffic so that 5 MHz is cleared with acceptable GSM quality",
+    "leave a guard band between the LTE carrier and the remaining GSM carriers, about 200 kHz or more, and check the filters",
+    "if the rollout is area by area, sites at the border that still use GSM on the cleared frequencies cause co-channel interference with LTE, so keep a buffer zone around the refarmed area; also check adjacent-channel interference between LTE and the remaining GSM carriers in both directions, mainly in the uplink from nearby devices",
+    "plan the LTE carrier bandwidth, power and the idle priority against other layers, with coverage of 900 MHz useful for indoor",
+    "monitor the GSM KPIs and LTE load after each step, with a rollback plan"
+   ]
+  },
+  "rf_impairments-006": {
+   "q": "Define IIP3. In terms of IIP3 and the input-referred noise floor N (both in dBm), derive the per-tone input power at which the third-order products equal the noise floor, and the resulting spurious-free dynamic range.",
+   "ar": "عرّف IIP three. بدلالة IIP three وأرضية الضوضاء المُحالة إلى الدخل N (كلاهما بوحدة dBm)، اشتق قدرة الدخل لكل نغمة التي تساوي عندها نواتج الرتبة الثالثة أرضية الضوضاء، ومدى الديناميكية الخالي من النواتج الزائفة الناتج عنها.",
+   "eg": "عرّف الـ IIP three. بدلالة الـ IIP three والـ input-referred noise floor N (الاتنين بالـ dBm)، اشتق قدرة الدخل لكل tone اللي عندها نواتج الـ third-order بتساوي الـ noise floor، والـ spurious-free dynamic range اللي بيطلع منها.",
+   "a": [
+    "IM3 rises 3 dB per 1 dB of input",
+    "IIP3 is the extrapolated input power where the fundamental and IM3 lines intersect",
+    "input-referred IM3 level = 3 Pin - 2 IIP3 (dBm, per tone)",
+    "setting this equal to the noise floor N gives Pin = (2 IIP3 + N) / 3",
+    "spurious-free dynamic range = Pin - N = 2/3 (IIP3 - N)."
+   ]
+  },
+  "rf_impairments-010": {
+   "q": "A spur appears in the receive band at an unexpected frequency that matches no obvious signal. How do you track down its source?",
+   "ar": "تظهر spur في نطاق الاستقبال عند تردد غير متوقع لا يطابق أي إشارة واضحة. كيف تتعقب مصدرها؟",
+   "eg": "بتظهر spur في الـ receive band عند تردد مش متوقع ومش مطابق لأي signal واضحة. إزاي تتتبع مصدرها؟"
+  },
+  "rf_impairments-020": {
+   "a": [
+    "the ADC dynamic range is around 62 dB (6.02 N + 1.76 for 10 bits), but after about 12 dB of PAPR headroom and about 20 dB of SNR margin for the weakest signal only about 30 dB is usable, so analog gain steps covering roughly 60 dB bring the 90 dB input range into the ADC range",
+    "detect level at the ADC or with an RSSI detector, with hysteresis between gain states",
+    "keep the signal peak below full scale with headroom for PAPR",
+    "fine gain in digital after ADC, with settling time constrained by the frame and preamble",
+    "gain changes should not cause glitches or DC steps during a packet unless handled"
+   ]
+  },
+  "rf_impairments-026": {
+   "a": [
+    "compute the mixer product table of m x LO plus or minus n x RF over the relevant orders, for both conversions",
+    "identify which products fall within the first or second IF bandwidth, including the image of each stage and the half-IF spur",
+    "check harmonics and mixing products of the two LOs with each other that land in either IF or in the RF band",
+    "pick frequencies so low-order products avoid the band, and use filtering and signal levels to bound the high-order products",
+    "verify on the bench by sweeping the input signals"
+   ]
+  },
+  "rf_impairments-028": {
+   "q": "EVM of an OFDM signal gets worse as PA drive increases, though the average output power is still below P1dB. Why, and how do you confirm?",
+   "ar": "يسوء EVM لإشارة OFDM مع زيادة قيادة PA رغم أن متوسط قدرة الخرج ما زال تحت P1dB. لماذا، وكيف تؤكد ذلك؟",
+   "eg": "الـ EVM بتاع signal OFDM بيسوء مع زيادة drive الـ PA رغم إن متوسط قدرة الـ output لسه تحت P1dB. ليه، وإزاي تتأكد؟",
+   "a": [
+    "the average is below P1dB but the peaks are not: with 8 to 10 dB PAPR the envelope peaks reach compression, so compare peak power (CCDF) with P1dB",
+    "AM/PM conversion can start well before gain compression",
+    "a phase rotation varying with envelope magnitude distorts the constellation",
+    "measure AM/AM and AM/PM by sweeping power with a vector analyzer",
+    "DPD can correct AM/AM and AM/PM, or reduce drive; spectral regrowth rises with the same distortion"
+   ]
+  },
+  "rf_test-001": {
+   "q": "What does resolution bandwidth do on a swept spectrum analyzer, how does it affect the displayed noise floor and sweep time, and how is video bandwidth different?",
+   "ar": "ماذا يفعل عرض نطاق الدقة resolution bandwidth في محلل الطيف الماسح swept spectrum analyzer، وكيف يؤثر في أرضية الضوضاء المعروضة وزمن المسح، وبماذا يختلف عنه video bandwidth؟",
+   "eg": "الـ resolution bandwidth في swept spectrum analyzer بيعمل إيه، وإزاي بيأثر في الـ noise floor المعروض وزمن الـ sweep، والـ video bandwidth بيختلف عنه في إيه؟"
+  },
+  "rf_test-009": {
+   "q": "Write a short Python snippet (or pseudocode) that uses PyVISA to connect to a spectrum analyzer, run a peak search and read the marker level as a number. Show the error handling you would add.",
+   "ar": "اكتب مقتطفًا قصيرًا بلغة Python (أو pseudocode) يستخدم PyVISA للاتصال بمحلل طيف، وتنفيذ بحث عن القمة peak search، وقراءة مستوى العلامة marker كرقم. وبيّن معالجة الأخطاء التي تضيفها.",
+   "eg": "اكتب snippet قصير بالـ Python (أو pseudocode) بيستخدم PyVISA علشان يتصل بـ spectrum analyzer، ويعمل peak search، ويقرا مستوى الـ marker كرقم. ووضّح الـ error handling اللي هتضيفه."
+  },
+  "rf_test-011": {
+   "a": [
+    "the SEM limits the power at offsets from the channel edge, each in a stated measurement bandwidth (out-of-band domain)",
+    "ACLR is the ratio of the integrated power in the assigned channel to that in an adjacent channel, in dB (often quoted as dBc)",
+    "spurious emissions belong to the spurious domain, beyond the out-of-band domain (harmonics, mixing products, far from the carrier), measured across a wide frequency range with limits in absolute dBm in a stated bandwidth",
+    "each is tested with its own RBW, detector and offset definitions per standard"
+   ]
+  },
+  "rf_test-013": {
+   "q": "What does a channel emulator do in testing a receiver, and which standard fading profiles and Doppler settings do you use for LTE?",
+   "ar": "ماذا يفعل مُحاكي القناة channel emulator في اختبار المستقبِل، وأي ملفات خبو fading قياسية وإعدادات Doppler تستخدم في LTE؟",
+   "eg": "الـ channel emulator بيعمل إيه في اختبار الـ receiver، وإيه الـ standard fading profiles وإعدادات الـ Doppler اللي بتستخدمها في LTE؟"
+  },
+  "rf_test-019": {
+   "a": [
+    "conformance testing verifies that a UE meets the minimum requirements of the 3GPP core specifications (RF, protocol and RRM) using standardized, repeatable test cases",
+    "3GPP defines the test specifications, such as TS 38.521 for NR UE RF and TS 38.523 for NR UE protocol",
+    "TS 38.533 covers NR radio resource management (RRM) conformance",
+    "test labs use validated system simulators and reference test environments",
+    "GCF and PTCRB certification programmes select which test cases are required",
+    "operators add their own acceptance tests, and usually require GCF or PTCRB certification"
+   ]
+  },
+  "rf_test-024": {
+   "q": "Write Python code (or clear pseudocode) that parses a 1 GB modem log, where each line has a timestamp and an ACK or NACK result for one transport block, computes the block error rate per second and plots it, without loading the whole file into memory. State the complexity.",
+   "ar": "اكتب كود Python (أو pseudocode واضحًا) يحلّل سجل مودم بحجم غيغابايت واحد، يحتوي كل سطر فيه على طابع زمني timestamp ونتيجة ACK أو NACK لكتلة نقل transport block واحدة، ويحسب معدل خطأ الكتل في كل ثانية ويرسمه، دون تحميل الملف كاملًا في الذاكرة. اذكر التعقيد complexity.",
+   "eg": "اكتب كود Python (أو pseudocode واضح) يعمل parse لـ log مودم حجمه جيجابايت واحد، كل سطر فيه timestamp ونتيجة ACK أو NACK لـ transport block واحد، ويحسب block error rate في كل ثانية ويرسمه، من غير ما تحمّل الملف كله في الـ memory. وقول الـ complexity."
+  },
+  "rf_test-031": {
+   "a": [
+    "use a power meter with a traceable calibration as the reference",
+    "calibrate the cable and switch paths with a VNA or by substitution",
+    "store frequency-dependent loss tables in the software",
+    "recalibrate the instruments at the manufacturer's interval (typically yearly); repeat the path-loss calibration on a regular schedule (for example monthly) and whenever cables, switches or fixtures change; verify every day or shift with a golden unit",
+    "track drift and uncertainty over time, including the temperature effect, and shorten the interval if drift is seen"
+   ]
+  },
+  "rf_test-033": {
+   "q": "You multiply a clean 100 MHz reference with a phase noise of -150 dBc/Hz up to a 28 GHz LO. Derive how the reference phase noise and jitter appear at the output, and what in-band floor to expect.",
+   "ar": "تضرب مرجعًا نظيفًا بتردد مئة ميغاهرتز وضوضاء طوره سالب مئة وخمسين dBc/Hz صعودًا إلى LO بتردد ثمانية وعشرين gigahertz. اشتقّ كيف تظهر ضوضاء طور المرجع والاهتزاز الزمني عند الخرج، وما الأرضية داخل النطاق المتوقعة.",
+   "eg": "بتعمل multiply لـ reference نضيف تردده مية ميجاهرتز والـ phase noise بتاعه سالب مية وخمسين dBc/Hz لحد LO بتردد تمانية وعشرين gigahertz. اشتق إزاي phase noise والـ jitter بتوع الـ reference بيظهروا عند الـ output، وإيه الـ in-band floor المتوقع."
+  },
+  "rf_test-040": {
+   "a": [
+    "TRP is the surface integral of EIRP over the sphere divided by 4 pi, with EIRP the sum of both polarisations",
+    "with the sample grid, use the weight proportional to sin theta for each theta ring",
+    "sum EIRP(theta,phi) sin theta dtheta dphi / 4 pi in linear units",
+    "the 15-degree grid can miss or over-weight a beam narrower than the step, so the error can be high or low and the uncertainty grows for directive patterns",
+    "a finer grid or a reduced-measurement method with interpolation is the alternative"
+   ]
+  },
+  "rfic_design-001": {
+   "q": "For a two-port amplifier, what do S11, S21, S12 and S22 each tell you, how are they defined and measured, and why does S12 matter for an LNA?",
+   "ar": "بالنسبة لمضخّم ثنائي المنفذ، ماذا يخبرك كل من S11 وS21 وS12 وS22، وكيف تُعرَّف وتُقاس، ولماذا يهم S12 في LNA؟",
+   "eg": "بالنسبة لـ amplifier ثنائي الـ port، كل واحد من S11 وS21 وS12 وS22 بيقولك إيه، وبيتعرّفوا ويتقاسوا إزاي، وليه الـ S12 مهم في LNA؟"
+  },
+  "rfic_design-002": {
+   "a": [
+    "50 ohms is the standard system impedance of antennas, filters, cables and test equipment, so the stage must present it to work with them",
+    "matching maximizes power transfer and reduces reflections, giving the best VSWR",
+    "the L-match uses one series and one shunt reactive element to transform impedance",
+    "on the Smith chart series elements move along constant-resistance circles and shunt along constant-conductance circles",
+    "a single L-match is narrowband: its Q is fixed by the resistance ratio, Q = sqrt(Rhigh/Rlow - 1), and Q sets the bandwidth"
+   ]
+  },
+  "rfic_design-007": {
+   "a": [
+    "inside the loop bandwidth, reference and charge-pump noise dominate, multiplied by N squared",
+    "outside the loop bandwidth the VCO noise dominates",
+    "the loop is a low-pass for reference noise and a high-pass for VCO noise",
+    "the loop filter sets the loop bandwidth, and its own resistor thermal noise is band-pass shaped, so it shows up around the loop bandwidth",
+    "the optimum loop bandwidth is near where the scaled reference and VCO noise curves cross",
+    "in-band noise rises by 20 log10(N) dB, so a larger division ratio degrades in-band phase noise"
+   ]
+  },
+  "rfic_design-008": {
+   "q": "A VCO has -110 dBc/Hz phase noise flat from 100 kHz to 1 MHz offset at 2.4 GHz. Estimate the integrated rms phase error in that band and the corresponding rms jitter.",
+   "ar": "لدى VCO ضوضاء طور تساوي سالب مئة وعشرة dBc لكل هرتز، ثابتة من إزاحة مئة kilohertz إلى ميغاهرتز واحد، عند اثنين فاصلة أربعة gigahertz. قدّر خطأ الطور الجذري المتوسط المتكامل في هذا النطاق والاهتزاز الزمني rms jitter المقابل له.",
+   "eg": "VCO عنده phase noise بيساوي سالب مية وعشرة dBc لكل هرتز، ثابت من offset مية kilohertz لحد ميجاهرتز واحد، عند اتنين فاصلة أربعة gigahertz. قدّر الـ integrated rms phase error في النطاق ده والـ rms jitter اللي بيقابله."
+  },
+  "rfic_design-023": {
+   "a": [
+    "noise floor = -174 + 10 log10(20e6) = -101 dBm before noise figure",
+    "allowed NF = -90 - (-101) - 5 - 2 = 4 dB",
+    "loss before the LNA adds dB for dB, so 1.5 dB filter loss plus a 1.5 dB LNA NF already uses 3 dB",
+    "Friis: later stages are divided by the gain ahead; with 18 dB LNA gain the rest may have about 13.8 dB NF",
+    "keep pre-LNA loss low and LNA gain high, trading against linearity"
+   ]
+  },
+  "sampling-003": {
+   "a": [
+    "Bandpass sampling: Fs >= 2B = 20 MHz in principle",
+    "valid ranges satisfy 2fH/n <= Fs <= 2fL/(n-1)",
+    "70-80 MHz with n=8 (fH/B = 8) gives Fs = 20 MHz exactly, at the edge with zero tolerance, so in practice pick a rate with margin, for example the n=7 range 22.86 to 23.33 MHz",
+    "at Fs = 20 MHz the band sits in zone 8, which is even, so the spectrum comes out inverted (even zones are inverted, odd zones such as n=7 are not), and a tight bandpass filter over 70-80 MHz is needed."
+   ]
+  },
+  "sampling-015": {
+   "a": [
+    "zero-order hold gain is sin(pi f / Fs) / (pi f / Fs): 0.757 at 0.4 Fs, about -2.4 dB at 40 MHz",
+    "droop reaches -3.9 dB at Fs/2, so the 0 to 40 MHz band varies by 2.4 dB, far beyond 0.5 dB",
+    "an inverse-sinc FIR before the DAC boosts up to 2.4 dB at the band edge, costing that much digital headroom",
+    "doubling the DAC rate to 200 Msps cuts the droop at 40 MHz to about 0.58 dB, still just outside the 0.5 dB allowed, so a light inverse-sinc correction (or a higher rate) is still needed; it also pushes images farther out",
+    "the first image at 60 MHz is only about 3.5 dB below the tone, so a reconstruction filter is still needed"
+   ]
+  },
+  "sampling-021": {
+   "type": "estimation"
+  },
+  "sampling-022": {
+   "a": [
+    "ENOB = (SINAD - 1.76) / 6.02, with SINAD including noise and harmonic distortion at the stated input level and frequency",
+    "ENOB/SINAD describes the total noise-plus-distortion floor, so it sets the sensitivity for a weak carrier when the strongest carrier sets the gain",
+    "SFDR is the ratio of the carrier to the largest spur, in dBc or dBFS; it is a separate measurement and cannot be computed from SINAD",
+    "SFDR matters when weak signals sit near strong ones, since a spur can mask them regardless of average SNR",
+    "SFDR can improve with dither and with careful input level choice, and degrades with frequency"
+   ]
+  },
+  "sampling-025": {
+   "q": "A 4-channel time-interleaved ADC at 4 Gsps has offset, gain and timing mismatch between channels. Where do the spurs appear for an input tone at f_in, how do you tell gain mismatch from timing mismatch, and how do you fix it?",
+   "ar": "ADC متداخل زمنياً بأربع قنوات عند أربعة gigasamples في الثانية فيه عدم تطابق في الإزاحة والكسب والتوقيت timing بين القنوات. أين تظهر الأطياف الدخيلة لنغمة دخل عند f_in، وكيف تميّز عدم تطابق الكسب من عدم تطابق التوقيت، وكيف تعالج ذلك؟",
+   "eg": "ADC time-interleaved بأربع قنوات عند أربعة gigasamples في التانية فيه mismatch في الـ offset والـ gain والـ timing بين القنوات. الـ spurs هتظهر فين لـ tone دخل عند f_in، وإزاي تفرّق بين gain mismatch وtiming mismatch، وإزاي تصلّح ده؟"
+  },
+  "sampling-027": {
+   "a": [
+    "need SNR target of about 60 to 70 dB in 200 MHz plus margin for peak-to-average ratio around 10 to 12 dB, so 12 to 14 bits",
+    "sample rate depends on architecture: direct conversion uses two I/Q ADCs at 2 to 3 times the occupied bandwidth, for example 491.52 Msps (NR-compatible rate, easier filters); direct RF sampling needs several Gsps or bandpass sampling of the 3.5 GHz band",
+    "jitter budget also depends on architecture: RF sampling at 3.5 GHz input needs about 45 fs RMS for 60 dB SNR; with direct conversion the ADC sees only up to 100 MHz, so about 1.6 ps is enough and LO phase noise becomes the limit instead",
+    "RF-sampling or time-interleaved converters versus direct-conversion with two lower-rate I/Q ADCs; consider power, SFDR, blockers and calibration"
+   ]
+  },
+  "sampling-028": {
+   "q": "Derive the output of a first-order sigma-delta modulator in terms of the input signal and the quantization noise, then derive the in-band quantization noise power as a function of the oversampling ratio OSR. How does SQNR change when OSR doubles?",
+   "ar": "اشتق خرج مضمّن sigma-delta من الرتبة الأولى بدلالة إشارة الدخل وضجيج التكميم، ثم اشتق قدرة ضجيج التكميم داخل النطاق كدالة في نسبة فرط أخذ العينات OSR. كيف تتغير SQNR عندما تتضاعف OSR؟",
+   "eg": "اشتق الـ output بتاع sigma-delta modulator من الدرجة الأولى بدلالة إشارة الدخل وضوضاء الـ quantization، وبعدين اشتق قدرة ضوضاء الـ quantization جوه النطاق كدالة في الـ oversampling ratio OSR. الـ SQNR بتتغير إزاي لما الـ OSR يتضاعف؟"
+  },
+  "sampling-029": {
+   "a": [
+    "SNR excludes harmonics, so first compare SNR with SINAD and THD at both frequencies: nonlinearity appears in THD/SFDR, jitter appears in SNR",
+    "jitter noise power rises 20 dB per decade of input frequency; here the loss from 71 to 62 dB implies about 1.2 ps RMS total jitter",
+    "jitter noise scales with the input: close-in clock phase noise gives a skirt around the fundamental, wideband jitter raises the whole floor, and the floor drops back when the input is removed or reduced",
+    "nonlinearity shows discrete harmonic spurs whose level in dBc changes with amplitude, which you check by lowering the input level",
+    "improve with a lower-phase-noise clock source, a clock buffer with low additive jitter, a narrow clock filter and a fast clock edge at the ADC pin; for distortion improve the input driver"
+   ]
+  },
+  "satcom_ntn-001": {
+   "q": "How long does a signal take to reach a geostationary satellite at 35,786 km? Estimate the delay of one ground-satellite-ground hop and of a request-reply round trip, say what that does to TCP and interactive applications, and compare with a LEO satellite at 500 to 1200 km.",
+   "ar": "كم يستغرق وصول إشارة إلى قمر geostationary على ارتفاع خمسة وثلاثين ألفاً وسبعمئة وستة وثمانين kilometers؟ قدّر تأخير قفزة واحدة أرض-قمر-أرض وتأخير رحلة ذهاب وإياب لطلب ورد، واذكر أثر ذلك على TCP والتطبيقات التفاعلية، وقارن بقمر LEO على ارتفاع من خمسمئة إلى ألف ومئتين kilometers.",
+   "eg": "الإشارة بتاخد قد إيه عشان توصل لقمر geostationary على ارتفاع خمسة وتلاتين ألف وسبعميت وستة وتمانين kilometers؟ قدّر الـ delay بتاع hop واحدة أرض-قمر-أرض وبتاع round trip لطلب ورد، وقول ده بيعمل إيه في TCP والتطبيقات التفاعلية، وقارن بقمر LEO على ارتفاع من خمسميت لألف ومتين kilometers."
+  },
+  "satcom_ntn-005": {
+   "q": "A LEO satellite at 550 km orbits at about 7.6 km/s. Estimate the maximum Doppler shift a ground terminal sees at 2 GHz and at 20 GHz, give the order of the peak Doppler rate and where in the pass it occurs, and say how the terminal copes with both.",
+   "ar": "قمر LEO على ارتفاع خمسمئة وخمسين kilometers يدور بنحو سبعة فاصل ستة kilometers في الثانية. قدّر أقصى إزاحة Doppler تراها طرفية أرضية عند اثنين gigahertz وعند عشرين gigahertz، واذكر رتبة أقصى معدل تغيّر للـ Doppler وأين يحدث في المرور، وكيف تتعامل الطرفية مع الاثنين.",
+   "eg": "قمر LEO على ارتفاع خمسميت وخمسين kilometers بيدور بحوالي سبعة وستة من عشرة kilometers في التانية. قدّر أقصى Doppler shift بتشوفه طرفية أرضية عند اتنين gigahertz وعند عشرين gigahertz، وقول رتبة أقصى Doppler rate وبيحصل فين في الـ pass، والطرفية بتتعامل إزاي مع الاتنين."
+  },
+  "satcom_ntn-008": {
+   "a": [
+    "UE computes its UE-specific TA for the service link from its own GNSS position and the broadcast satellite ephemeris",
+    "network broadcasts common TA (in SIB19) for the delay between satellite and the uplink timing reference point, typically the feeder link",
+    "UE applies total TA = N_TA + UE-specific TA + common TA + N_TA,offset, and also pre-compensates Doppler on the uplink frequency",
+    "cell-specific K_offset extends scheduling timing relationships such as PUSCH and HARQ-ACK timing by the round-trip delay; K_mac separately delays when a MAC CE downlink configuration takes effect if gNB downlink and uplink timing are not aligned",
+    "residual error is corrected by the TA command in the random access response and by MAC CE TA commands",
+    "in connected mode the UE keeps updating its open-loop TA from GNSS and ephemeris, and can report its TA to the network"
+   ]
+  },
+  "satcom_ntn-012": {
+   "q": "Write a Python function that returns the slant range and the one-way delay to a satellite at altitude h seen at elevation angle E. State the formula you use and its assumption, handle the edge cases, and say how you would extend it to Doppler.",
+   "ar": "اكتب دالة بلغة Python تُرجع slant range وزمن التأخير باتجاه واحد إلى قمر على ارتفاع h يُرى بزاوية ارتفاع E. اذكر المعادلة التي تستخدمها وافتراضها، وعالج الحالات الحدية، وبيّن كيف توسّعها لحساب Doppler.",
+   "eg": "اكتب function بـ Python بترجّع الـ slant range والـ one-way delay لقمر على ارتفاع h بيتشاف بزاوية ارتفاع E. قول المعادلة اللي بتستخدمها والـ assumption بتاعها، واتعامل مع الـ edge cases، وقول هتوسّعها إزاي للـ Doppler.",
+   "a": [
+    "slant range d = sqrt((Re + h)^2 - (Re cos E)^2) - Re sin E",
+    "Re about 6371 km; a spherical Earth approximation",
+    "delay = d / c; at E = 90 degrees d equals h, so the delay is h / c",
+    "handle E near 0 or below the horizon (no visibility) and unit conversion (degrees to radians, km to m)",
+    "extend to Doppler by differentiating range with orbital velocity"
+   ]
+  },
+  "sdr-005": {
+   "a": [
+    "subclass gr.sync_block with in and out signatures set to complex64 and float32",
+    "compute the energy as the mean of |x|^2 over a window of N samples (a moving average of the magnitude squared)",
+    "in work(), operate on whole numpy arrays (for example a cumulative sum or a 'valid' convolution), not a Python loop per sample",
+    "call set_history(N) so the input holds N-1 past samples plus one sample per output, and return len(output_items[0])",
+    "test it in a flowgraph or by calling work directly with known vectors"
+   ]
+  },
+  "short_range-013": {
+   "a": [
+    "compute Ra, Da, Rb and Db by differences of timestamps using modular arithmetic masked to 40 bits to handle wrap",
+    "ToF = (Ra times Rb minus Da times Db) divided by (Ra plus Rb plus Da plus Db)",
+    "products of two 40-bit values need up to 80 bits and overflow uint64_t, so use double or a 128-bit integer for the products, and a signed type because the numerator can go negative with noise",
+    "convert ticks to seconds with the proper time unit, about 15.65 ps per tick for UWB",
+    "validate sanity: reject negative or huge intervals, and note the formula cancels first-order clock error"
+   ]
+  },
+  "short_range-019": {
+   "a": [
+    "the improvement is about 8 dB of link budget",
+    "in free space path loss grows 20 log d, so range ratio is 10 to the power 8/20, about 2.5",
+    "indoor path-loss exponent near 3 gives a smaller ratio, about 10^(8/30), roughly 1.9",
+    "coding gain comes from the rate-1/2 convolutional code and a pattern mapper that spreads each coded bit to 4 symbols, so 8 symbols per bit and a fixed 125 kbps",
+    "extra range costs air time and power, and transmit power regulatory limits still apply"
+   ]
+  },
+  "short_range-020": {
+   "q": "A phone shares the 2.4 GHz band between Wi-Fi, LE Audio, Thread and the BLE link that sets up UWB ranging sessions. How would you design coexistence arbitration?",
+   "ar": "هاتف يتقاسم نطاق اثنين فاصلة أربعة gigahertz بين Wi-Fi وLE Audio وThread ووصلة BLE التي تُعِدّ جلسات قياس المسافة بتقنية UWB. كيف تصمّم آلية التحكيم للتعايش؟",
+   "eg": "موبايل بيتقاسم نطاق اتنين فاصلة أربعة gigahertz بين Wi-Fi وLE Audio وThread ولينك الـ BLE اللي بيجهّز الـ UWB ranging sessions. إزاي تصمّم coexistence arbitration؟",
+   "a": [
+    "use hardware packet traffic arbitration, where each radio requests with priority and the arbiter grants or denies in microseconds",
+    "give strict-timing isochronous audio events and short Thread acknowledgement windows high priority, while bulk data yields and Thread relies on its MAC retries when denied",
+    "schedule Wi-Fi power save and BLE events so they do not overlap, if the radios share an antenna or have poor isolation",
+    "prefer frequency separation: use 5 or 6 GHz for Wi-Fi when possible, AFH for BLE, and for Thread (802.15.4, one fixed channel with CSMA and no hopping) a channel away from the 2.4 GHz Wi-Fi channel in use",
+    "validate with stress tests, counting audio dropouts, Thread packet loss and Wi-Fi throughput versus load"
+   ]
+  },
+  "spectral-005": {
+   "a": [
+    "ACLR is the ratio of the power in the assigned (main) channel to the power in the adjacent channel, a positive dB figure; ACPR is the same measurement often quoted the other way round in dBc",
+    "measured by integrating the PSD over the channel bandwidths the standard specifies",
+    "driven by PA nonlinearity and phase noise",
+    "3GPP sets limits, for example 45 dB for LTE base stations."
+   ]
+  },
+  "spectral-007": {
+   "type": "estimation"
+  },
+  "spectral-008": {
+   "level": "L2"
+  },
+  "spectral-012": {
+   "a": [
+    "the measured adjacent power is the sum of the transmitter's power and the analyzer floor, in linear units",
+    "subtract in linear power: 10^-4.5 - 10^-5.1 gives about -46.3 dBc, so the true ACLR is about 46.3 dB",
+    "a floor 10 dB below gives about 0.46 dB error, and 20 dB below gives under 0.05 dB",
+    "subtraction is valid only for uncorrelated noise; analyzer distortion must be cut by optimizing mixer level and attenuation",
+    "LTE ACLR uses the 9 MHz occupied bandwidth at a 10 MHz offset"
+   ]
+  },
+  "spectral-016": {
+   "type": "concept"
+  },
+  "spectral-022": {
+   "q": "Design a real-time spectrum monitor sampling at 100 Msps that must not miss 10 microsecond bursts. What are the FFT size, overlap and detection scheme?",
+   "ar": "صمّم مراقب طيف في الزمن الحقيقي يأخذ عينات بمعدل مئة Msps ولا يجوز أن يفوته أي رشقة مدتها عشر microseconds. ما حجم FFT والتراكب وأسلوب الكشف؟",
+   "eg": "صمّم real-time spectrum monitor بياخد عينات بمعدل مية Msps ومينفعش يفوته أي burst مدته عشر microseconds. إيه حجم الـ FFT والـ overlap وأسلوب الـ detection؟"
+  },
+  "sync-006": {
+   "q": "A 2 GHz receiver has a crystal with 10 ppm error. What CFO must the receiver handle, is it more than one subcarrier at 15 kHz spacing, and what does that mean for the estimator? How is the offset kept small after initial sync?",
+   "a": [
+    "20 kHz (2 GHz times 10 ppm)",
+    "more than one subcarrier (about 1.33), so you need integer CFO estimation as well as fractional",
+    "after cell sync the UE locks its oscillator to the network (AFC), leaving only a small residual",
+    "the crystal keeps drifting with temperature and ageing, so the offset must be tracked continuously, not estimated once"
+   ],
+   "ar": "مستقبِل بتردد اثنين gigahertz فيه بلّورة بخطأ عشرة ppm. ما CFO الذي يجب أن يتعامل معه المستقبِل، وهل هو أكبر من حامل فرعي واحد بتباعد خمسة عشر kilohertz، وماذا يعني ذلك للمقدِّر؟ وكيف يُبقى الانحراف صغيراً بعد التزامن الأولي؟",
+   "eg": "receiver تردده اتنين gigahertz فيه crystal بـ error عشرة ppm. إيه الـ CFO اللي لازم الـ receiver يتعامل معاه، وهل هو أكبر من subcarrier واحد بـ spacing خمستاشر kilohertz، وده معناه إيه للـ estimator؟ وإزاي الـ offset بيفضل صغير بعد الـ sync الأولاني؟"
+  },
+  "sync-015": {
+   "q": "In 802.11a (20 MHz channel at 5 GHz), with crystals of up to 20 ppm error at both ends, the short training symbols repeat every 16 samples and the long training symbol every 64. What CFO range does each give, is the long-symbol range alone enough for the worst-case offset, and in what order are the two estimates used?",
+   "ar": "في 802.11a (قناة بعرض عشرين megahertz عند خمسة gigahertz)، ومع بلّورات بخطأ يصل إلى عشرين ppm في الطرفين، تتكرر رموز التدريب القصيرة كل ستة عشر عينة ورمز التدريب الطويل كل أربع وستين. ما مدى CFO الذي يعطيه كل منهما، وهل يكفي مدى الرمز الطويل وحده لأسوأ انحراف، وبأي ترتيب يُستخدم التقديران؟",
+   "eg": "في 802.11a (channel عرضها عشرين megahertz عند خمسة gigahertz)، والكريستال في كل طرف غلطه لحد عشرين ppm، رموز التدريب القصيرة بتتكرر كل ستاشر عينة والطويلة كل أربعة وستين. كل واحدة بتدي مدى CFO قده إيه، وهل مدى الرمز الطويل لوحده يكفي لأسوأ offset، وبنستخدم التقديرين بأنهي ترتيب؟"
+  },
+  "sync-023": {
+   "q": "Two repeated 64-sample halves at 20 MHz (64-point FFT, 312.5 kHz subcarrier spacing) are used for CFO. At 10 dB SNR the phase-difference estimator has variance about 1 / (N x SNR). What frequency error (standard deviation) do you expect, and is it small enough for the OFDM data symbols?",
+   "ar": "يُستخدم نصفان متكرران كل منهما أربع وستون عينة عند عشرين megahertz لتقدير CFO، مع FFT بطول أربع وستين نقطة وتباعد حوامل فرعية ثلاثمئة واثني عشر فاصلة خمسة kilohertz. عند SNR عشرة ديسيبل يكون تباين مقدّر فرق الطور نحو واحد على N في SNR. ما خطأ التردد المتوقع (الانحراف المعياري)، وهل هو صغير بما يكفي لرموز بيانات OFDM؟",
+   "eg": "بتستخدم نصفين متكررين كل واحد أربعة وستين عينة عند عشرين megahertz لتقدير الـ CFO، مع FFT طوله أربعة وستين نقطة والـ subcarrier spacing تلتمية واتناشر ونص kilohertz. عند SNR عشرة ديسيبل تباين مقدّر فرق الطور حوالي واحد على N في SNR. خطأ التردد المتوقع كام (الـ standard deviation)، وهل هو صغير كفاية لرموز الـ data في الـ OFDM؟"
+  },
+  "sync-028": {
+   "q": "Design the synchronization for a LEO satellite downlink at 2 GHz from an altitude of 600 km, where Doppler reaches about plus or minus 46 kHz and changes quickly during a pass.",
+   "ar": "صمم المزامنة لوصلة هابطة من قمر LEO على ارتفاع ستمئة كيلومتر عند اثنين gigahertz حيث يصل Doppler إلى نحو زائد أو ناقص ستة وأربعين kilohertz ويتغير بسرعة أثناء المرور.",
+   "eg": "صمم الـ synchronization لـ downlink من قمر LEO على ارتفاع ستمية كيلومتر عند اتنين gigahertz، الـ Doppler فيه بيوصل لحوالي زائد أو ناقص ستة وأربعين kilohertz وبيتغير بسرعة وقت ما القمر بيعدي."
+  },
+  "sync-029": {
+   "a": [
+    "Doppler at 350 km/h is about 1.1 kHz, and the sign flips when the train passes the radio unit",
+    "the flip is a step of about twice the Doppler, over 2 kHz, in the received frequency",
+    "an AFC loop with narrow bandwidth cannot follow the step, so the carrier loop goes out of lock",
+    "use high-speed train settings: wider AFC pull-in, faster TRS-based tracking, and network Doppler pre-compensation (Rel-17 HST-SFN schemes)",
+    "check timing advance and handover thresholds at the pass point",
+    "in a single frequency network layout the UE sees both Doppler signs at once, which widens the Doppler spread"
+   ]
+  },
+  "system_design-001": {
+   "a": [
+    "front end: AGC, DC offset removal, channel filtering and decimation to the baseband sample rate",
+    "synchronization: packet/frame detection, symbol timing and coarse CFO estimation and correction",
+    "CP removal and FFT, then channel estimation from pilots or preamble",
+    "equalization or MIMO detection, with residual phase, CFO and timing tracking from pilots",
+    "soft demapping to LLRs, deinterleaving or de-rate-matching, channel decoding (with HARQ combining where used), CRC check",
+    "control loops and their order: AGC settles before sync, coarse CFO is corrected before the FFT, tracking loops run per symbol",
+    "implementation trade-offs: fixed-point word lengths, latency and buffering between blocks"
+   ]
+  },
+  "system_design-002": {
+   "a": [
+    "baseband chain: channel coding, modulation mapping, layer and resource mapping, IFFT, CP insertion, windowing or filtering",
+    "upsampling, crest factor reduction (CFR) and DPD before the DAC",
+    "DAC, IQ modulator or up-conversion, PA and band filter",
+    "impairments that set EVM: PA nonlinearity, phase noise, IQ imbalance and LO leakage, DAC quantization, clipping from CFR",
+    "emission limits to budget: ACLR and spurious or out-of-band emissions, driven by PA nonlinearity and filtering",
+    "PAPR sets the PA back-off, so efficiency is traded against EVM and ACLR",
+    "100 MHz bandwidth: DPD and its feedback path need several times the signal bandwidth (about 3 to 5 times), and PA memory effects matter"
+   ]
+  },
+  "system_design-003": {
+   "q": "Describe the processing steps of a simple SDR receiver for FM broadcast written in Python, from tuned IQ samples to audio (no full code needed). Give rough sample rates at each stage and say how you would test it.",
+   "ar": "صِف خطوات المعالجة في مستقبِل SDR بسيط لبث FM مكتوب بلغة Python، من عينات IQ بعد التوليف حتى الصوت (لا حاجة إلى كود كامل). اذكر معدلات العينات التقريبية في كل مرحلة، وكيف تختبره.",
+   "eg": "اوصف خطوات المعالجة في SDR receiver بسيط لبث FM مكتوب بـ Python، من الـ IQ samples بعد الـ tuning لحد الصوت (مش محتاج code كامل). قول الـ sample rates التقريبية في كل مرحلة، وهتختبره إزاي."
+  },
+  "system_design-004": {
+   "a": [
+    "acquisition: two-dimensional search over code phase and Doppler bins (about plus or minus 5 kHz for a static user), usually with FFT-based parallel code-phase correlation",
+    "coherent integration raises sensitivity but narrows the Doppler bin (width proportional to 1/T) and is limited by the 20 ms navigation bit; non-coherent integration extends further at the cost of squaring loss",
+    "detect by comparing the correlation peak with a noise-based threshold, then hand code phase and Doppler over to tracking",
+    "tracking: DLL (early-prompt-late) for code, FLL then PLL (Costas loop) for carrier",
+    "bit and frame synchronization to decode the navigation data",
+    "trade-off: longer integration gives better sensitivity but more search bins and a longer acquisition time"
+   ]
+  },
+  "system_design-005": {
+   "q": "Design an FMCW radar processing chain for range and velocity. Give the range resolution and the maximum unambiguous velocity in terms of the chirp parameters.",
+   "ar": "صمم سلسلة معالجة رادار FMCW لقياس المدى والسرعة. اذكر دقة المدى وأقصى سرعة غير ملتبسة بدلالة معاملات chirp.",
+   "eg": "صمم processing chain لرادار FMCW لقياس الـ range والسرعة. قول الـ range resolution وأقصى unambiguous velocity بدلالة parameters الـ chirp."
+  },
+  "system_design-006": {
+   "type": "debugging"
+  },
+  "system_design-008": {
+   "q": "Describe how you would build a simple multipath fading channel emulator in software (the model and its steps, no full code needed), and how you would check that it is correct.",
+   "ar": "صِف كيف تبني محاكيًا بسيطًا لقناة متعددة المسارات ذات تلاشٍ بالبرمجيات (النموذج وخطواته، دون حاجة إلى كود كامل)، وكيف تتحقق من صحته.",
+   "eg": "اوصف إزاي تبني emulator بسيط لـ multipath fading channel بالـ software (الـ model وخطواته، مش محتاج code كامل)، وإزاي تتأكد إنه صح."
+  },
+  "system_design-012": {
+   "level": "L2"
+  },
+  "system_design-018": {
+   "q": "A receiver needs a 1 percent EVM floor at 64-QAM. Assuming the error power is split equally between phase noise, ADC quantization and I/Q imbalance, what EVM does each source get, what SNR does the total imply, and what image rejection does the I/Q share need?",
+   "ar": "يحتاج مستقبل إلى أرضية EVM قدرها واحد في المئة عند sixty-four QAM. بافتراض أن قدرة الخطأ تُقسَّم بالتساوي بين ضجيج الطور وتكميم ADC وعدم توازن IQ، ما EVM المخصص لكل مصدر، وما SNR الذي يعنيه المجموع، وما image rejection الذي تحتاجه حصة IQ؟",
+   "eg": "receiver محتاج EVM floor واحد في المية عند sixty-four QAM. لو قدرة الـ error متقسمة بالتساوي بين الـ phase noise والـ ADC quantization والـ IQ imbalance، كل مصدر ياخد EVM قد إيه، والمجموع بيعني SNR قده إيه، وحصة الـ IQ محتاجة image rejection قد إيه؟"
+  },
+  "system_design-021": {
+   "a": [
+    "separate or shared RF paths for L1 (1575.42 MHz) and L5 (1176.45 MHz) with filters and LNAs for each",
+    "the signals are below the noise floor, so ADC needs only 2 to 4 bits but an AGC and interference robustness add bits",
+    "sample rate must cover the main-lobe bandwidth: about 2 MHz for C/A and about 20 MHz for L5 code",
+    "acquisition uses FFT-based parallel code-phase search over Doppler bins, coherent integration then non-coherent",
+    "L5 has a 10x longer code (10,230 chips) and secondary codes, so the search is much larger than L1 C/A; the usual choice is to acquire L1 C/A first and use its code phase and Doppler (scaled by 1176.45/1575.42) to hand over to L5, or acquire directly on the L5 pilot at higher cost",
+    "tracking with DLL, PLL or FLL loops, with data-bit and pilot-channel handling on L5",
+    "dual frequency allows ionospheric delay correction"
+   ]
+  },
+  "system_design-026": {
+   "q": "Customer says the radio must support a 25 dB dynamic range of input power on receive and an ACLR of -45 dBc on transmit. How do these flow down to the ADC, LNA, PA and filter choices?",
+   "ar": "يقول العميل إن الراديو يجب أن يدعم في الاستقبال مدى ديناميكيًا لقدرة الدخل قدره خمسة وعشرون dB، وفي الإرسال ACLR قدره سالب خمسة وأربعين dBc. كيف ينعكس ذلك على خيارات ADC وLNA وPA والمرشّح؟",
+   "eg": "العميل بيقول إن الـ radio لازم يدعم في الـ receive dynamic range لقدرة الدخل خمسة وعشرين dB، وفي الـ transmit ACLR سالب خمسة وأربعين dBc. ده بيتحول إزاي لاختيارات الـ ADC والـ LNA والـ PA والـ filter؟"
+  },
+  "system_design-030": {
+   "a": [
+    "ADC dynamic range must cover the wanted signal plus interferer and OFDM PAPR (about 10-12 dB crest factor)",
+    "ENOB = (SINAD - 1.76) / 6.02; quantization noise must sit well below thermal noise, i.e. SQNR well above the in-band SNR needed",
+    "sampling rate: at least twice the bandwidth for a single real (IF-sampling) ADC, or at least the bandwidth per ADC for an I/Q zero-IF pair; oversampling beyond that relaxes the anti-alias filter and gives processing gain",
+    "blocker handling: analog filtering before the ADC and AGC with enough bits so the weak signal sits above the quantization noise",
+    "power rises with sample rate and resolution (Walden figure of merit); delta-sigma or SAR choice",
+    "validate by system simulation with blockers, not only SNR"
+   ]
+  },
+  "system_design-036": {
+   "a": [
+    "FFT per antenna: 2048-point, about 5 N log2 N = 112 k real operations per symbol, 14 symbols per ms",
+    "four antennas gives roughly 6 GOPS for the FFT alone (112 k x 14 x 1000 x 4)",
+    "MMSE per RE: a 4x4 complex solve of about 160 complex multiply-adds (2 n^3 for Gram and inverse plus 2 n^2), about 8 real operations each, times 1200 subcarriers times 14 symbols per ms",
+    "this gives about 20 GOPS, so MIMO detection is the largest term, over three times the FFT",
+    "channel estimation runs on pilot REs only, so it is small; decoding adds roughly the same order as detection, depending on throughput and iterations",
+    "the MMSE filter (Gram matrix and inverse) can be shared across REs within the coherence bandwidth, for example 12 REs; this cuts the filter computation by 12 times, but applying the filter stays per RE, so the detection term drops by about 4 times, to about 6 GOPS"
+   ]
+  },
+  "system_design-037": {
+   "q": "Design the data flow and memory architecture for a modem handling HARQ for 16 processes in NR with multiple code blocks. Assume a 75 kbit transport block (the largest the device supports), LDPC base graph 1 and 8-bit LLRs. How big is the soft buffer, with and without limited buffer rate matching?",
+   "ar": "صمّم تدفق البيانات وبنية الذاكرة لمودم يتعامل مع HARQ لستة عشر عملية في NR مع عدة كتل ترميز. افترض كتلة نقل حجمها خمسة وسبعون ألف بت (أكبر ما يدعمه الجهاز)، وLDPC base graph 1، وLLRs بثماني بتات. ما حجم المخزن اللين، مع limited buffer rate matching وبدونها؟",
+   "eg": "صمّم data flow وmemory architecture لـ modem بيتعامل مع HARQ لستاشر process في NR مع كذا code block. افترض transport block حجمه خمسة وسبعين ألف bit (أكبر حاجة الجهاز بيدعمها)، وLDPC base graph 1، وLLRs بتمان bits. حجم الـ soft buffer قده إيه، مع limited buffer rate matching ومن غيرها؟"
+  },
+  "system_design-039": {
+   "a": [
+    "downlink: satellite EIRP minus free-space loss plus terminal G/T minus losses; at 2 degrees the slant range is about 41,500 km, so FSPL is about 206 dB at 12 GHz",
+    "uplink: terminal EIRP, space loss, satellite G/T and the same C/N0 formula",
+    "combine C/N of uplink, downlink and interference in reciprocal form (1/CN total = sum)",
+    "rain attenuation grows with frequency and path length through rain, and at 2 degrees the path through rain and atmosphere is very long",
+    "also atmospheric gases, scintillation, pointing loss, and system noise temperature increase in rain",
+    "most likely failure: the low-elevation propagation margin (rain, scintillation, gases, blockage); the small terminal limits both links, and rain hits the downlink twice, through attenuation and a higher noise temperature",
+    "include fade margin, and adaptive coding and modulation to ride through it"
+   ]
+  },
+  "wlan-001": {
+   "a": [
+    "64-point FFT at 20 MHz with 312.5 kHz spacing and 0.8 us guard interval (3.2 us symbol), against LTE's 15 kHz spacing, 2048-point FFT at 20 MHz and about 4.7 us normal cyclic prefix",
+    "contention-based CSMA/CA with bursty packets, against LTE's scheduled access in a continuous frame structure",
+    "preamble-based sync and channel estimation per packet (STF, LTF), against LTE's periodic sync signals and scattered reference signals",
+    "before 802.11ax, single-user OFDM in both directions, against LTE's OFDMA downlink and SC-FDMA uplink."
+   ]
+  },
+  "wlan-002": {
+   "q": "What are the legacy preamble fields L-STF, L-LTF and L-SIG used for in Wi-Fi?",
+   "ar": "فيمَ تُستخدم حقول المقدمة القديمة L-STF وL-LTF وL-SIG في Wi-Fi؟",
+   "eg": "حقول الـ legacy preamble اللي هي L-STF والـ L-LTF والـ L-SIG بيتستخدموا في إيه في Wi-Fi؟"
+  },
+  "wlan-003": {
+   "a": [
+    "OFDMA resource units, 1024-QAM, 4x longer symbols (78.125 kHz spacing, 12.8 us) with 0.8, 1.6 and 3.2 us guard intervals, UL MU-MIMO and trigger-based uplink, BSS colour in the HE preamble for spatial reuse."
+   ]
+  },
+  "wlan-006": {
+   "q": "What modulation does Bluetooth Low Energy use and why, and what are its PHY rates and channel plan?",
+   "ar": "ما التضمين الذي يستخدمه Bluetooth Low Energy، ولماذا، وما معدلات PHY فيه وخطة قنواته؟",
+   "eg": "إيه الـ modulation اللي بيستخدمها Bluetooth Low Energy، وليه، وإيه الـ PHY rates بتاعته والـ channel plan؟"
+  },
+  "wlan-008": {
+   "q": "Compute the peak PHY rate of one 802.11ax spatial stream on a 160 MHz channel at MCS 11 (1024-QAM, coding rate 5/6) with 0.8 microsecond guard interval. A 160 MHz channel has 1960 data subcarriers and the OFDM symbol without guard lasts 12.8 microseconds.",
+   "ar": "احسب معدل PHY الأعلى لتدفق مكاني واحد في 802.11ax على قناة مئة وستين megahertz عند MCS أحد عشر (1024-QAM بمعدل ترميز خمسة أسداس) وفترة حراسة صفر فاصلة ثمانية microsecond. في قناة مئة وستين megahertz ألف وتسعمئة وستون حاملًا فرعيًا للبيانات، ومدة رمز OFDM دون الحراسة اثنا عشر فاصلة ثمانية microsecond.",
+   "eg": "احسب أقصى PHY rate لـ spatial stream واحد في 802.11ax على قناة مية وستين megahertz عند MCS حداشر (1024-QAM بـ coding rate خمسة على ستة) وguard interval صفر فاصلة تمانية microsecond. قناة الـ مية وستين megahertz فيها ألف وتسعمية وستين data subcarrier، والـ OFDM symbol من غير الـ guard مدته اتناشر فاصلة تمانية microsecond."
+  },
+  "wlan-011": {
+   "q": "In the 2.4 GHz band the usual plan is channels 1, 6 and 11 while 5 GHz offers many more channels. Why, what extra rule applies in parts of 5 GHz, and what are the trade-offs between the two bands?",
+   "ar": "في نطاق اثنين فاصلة أربعة gigahertz الخطة المعتادة هي القنوات واحد وستة وأحد عشر، بينما يوفّر نطاق خمسة gigahertz قنوات أكثر بكثير. لماذا، وأي قاعدة إضافية تنطبق في أجزاء من نطاق خمسة gigahertz، وما المفاضلات بين النطاقين؟",
+   "eg": "في نطاق اتنين فاصلة أربعة gigahertz الخطة المعتادة هي القنوات واحد وستة وحداشر، وفي نطاق خمسة gigahertz قنوات أكتر بكتير. ليه، وإيه القاعدة الإضافية اللي بتنطبق في أجزاء من نطاق خمسة gigahertz، وإيه الـ trade-offs بين النطاقين؟"
+  },
+  "wlan-018": {
+   "q": "Wi-Fi 7 adds 4096-QAM. Roughly what transmit EVM and receive SNR does it demand compared with 1024-QAM, what else in the radio becomes limiting, and how much rate do you gain? Give approximate numbers.",
+   "ar": "يضيف Wi-Fi 7 تضمين four thousand ninety-six QAM. ما EVM الإرسال وSNR الاستقبال اللذان يتطلبهما تقريبًا مقارنة بـ one thousand twenty-four QAM، وما الذي يصبح محدِّدًا أيضًا في الراديو، وكم تكسب في المعدل؟ أعطِ أرقامًا تقريبية.",
+   "eg": "Wi-Fi 7 بيضيف four thousand ninety-six QAM. محتاج تقريبًا transmit EVM وreceive SNR قد إيه مقارنة بـ one thousand twenty-four QAM، وإيه كمان في الـ radio بيبقى limiting، وبتكسب rate قد إيه؟ ادّي أرقام تقريبية."
+  },
+  "wlan-022": {
+   "a": [
+    "keep per-MCS arrays of EWMA success probability and compute expected throughput as PHY rate times success",
+    "choose the best, but with fixed probability probe a random other MCS, mostly higher",
+    "update the average after each aggregate using successes over attempts",
+    "edge cases: no data on a new MCS, zero attempts, rate fallback after consecutive failures, fixed-point arithmetic",
+    "complexity: the update is O(1) for the MCS that was used, choosing the best is O(number of MCS), and memory is one small entry per MCS"
+   ]
+  },
+  "wlan-031": {
+   "a": [
+    "the US 6 GHz band is 5925 to 7125 MHz, 1200 MHz, giving fifty-nine 20 MHz, seven 160 MHz and three non-overlapping 320 MHz channels, far more wide channels than 5 GHz",
+    "low-power indoor devices operate without AFC, indoors only, at limited power spectral density; very-low-power devices are also allowed",
+    "standard-power devices must query an automatic frequency coordination system, which protects fixed links in U-NII-5 and U-NII-7; 6 GHz has no DFS, and this database approach takes the place of the DFS radar sensing used in parts of 5 GHz",
+    "incumbents include fixed point-to-point microwave, broadcast auxiliary and electronic news gathering, and satellite Earth-to-space uplinks",
+    "6 GHz has no legacy devices, so WPA3 is mandatory and discovery uses preferred scanning channels and reduced-neighbour reports instead of broadcast probing"
+   ]
+  },
+  "z_transform-005": {
+   "a": [
+    "All poles and all zeros inside the unit circle (causal and stable, with a causal stable inverse)",
+    "minimum energy delay and minimum group delay among all systems with the same magnitude response",
+    "stable causal inverse exists",
+    "useful for equalizers and pre-filters",
+    "any rational magnitude response has a min-phase version: H(z) = Hmin(z) times an all-pass"
+   ]
+  },
+  "z_transform-010": {
+   "q": "Find H(z) for y[n] = x[n] - x[n-2] + 0.5 y[n-1]. Where are its poles and zeros, what kind of frequency response does it have (lowpass, highpass, bandpass or bandstop), and is it stable?",
+   "ar": "أوجد H of z للنظام y عند n تساوي x عند n ناقص x عند n ناقص اثنين زائد صفر فاصلة خمسة y عند n ناقص واحد. أين أقطابه وأصفاره، وما نوع استجابته الترددية (تمرير منخفض أو تمرير عالٍ أو تمرير نطاق أو إيقاف نطاق)، وهل هو مستقر؟",
+   "eg": "أوجد H of z للنظام y of n بتساوي x of n ناقص x of n ناقص اتنين زائد صفر فاصلة خمسة y of n ناقص واحد. فين الـ poles والـ zeros بتاعته، والـ frequency response بتاعه نوعه إيه (lowpass ولا highpass ولا bandpass ولا bandstop)، وهل هو stable؟"
+  },
+  "z_transform-017": {
+   "type": "derivation"
+  }
+ }
+}

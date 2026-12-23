@@ -25,6 +25,10 @@ window.K101Studio = (() => {
   const history = read(historyKey).filter(x => x && Array.isArray(x.weak));
   const state = () => window.K101.S;
   const bank = () => window.K101.D;
+  // Per-question hints (en, ar, eg) and one outside reference: data/notes.json
+  const notes = {};
+  fetch(new URL('../../data/notes.json', document.currentScript.src), {cache: 'no-cache'})
+    .then(r => r.ok ? r.json() : null).then(d => Object.assign(notes, d?.notes || {})).catch(() => {});
   const pick = list => {
     const a = [...list];
     for (let i = a.length - 1; i > 0; i--) {
@@ -186,8 +190,8 @@ window.K101Studio = (() => {
     const box = $('sessionDialog');
     box.replaceChildren();
     const h = document.createElement('h2'); h.textContent = title; h.id = 'dialogTitle';
-    const body = document.createElement('p'); body.textContent = text; body.dir = 'auto';
-    box.append(h, body);
+    box.append(h);
+    for (const line of [].concat(text).filter(Boolean)) { const body = document.createElement('p'); body.textContent = line; body.dir = 'auto'; box.append(body); }
     insert(box, button('dismiss', t('Close', 'إغلاق')));
     if (action) { insert(box, button('accept', action, 'primary')); $('accept').onclick = () => { box.close(); run(); }; }
     $('dismiss').onclick = () => box.close();
@@ -269,7 +273,8 @@ window.K101Studio = (() => {
         debugging: t('Start with a symptom, propose a cause and describe a test that could rule it out.', 'ابدأ بعَرَض، واقترح سبباً، وصِف اختباراً يستبعده.', 'ابدأ بعَرَض، واقترح سبب، ووصّف اختبار يستبعده.'),
         derivation: t('Define the variables and assumptions before writing the first equation.', 'عرّف المتغيرات والافتراضات قبل كتابة أول معادلة.', 'عرّف المتغيرات والافتراضات قبل ما تكتب أول معادلة.')
       };
-      dialog(K.tr(q.type || 'Question'), prompts[q.type] || t('Start with the core idea, then give a concrete example and explain one limitation.', 'ابدأ بالفكرة الأساسية، ثم أعطِ مثالاً عملياً، واشرح حدّاً واحداً لها.', 'ابدأ بالفكرة الأساسية، وبعدين هات مثال عملي، واشرح عيب واحد فيها.'));
+      const own = notes[q.id]?.hint, nudge = own && (own[lang] || own.en);
+      dialog(K.tr(q.type || 'Question'), [nudge, prompts[q.type] || t('Start with the core idea, then give a concrete example and explain one limitation.', 'ابدأ بالفكرة الأساسية، ثم أعطِ مثالاً عملياً، واشرح حدّاً واحداً لها.', 'ابدأ بالفكرة الأساسية، وبعدين هات مثال عملي، واشرح عيب واحد فيها.')]);
     };
     $('bookmark').onclick = () => toggle(state().queue[state().idx].id);
     $('wide').onclick = () => {
@@ -372,6 +377,13 @@ window.K101Studio = (() => {
       heading.textContent = hit ? t('What you covered','نقاط ذكرتها','اللي قلته') : t('Add these points next time','أضف هذه النقاط في المرة المقبلة','زوّد النقط دي المرة الجاية');
       list.append(heading,...group);
     }
+    queueMicrotask(() => {                  // after the app has filled the lesson links
+      const ref = it.kind === 'bank' && notes[it.id]?.ref, box = $('fbLearn');
+      if (!ref || !box) return;
+      const kind = {textbook: t('Textbook', 'كتاب', 'كتاب'), standard: t('Standard', 'معيار', 'معيار'), paper: t('Paper', 'بحث', 'بحث')}[ref.kind] || t('Reference', 'مرجع');
+      insert(box, `<span class="lh">${t('Read further', 'للاستزادة', 'عشان تقرا أكتر')}</span><span class="lk ref" dir="ltr"><span></span></span>`);
+      const el = box.lastElementChild; el.firstElementChild.textContent = kind; el.append(ref.text);
+    });
   }
   function report(){
     const s = state(), scored = s.queue.map((_,i) => K.score(i)).filter(x => x != null);

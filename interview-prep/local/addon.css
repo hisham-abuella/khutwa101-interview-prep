@@ -310,3 +310,4 @@ body[data-phase=think] #hint{display:none}
 /* small phones: the menu wraps so the language links (incl. مصري) stay on screen */
 @media(max-width:600px){.top nav.scroll{flex-wrap:wrap;row-gap:6px}.top nav .langs{flex:0 0 auto}}
 .q-how{margin:-4px 0 8px;font-size:.9rem;color:var(--muted)}
+.lk.ref{cursor:default}.lk.ref:hover{border-color:var(--line)}
