@@ -311,7 +311,7 @@ async function stopRec(quiet = false, why = ''){
   if (!quiet && STT.busy) micState(why === 'ended' ? tr('You stopped speaking, so I stopped listening. Turning it into text… Press Speak to add more.') : tr('Turning your answer into text on this device…'));
   await last;
 }
-const sttIdle = () => new Promise(r => { const t = setInterval(() => { if (!STT.busy) { clearInterval(t); r(); } }, 150); });
+const sttIdle = (max = 120000) => new Promise(r => { const end = Date.now() + max; const t = setInterval(() => { if (!STT.busy || Date.now() > end) { clearInterval(t); r(); } }, 150); });   // never wait forever
 
 async function rerank(job, cv, r){                  // Tier 1: local MiniLM (WASM) checks relatedness
   if (!D.ml?.embed || !r.list.length || D.deviceOK === false || !$('useAI').checked) return null;
@@ -487,7 +487,7 @@ async function start(e, preset){
   st.mock = !preset && $('mode')?.value === 'mock';
   const queue = preset || plan(st);
   if (!queue.length) return;
-  S = {...S, phase:'ask', setup:st, queue, idx:0, results:[], transcript:[], follow:null, paused:0, micFor:null};
+  S = {...S, phase:'ask', setup:st, queue, idx:0, results:[], transcript:[], follow:null, paused:0, micFor:null, submitting:false};
   S.adaptive = st.mock && !st.picked.length && !st.topics.length;
   $('answer').value = '';
   save();
@@ -500,7 +500,7 @@ async function start(e, preset){
   greet.push(line('first'));
   startTimer();
   M.react('delighted', 900);
-  await ask(preset || st.mock ? [] : greet);
+  await ask(preset ? [greet[0], line('first')].filter(Boolean) : greet);   // quick sessions: a short hello; full welcome otherwise
 }
 
 function show(){
@@ -574,12 +574,14 @@ async function ask(pre = []){
 async function submit(skip = false){
   if (S.phase !== 'ask' || S.paused || STT.starting || S.submitting) return;
   S.submitting = true;
-  if (STT.rec || STT.busy) {
-    await stopRec(skip);
-    $('submit').disabled = true; await sttIdle(); $('submit').disabled = false;
-    if (S.phase !== 'ask') return;
-  }
-  S.submitting = false;
+  try {
+    if (STT.rec || STT.busy) {
+      await stopRec(skip);
+      if (!skip) { $('submit').disabled = true; await sttIdle(); $('submit').disabled = false; }   // Skip never waits for speech-to-text
+      if (S.phase !== 'ask') return;
+    }
+  } catch (e) { console.warn('stop recording:', e); $('submit').disabled = false; }
+  finally { S.submitting = false; }
   if (!skip) window.K101Chat?.gather();
   micState('');
   const it = S.queue[S.idx], q = getQ(it), fu = S.follow === S.idx ? S.results[S.idx]?.first : null;
@@ -674,6 +676,9 @@ async function next(){
     S.phase = 'report';
     show();
     save();
+    const all = S.queue.map((_, i) => score(i)).filter(x => x != null), avg = all.length ? all.reduce((x, y) => x + y, 0) / all.length : 0;
+    M.react(avg >= .5 ? 'proud' : 'encourage', 2600);                      // the interviewer closes the session, as before
+    await say([line('closing'), line(avg >= .67 ? 'end-high' : avg >= .4 ? 'end-mid' : 'end-low')].filter(Boolean));
     return;
   }
   S.idx++; await ask();

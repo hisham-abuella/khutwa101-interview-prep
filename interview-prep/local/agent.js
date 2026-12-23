@@ -52,6 +52,7 @@
 
   /* ---------- the interviewer's review marks the board ---------- */
   const marked = new Set();
+  document.addEventListener('k101:retry', e => marked.delete(e.detail));   // a retried question can be marked again
   function fromReview(i, j){
     const ai = pro(); if (!ai || !j || marked.has(i)) return;
     const marks = Array.isArray(j.board_marks) ? j.board_marks : [], miss = Array.isArray(j.board_missing) ? j.board_missing : [];
@@ -97,8 +98,9 @@
     busy = true; last = Date.now();
     let again = false;
     try {
-      const body = {state: state(), seen};
-      if (sync.wantImage) { body.image = B().png?.() || null; sync.wantImage = false; }
+      const ok = !!window.K101Local?.isOn?.();            // answer, chat, board and code leave the page only with AI consent
+      const body = {state: ok ? state() : null, seen};
+      if (sync.wantImage) { body.image = ok ? B().png?.() || null : null; sync.wantImage = false; }
       if (sync.results) { body.results = sync.results; sync.results = null; }
       const res = await fetch('/api/board/sync', {method: 'POST', headers: {'content-type': 'application/json', 'x-k101-token': TOKEN}, body: JSON.stringify(body)});
       if (!res.ok) return;

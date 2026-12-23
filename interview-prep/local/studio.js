@@ -10,6 +10,7 @@ window.K101Studio = (() => {
   };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
   const insert = (el, html, where = 'beforeend') => el.insertAdjacentHTML(where, html);
+  { const saved = read('k101-theme')[0]; if (['light','dark'].includes(saved)) document.documentElement.dataset.theme = saved; }   // before first paint: no theme flash
   const button = (id, label, cls = '') => `<button type="button" id="${id}" class="${cls}">${label}</button>`;
   const practice = t('Practice', 'تدريب', 'تدريب');
   const mock = t('Mock interview', 'مقابلة تجريبية');
@@ -93,6 +94,7 @@ window.K101Studio = (() => {
       <div class="row" id="topicRun" hidden><select id="oneTopic" aria-label="${K.tr('All topics')}"></select>${button('topicStart', practice, 'primary')}</div>
       <div class="row">${button('daily', t('Daily challenge', 'تحدّي اليوم'))}${button('savedRun', '')}</div>
       <small id="quickAI"></small>
+      <small class="privacy-note">${t('Runs on your device. Never type personal or private information.', 'يعمل على جهازك. لا تكتب أبداً معلومات شخصية أو سرية.', 'بيشتغل على جهازك. ماتكتبش أبداً معلومات شخصية أو سرية.')}</small>
       <div id="recent"><b>${t('Recent scores for this role', 'آخر نتائج هذه الوظيفة')}</b>
         <p id="trend" dir="ltr"></p>${button('lastWeak', weak)}
         ${button('clearProgress', t('Clear local scores', 'مسح النتائج المحلية'))}</div>
@@ -125,7 +127,7 @@ window.K101Studio = (() => {
     $('topicStart').onclick = () => launch(topical($('oneTopic').value));
     $('daily').onclick = () => {
       const now = new Date(), day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
-      const qs = bank().questions.filter(q => q.roles.includes($('role').value));
+      const role = bank().questions.filter(q => q.roles.includes($('role').value)), qs = role.length ? role : bank().questions;
       launch([qs[day % qs.length].id]);
     };
     $('savedRun').onclick = () => launch(pick(savedIds()).slice(0, 10));
@@ -160,6 +162,9 @@ window.K101Studio = (() => {
     $('device').querySelector('summary span').textContent = t('Device requirements and local models', 'متطلبات الجهاز والنماذج المحلية');
     for (const id of ['lcSetup','lcByok']) if ($(id)) $('settings').append($(id));
     insert(step, '<p id="summary" class="lede" aria-live="polite"></p>');
+    insert(step, `<p id="privacyNote" class="privacy-note">${t('Runs on your device: nothing is sent unless you turn on an AI. Never type personal or private information.',
+      'يعمل على جهازك: لا يُرسَل شيء إلا إذا شغّلت ذكاءً اصطناعياً. لا تكتب أبداً معلومات شخصية أو سرية.',
+      'بيشتغل على جهازك: مفيش حاجة بتتبعت إلا لو شغّلت ذكاء اصطناعي. ماتكتبش أبداً معلومات شخصية أو سرية.')}</p>`);
     function summary(){
       const n = +$('count').value;
       const topics = state().chosen.map(id => bank().topics[id]?.name).filter(Boolean);
@@ -257,14 +262,14 @@ window.K101Studio = (() => {
     $('hint').onclick = () => {
       const q = K.getQ(state().queue[state().idx]);
       const prompts = {
-        design: 'State the constraints, compare two designs and explain your trade-off.',
-        estimation: 'Write down your assumptions and units, then check the order of magnitude.',
-        coding: 'Describe the inputs and outputs, then test an edge case.',
-        behavioral: 'Describe the situation, your action and the measurable result.',
-        debugging: 'Start with a symptom, propose a cause and describe a test that could rule it out.',
-        derivation: 'Define the variables and assumptions before writing the first equation.'
+        design: t('State the constraints, compare two designs and explain your trade-off.', 'اذكر القيود، وقارن بين تصميمين، واشرح المفاضلة بينهما.', 'قول القيود، وقارن بين تصميمين، واشرح ليه اخترت واحد.'),
+        estimation: t('Write down your assumptions and units, then check the order of magnitude.', 'اكتب افتراضاتك ووحداتك، ثم تحقّق من رتبة المقدار.', 'اكتب افتراضاتك والوحدات، وبعدين اتأكد من رتبة الرقم.'),
+        coding: t('Describe the inputs and outputs, then test an edge case.', 'صِف المدخلات والمخرجات، ثم اختبر حالة طرفية.', 'وصّف المدخلات والمخرجات، وبعدين جرّب حالة طرفية.'),
+        behavioral: t('Describe the situation, your action and the measurable result.', 'صِف الموقف وما فعلته والنتيجة القابلة للقياس.', 'احكي الموقف، وعملت إيه، والنتيجة اللي تتقاس.'),
+        debugging: t('Start with a symptom, propose a cause and describe a test that could rule it out.', 'ابدأ بعَرَض، واقترح سبباً، وصِف اختباراً يستبعده.', 'ابدأ بعَرَض، واقترح سبب، ووصّف اختبار يستبعده.'),
+        derivation: t('Define the variables and assumptions before writing the first equation.', 'عرّف المتغيرات والافتراضات قبل كتابة أول معادلة.', 'عرّف المتغيرات والافتراضات قبل ما تكتب أول معادلة.')
       };
-      dialog(K.tr(q.type || 'Question'), prompts[q.type] || 'Start with the core idea, then give a concrete example and explain one limitation.');
+      dialog(K.tr(q.type || 'Question'), prompts[q.type] || t('Start with the core idea, then give a concrete example and explain one limitation.', 'ابدأ بالفكرة الأساسية، ثم أعطِ مثالاً عملياً، واشرح حدّاً واحداً لها.', 'ابدأ بالفكرة الأساسية، وبعدين هات مثال عملي، واشرح عيب واحد فيها.'));
     };
     $('bookmark').onclick = () => toggle(state().queue[state().idx].id);
     $('wide').onclick = () => {
@@ -273,8 +278,28 @@ window.K101Studio = (() => {
       $('wide').setAttribute('aria-pressed', String(wide));
       dispatchEvent(new Event('resize'));
     };
+    insert($('qText'), '<p id="qHow" class="q-how" hidden><span></span> <button type="button" class="ghost" hidden></button></p>', 'afterend');
+    // What each kind of question expects, and the tool to answer it in (code questions: the code pad; diagrams: the whiteboard)
+    const HOW = {
+      coding: ['code', t('This question expects code: Python, MATLAB/Octave or pseudocode. Explain it in chat too.', 'هذا السؤال يتوقع كوداً: Python أو MATLAB/Octave أو شبه كود. واشرحه في المحادثة أيضاً.', 'السؤال ده عايز كود: Python أو MATLAB/Octave أو pseudocode. واشرحه في الشات كمان.'), t('Open the code pad', 'افتح لوحة الكود', 'افتح لوحة الكود')],
+      design: ['board', t('This question expects a block diagram on the whiteboard, with your trade-offs explained in chat.', 'هذا السؤال يتوقع مخططاً على السبورة، مع شرح المفاضلات في المحادثة.', 'السؤال ده عايز رسمة بلوكات على السبورة، واشرح اختياراتك في الشات.'), t('Open the whiteboard', 'افتح السبورة', 'افتح السبورة')],
+      derivation: ['board', t('This question expects the steps of a derivation: on the whiteboard or in chat.', 'هذا السؤال يتوقع خطوات الاشتقاق: على السبورة أو في المحادثة.', 'السؤال ده عايز خطوات الاشتقاق: على السبورة أو في الشات.'), t('Open the whiteboard', 'افتح السبورة', 'افتح السبورة')],
+      estimation: ['', t('This question expects a number with units, and the assumptions behind it.', 'هذا السؤال يتوقع رقماً بوحداته والافتراضات التي بُني عليها.', 'السؤال ده عايز رقم بالوحدات والافتراضات اللي بنيت عليها.')],
+      debugging: ['', t('This question expects your debugging steps: what you would check first, and why.', 'هذا السؤال يتوقع خطوات تتبّع الخطأ: ماذا ستفحص أولاً ولماذا.', 'السؤال ده عايز خطوات تتبّع المشكلة: هتفحص إيه الأول وليه.')]
+    };
+    const how = () => {
+      const q = K.getQ(state().queue[state().idx]), m = q && HOW[q.type], p = $('qHow'), b = p.querySelector('button');
+      p.hidden = !m || state().phase !== 'ask'; if (!m) return;
+      p.querySelector('span').textContent = m[1];
+      b.hidden = !m[0]; b.textContent = m[2] || ''; b.dataset.open = m[0];
+    };
+    $('qHow').querySelector('button').onclick = e => {
+      const want = e.currentTarget.dataset.open;
+      const tabBtn = document.querySelector(`.wb-tabs [data-tab="${want}"]`);
+      if (tabBtn) tabBtn.click(); else window.K101Board?.tab(want);
+    };
     const tr = $('qTr');
-    insert(tr, `<details id="translation"><summary>${t('Translation','الترجمة','الترجمة')}</summary></details>`, 'beforebegin');
+    insert(tr, `<details id="translation"${lang === 'en' ? '' : ' open'}><summary>${t('Translation','الترجمة','الترجمة')}</summary></details>`, 'beforebegin');
     $('translation').append(tr);
     const translation = () => { $('translation').hidden = tr.hidden; };
     new MutationObserver(translation).observe(tr, {attributes:true,attributeFilter:['hidden']});
@@ -284,6 +309,8 @@ window.K101Studio = (() => {
     $('retry').onclick = () => {
       window.K101Chat?.reset();
       delete window.K101Board.notes[state().idx];
+      window.K101Board.reset?.(state().idx);
+      document.dispatchEvent(new CustomEvent('k101:retry', {detail: state().idx}));
       actions.retry();
       $('qText').scrollIntoView({block:'center'});
     };
@@ -317,7 +344,7 @@ window.K101Studio = (() => {
       }
       $('hint').hidden = s.setup.mock || phase !== 'ask';
       actions.speed(+$('speed').value);
-      sound(); translation(); updateBookmark(); activity();
+      sound(); translation(); updateBookmark(); activity(); how();
       $('sessionMode').textContent = s.setup.mock ? mock : practice;
       if (phase === 'ask' && s.follow !== idx) $('submit').textContent = s.setup.mock ? t('Finish answer','إنهاء الإجابة') : t('Finish & grade','إنهاء وتقييم الإجابة');
       $('steps').innerHTML = s.queue.map((_,i) => `<button type="button" ${i >= idx ? 'disabled' : ''} ${i === idx ? 'aria-current="step"' : ''}>${i+1}</button>`).join('');

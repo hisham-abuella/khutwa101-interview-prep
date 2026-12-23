@@ -193,13 +193,13 @@
     const el = box?.querySelector('.lc-or-status'); if (!el || cfg?.kind !== 'openrouter') return;
     try {
       const r = await fetch(OR + '/api/v1/key', {headers: {authorization: 'Bearer ' + cfg.key}});
-      if (r.status === 401) { el.textContent = 'This key no longer works (expired or deleted). Sign in again.'; el.classList.add('bad'); return; }
+      if (r.status === 401) { el.textContent = ui('This key no longer works (expired or deleted). Sign in again.', 'هذا المفتاح لم يعد يعمل (انتهت صلاحيته أو حُذف). سجّل الدخول مرة أخرى.', 'المفتاح ده مبقاش شغّال (خلص أو اتمسح). سجّل دخول تاني.'); el.classList.add('bad'); return; }
       const d = (await r.json()).data || {};
       const usd = n => '$' + Number(n).toFixed(2);
-      el.textContent = [d.limit != null ? `${usd(d.limit_remaining ?? 0)} left of ${usd(d.limit)}` : `${usd(d.usage || 0)} spent, no limit set`,
-        d.expires_at ? 'expires ' + new Date(d.expires_at).toLocaleString([], {dateStyle: 'medium', timeStyle: 'short'}) : 'no expiry'].join(' · ');
+      el.textContent = [d.limit != null ? ui(`${usd(d.limit_remaining ?? 0)} left of ${usd(d.limit)}`, `متبقٍّ ${usd(d.limit_remaining ?? 0)} من ${usd(d.limit)}`, `فاضل ${usd(d.limit_remaining ?? 0)} من ${usd(d.limit)}`) : ui(`${usd(d.usage || 0)} spent, no limit set`, `أُنفق ${usd(d.usage || 0)}، بلا حدّ`, `اتصرف ${usd(d.usage || 0)}، من غير حدّ`),
+        d.expires_at ? ui('expires ', 'ينتهي ', 'بيخلص ') + new Date(d.expires_at).toLocaleString([], {dateStyle: 'medium', timeStyle: 'short'}) : ui('no expiry', 'بلا تاريخ انتهاء', 'من غير تاريخ انتهاء')].join(' · ');
       const loose = d.limit == null || !d.expires_at;
-      if (loose) el.textContent += '. Warning: this key has ' + [d.limit == null && 'no spending limit', !d.expires_at && 'no expiry'].filter(Boolean).join(' and ') + '. If you did not choose that on OpenRouter, sign out and delete the key there.';
+      if (loose) el.textContent += '. ' + ui('Warning: this key has no spending limit or no expiry. If you did not choose that on OpenRouter, sign out and delete the key there.', 'تنبيه: هذا المفتاح بلا حدّ إنفاق أو بلا تاريخ انتهاء. إن لم تختر ذلك في OpenRouter فسجّل الخروج واحذف المفتاح هناك.', 'تنبيه: المفتاح ده من غير حدّ صرف أو من غير تاريخ انتهاء. لو انت ماختارتش كده في OpenRouter، اخرج وامسح المفتاح من هناك.');
       el.classList.toggle('bad', loose || d.limit_remaining <= 0);
     } catch (e) { el.textContent = ''; }
   }
@@ -209,7 +209,7 @@
   async function gate(){                             // the server's memory check, when this page came from server/serve.py
     if (!TOKEN) {                                   // no token: either the website, or this app's server opened from another site
       const local = await fetch('/api/status').then(r => r.ok, () => false);
-      if (local) throw new Error('Reload this page before using Ollama: the app server must run its memory check first.');
+      if (local) throw new Error(ui('Reload this page before using Ollama: the app server must run its memory check first.', 'أعد تحميل الصفحة قبل استخدام Ollama: يجب أن يفحص الخادم الذاكرة أولاً.', 'اعمل تحديث للصفحة قبل ما تستخدم Ollama: السيرفر لازم يفحص الذاكرة الأول.'));
       return;
     }
     const r = await fetch('/api/model/before', {method: 'POST', headers: {'content-type': 'application/json', 'x-k101-token': TOKEN}, body: JSON.stringify({model: cfg.model})});
@@ -305,7 +305,7 @@
     const conn = cfg?.kind === kind && (cfg.key || kind === 'ollama');
     if (kind === 'openrouter') return conn
       ? `<p class="lc-fine">${ui('Signed in to OpenRouter.', 'تم تسجيل الدخول إلى OpenRouter.')} <span class="lc-or-status"></span></p>${modelPick()}
-         <p class="lc-fine">Each review sends your whiteboard's blocks, arrows and notes as text; a model marked "reads images" also sees the drawing. The key lives only in this page: reloading forgets it.</p>
+         <p class="lc-fine">${ui('Each review sends your whiteboard\'s blocks, arrows and notes as text; a model marked "reads images" also sees the drawing. The key lives only in this page: reloading forgets it.', 'كل مراجعة ترسل كتل السبورة وأسهمها وملاحظاتها نصاً، والنموذج الموسوم «يقرأ الصور» يرى الرسم أيضاً. المفتاح يبقى في هذه الصفحة فقط ويُنسى عند إعادة التحميل.', 'كل مراجعة بتبعت بلوكات السبورة وأسهمها وملاحظاتها كنص، والنموذج اللي مكتوب عليه «بيقرا الصور» بيشوف الرسمة كمان. المفتاح موجود في الصفحة دي بس وبيتنسي لما تعمل تحديث.')}</p>
          <div class="row"><button type="button" class="ghost" data-act="off">${ui('Sign out', 'تسجيل الخروج')}</button></div>`
       : `<p class="lc-fine"><b>${ui('The safest choice.', 'الخيار الأكثر أمانًا.')}</b> ${ui('On OpenRouter you approve a key just for this page, with a spending limit and an expiry. You never paste a key, it is never saved, and it stops working by itself. You pay OpenRouter for what you use; Khutwa101 never sees your account or the key.', 'وافق على مفتاح خاص بهذه الصفحة بحد للإنفاق ومدة صلاحية. لا تحتاج إلى لصق المفتاح أو حفظه، وينتهي تلقائيًا. تدفع مقابل الاستخدام إلى OpenRouter ولا تتلقى خطوة 101 حسابك أو مفتاحك.')}</p>
          <div class="lc-byok-row"><span>${ui('Spending limit', 'حد الإنفاق')}</span><select id="lcOrLimit">${OR_LIMITS.map(v => `<option value="${v}"${v === '5' ? ' selected' : ''}>$${v}</option>`).join('')}</select></div>
@@ -347,12 +347,12 @@
     }
     if (b.dataset.act === 'ol') {
       const base = ($('lcByokBase')?.value || '').trim().replace(/\/+$/, '');
-      if (!LOOPBACK.test(base)) return note('Use an address on this computer, such as http://127.0.0.1:11434.', true);
+      if (!LOOPBACK.test(base)) return note(ui('Use an address on this computer, such as http://127.0.0.1:11434.', 'استخدم عنواناً على هذا الجهاز، مثل http://127.0.0.1:11434.', 'استخدم عنوان على الجهاز ده، زي http://127.0.0.1:11434.'), true);
       note(ui('Looking for models…', 'جارٍ البحث عن النماذج…'));
       cfg = {kind: 'ollama', base, model: null, remember: true}; connecting = true; save(); draw(); return;
     }
     if (b.dataset.act === 'off' && cfg?.kind === 'openrouter') { const n = document.createElement('p'); n.className = 'lc-fine'; cfg = null; try { sessionStorage.removeItem(SS); } catch (x) {} draw(); try { sessionStorage.removeItem('k101-local-ai-own'); } catch (x) {} window.K101Local?.refresh();
-      n.innerHTML = 'Signed out: this page forgot the key. To end it now rather than at its expiry, delete it on <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter\'s keys page</a>.'; box.querySelector('.lc-byok-body')?.append(n); return; }
+      n.innerHTML = ui('Signed out: this page forgot the key. To end it now rather than at its expiry, delete it on', 'تم تسجيل الخروج ونسيت الصفحة المفتاح. لإنهائه الآن بدل انتظار انتهائه، احذفه من', 'خرجت والصفحة نسيت المفتاح. عشان توقفه دلوقتي بدل ما تستنى يخلص، امسحه من') + ' <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">' + ui('OpenRouter\'s keys page', 'صفحة مفاتيح OpenRouter') + '</a>.'; box.querySelector('.lc-byok-body')?.append(n); return; }
     if (b.dataset.act === 'off') { cfg = null; try { sessionStorage.removeItem(SS); } catch (x) {} draw(); try { sessionStorage.removeItem('k101-local-ai-own'); } catch (x) {} window.K101Local?.refresh(); }
   }
   function onChange(e){

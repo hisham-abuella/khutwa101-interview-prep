@@ -220,6 +220,8 @@ html[data-local] #sessionBar #speed{width:auto;padding-inline-end:34px;--muted:#
 #answerCard{gap:12px}
 #answerCard>.row:has(#submit){background:var(--paper);padding-block:8px}
 body[data-phase=ask] #answerCard>.row:has(#submit){position:sticky;bottom:0;z-index:4;border-top:1px solid var(--line)}
+/* on the Chat tab the actions sit right under the composer: pinned, they covered Speak and Send on phones */
+body[data-phase=ask] #answerCard:has(#lcCx:not([hidden]):not(.docked))>.row:has(#submit){position:static}
 #submit{order:3;margin-inline-start:auto}
 #skip{order:2}
 #replies{color:var(--muted)}
@@ -302,3 +304,9 @@ body[data-phase=think] #hint{display:none}
   body[data-phase=ask]:has(#answer:focus) #sessionBar{position:static}
   body[data-phase=ask]:has(#answer:focus) #qText{position:sticky;top:0;z-index:5;background:var(--paper);padding-block:8px;max-height:24dvh;overflow:auto}
 }
+
+/* always-visible privacy line on the setup step */
+.privacy-note{display:block;font-size:.85rem;color:var(--muted);margin:.4rem 0 0}
+/* small phones: the menu wraps so the language links (incl. مصري) stay on screen */
+@media(max-width:600px){.top nav.scroll{flex-wrap:wrap;row-gap:6px}.top nav .langs{flex:0 0 auto}}
+.q-how{margin:-4px 0 8px;font-size:.9rem;color:var(--muted)}

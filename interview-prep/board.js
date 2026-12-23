@@ -379,6 +379,7 @@
     png: (i = K.S.idx, width) => pad.png(i, width)?.toDataURL('image/png') || null,
     diagram: (i = K.S.idx) => pad.text(i),
     note: t => { const n = $('wbNote'); if (n) n.textContent = t; },
+    reset: (i = K.S.idx) => { delete W[i]; if (i === K.S.idx) load(); changed(); },   // "Try again": a clean board and code pad
   };
   build();
   reportButton();
