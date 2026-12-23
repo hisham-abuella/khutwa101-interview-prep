@@ -12,6 +12,7 @@
   if (!K) return;
   const $ = id => document.getElementById(id);
   const esc = K.esc;
+  const t = window.K101Studio?.t || (en => en);
   const el = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.innerHTML = html; return e; };
   const C = {status: null, on: false, reviewed: {}, chat: {}};
   const B = () => window.K101Board;
@@ -48,9 +49,17 @@
     const where = m?.local ? 'to the model on this computer (nothing leaves it)' : 'to ' + esc(m?.label || '') + ' online';
     box.innerHTML = m
       ? `<label class="check"><input type="checkbox" id="lcOn"${aiOn() ? ' checked' : ''}> <span>AI interviewer: <b>${esc(m.label)}</b> reviews my answers, asks follow-ups and answers my questions</span></label>
-         <p class="lc-fine">When this is on, each answer you submit sends <b>the question, its strong-answer points, your answer text, your whiteboard (its blocks, arrows and notes as text${m.vision ? ', and the drawing as an image' : ''}) and your code</b> ${where}. Your CV, the job post and your voice are never sent: speech is turned into text in this browser. ${m.vision ? '' : 'This model cannot read images, so your whiteboard stays here. '}Off: everything stays on this computer, as on khutwa101.com.</p>`
+         <p class="lc-fine">When this is on, each answer you submit sends <b>the question, its strong-answer points, your answer text, your whiteboard (its blocks, arrows and notes as text${m.vision ? ', and the drawing as an image' : ''}) and your code</b> ${where}. Your CV, the job post and your voice are never sent: speech is turned into text in this browser. ${m.vision ? '' : 'This model receives whiteboard text only. '}Off: everything stays on this computer, as on khutwa101.com.</p>`
       : `<p class="lc-fine"><b>No AI interviewer</b>${s ? '' : ' (this page is not served by server/serve.py)'}. The whiteboard and code pad still work, and the in-browser models still grade by points. To add one, start the app with <code>python3 server/serve.py --ai ollama:&lt;model&gt;</code> (on this computer), <code>--ai anthropic</code> or <code>--ai claude-code</code> (Claude), or any provider in docs/ai-models.md.${s?.why ? ' <span class="lc-why">(' + esc(s.why) + ')</span>' : ''}</p>`;
+    if (document.documentElement.dir === 'rtl') {
+      const target = m?.local ? 'إلى النموذج على جهازك' : 'عبر الإنترنت إلى ' + esc(m?.label);
+      box.innerHTML = m
+        ? `<label class="check"><input type="checkbox" id="lcOn"${aiOn() ? ' checked' : ''}> <span>المحاور الذكي <b>${esc(m.label)}</b> يراجع إجاباتي ويطرح أسئلة متابعة</span></label>
+           <p class="lc-fine">عند التفعيل يُرسل السؤال ونقاط الإجابة ونص إجابتك والكود ونص السبورة بما فيه المربعات والأسهم والملاحظات${m.vision ? ' وصورة الرسم' : ''} ${target} مع كل إجابة. لا يُرسل صوتك أو سيرتك الذاتية أو إعلان الوظيفة. يتحوّل الكلام إلى نص في متصفحك.</p>`
+        : '<p class="lc-fine"><b>لا يوجد محاور ذكي متصل.</b> يمكنك استخدام السبورة ومحرر الكود والتقييم في المتصفح. اختر نموذجًا أدناه أو راجع <code>docs/ai-models.md</code>.</p>';
+    }
     $('device').after(box);
+    document.dispatchEvent(new Event('k101:ai-changed'));
     $('lcOn')?.addEventListener('change', e => grant(e.target.checked));
   }
 
@@ -88,11 +97,13 @@
     const p = panel(), it = K.S.queue[i], name = who() === 'Claude' ? 'Claude is' : 'The interviewer is';
     const r = K.S.results[i]; if (!r || r.skipped) { p.hidden = true; return; }
     p.hidden = false; p.innerHTML = '<p class="lc-wait"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> ' + name + ' reading your answer' + (B().png(i, 64) ? ', whiteboard' : '') + (B().work(i).code.trim() ? ' and code' : '') + '…</p>';
+    if (document.documentElement.dir === 'rtl') p.textContent = 'جارٍ مراجعة إجابتك…';
     K.think(true);
     try {
       const res = await api('/api/ai/review', payload(i));
       const j = await res.json();
       if (!res.ok) throw new Error(j.error || res.status);
+      if (K.S.results[i] !== r || K.S.phase === 'report') return;
       C.reviewed[i] = j;
       notes(i);
       window.K101Agent?.fromReview(i, j);    // local/agent.js: the review's marks go on the whiteboard's AI layer
@@ -101,17 +112,17 @@
         if (K.S.idx === i && K.S.phase === 'fb') K.drawFb();
       }
       const sc = K.score(i); K.react(sc >= .67 ? 'impressed' : sc >= .34 ? 'hmm' : 'concern', 1800);
-    } catch (e) { C.reviewed[i] = null; p.innerHTML = `<p class="lc-err">${esc(who())} could not review this answer: ${esc(e.message)}</p><button type="button" class="ghost" id="lcRetry">Try again</button>`; $('lcRetry').onclick = () => review(i); return; }
+    } catch (e) { if (K.S.results[i] !== r || K.S.idx !== i || K.S.phase !== 'fb') return; C.reviewed[i] = null; p.innerHTML = `<p class="lc-err">${esc(who())} could not review this answer: ${esc(e.message)}</p><button type="button" class="ghost" id="lcRetry">${t('Try again', 'أعد المحاولة')}</button>`; $('lcRetry').onclick = () => review(i); return; }
     finally { K.think(false); }
-    if (K.S.idx === i) drawReview(i);
+    if (K.S.idx === i && K.S.phase === 'fb') drawReview(i);
   }
   function drawReview(i){
     const j = C.reviewed[i], p = panel(); if (!j) return;
     p.hidden = false;
-    p.innerHTML = `<h3>${esc(who() === 'Claude' ? 'Claude, as your interviewer' : 'Your interviewer (' + C.status.ai.label + ')')}</h3>${rich(j.feedback)}`
-      + (j.mistakes?.length ? `<div class="lc-mistakes"><b>Corrections</b><ul>${j.mistakes.map(m => `<li>${inline(m)}</li>`).join('')}</ul></div>` : '')
-      + `<div class="lc-follow"><b>Follow-up</b><p>${inline(j.follow_up)}</p></div>`
-      + `<div class="lc-chat" id="lcChat"></div><div class="lc-ask"><label for="lcMsg" class="sr">Reply to the interviewer</label><textarea id="lcMsg" rows="3" placeholder="Answer the follow-up, ask for a hint, or ask for an explanation or code…"></textarea><div class="row"><button type="button" class="primary" id="lcSend">Send</button><button type="button" id="lcSpeak">Read feedback aloud</button><span class="lc-fine">Your ${C.status.ai.vision ? 'whiteboard and ' : ''}code go${C.status.ai.vision ? '' : 'es'} with each message.</span></div></div>`;
+    p.innerHTML = `<h3>${esc(t('Your interviewer', 'المحاور الذكي') + ' (' + C.status.ai.label + ')')}</h3>${rich(j.feedback)}`
+      + (j.mistakes?.length ? `<div class="lc-mistakes"><b>${t('Corrections', 'تصحيحات')}</b><ul>${j.mistakes.map(m => `<li>${inline(m)}</li>`).join('')}</ul></div>` : '')
+      + `<div class="lc-follow"><b>${t('Follow-up', 'سؤال متابعة')}</b><p>${inline(j.follow_up)}</p></div>`
+      + `<div class="lc-chat" id="lcChat"></div><div class="lc-ask"><label for="lcMsg" class="sr">${t('Reply to the interviewer', 'الرد على المحاور')}</label><textarea id="lcMsg" rows="3" placeholder="${t('Answer the follow-up, ask for a hint, or ask for an explanation or code…', 'أجب عن السؤال أو اطلب تلميحًا أو شرحًا أو كودًا…')}"></textarea><div class="row"><button type="button" class="primary" id="lcSend">${t('Send', 'إرسال')}</button><button type="button" id="lcSpeak">${t('Read feedback aloud', 'قراءة التقييم بصوت عالٍ')}</button><span class="lc-fine">${t('Each message includes code and whiteboard text.', 'تتضمّن كل رسالة الكود ونص السبورة.')} ${C.status.ai.vision ? t('The drawing is included too.', 'تُرسَل صورة الرسم أيضًا.') : ''}</span></div></div>`;
     window.K101Math?.renderIn(p);
     drawChat(i);
     $('lcSend').onclick = () => send(i);
@@ -122,7 +133,8 @@
   function fbLine(i){                                     // the app's line says "by keywords": say who judged it
     const r = K.S.results[i]; if (!r?.byAI || K.S.idx !== i) return;
     const k = r.hits.filter(Boolean).length, t = `${k} of ${r.hits.length} strong-answer points covered, judged by ${C.status.ai.label}. Tick or untick any you disagree with.`;
-    if ($('fbLine').textContent !== t) $('fbLine').textContent = t;
+    const text = document.documentElement.dir === 'rtl' ? `رصد ${C.status.ai.label} عدد ${k} من ${r.hits.length} نقاط. يمكنك تعديل العلامات.` : t;
+    if ($('fbLine').textContent !== text) $('fbLine').textContent = text;
   }
   function notes(i){                                     // what the PDF report shows for this question
     const j = C.reviewed[i]; if (!j || !B()) return;
@@ -136,7 +148,7 @@
     box.innerHTML = (C.chat[i] || []).map(m => `<div class="lc-msg ${m.role}"><b>${m.role === 'user' ? 'You' : esc(who() === 'Claude' ? 'Claude' : 'Interviewer')}</b>${rich(m.text)}</div>`).join('');
     window.K101Math?.renderIn(box);
     for (const b of box.querySelectorAll('pre[data-code]')) {
-      const btn = el('button', {type: 'button', class: 'ghost lc-put'}, 'Put in code pad'); b.after(btn);
+      const btn = el('button', {type: 'button', class: 'ghost lc-put'}, t('Put in code pad','نقل إلى محرر الكود')); b.after(btn);
       btn.onclick = () => {                              // into the pad, editable even after the answer is in
         const w = B().work(); w.code = b.textContent; w.fromAI = w.code; w.out = ''; if (b.dataset.lang && $('wbLang').querySelector(`option[value="${CSS.escape(b.dataset.lang)}"]`)) w.lang = b.dataset.lang;
         $('wbSrc').value = w.code; $('wbLang').value = w.lang; $('wbOut').hidden = true; $('wbSrc').readOnly = false; B().refreshRun(); B().tab('code'); $('wbSrc').focus(); };
@@ -189,7 +201,8 @@
   document.addEventListener('k101:phase', e => {
     const {phase, idx} = e.detail, p = $('lcReview');
     if (phase === 'setup') { C.reviewed = {}; C.chat = {}; }
-    if (phase === 'fb' && aiOn()) review(idx);
+    if (phase === 'ask' && !K.S.results[idx]) { delete C.reviewed[idx]; delete C.chat[idx]; }
+    if (phase === 'fb' && !K.S.setup.browserOnly && !K.S.setup.mock && aiOn()) review(idx);
     else if (p) p.hidden = true;
   });
   new MutationObserver(() => fbLine(K.S.idx)).observe($('fbLine'), {childList: true, characterData: true, subtree: true});
@@ -205,7 +218,6 @@
   window.K101Local = {isOn: () => aiOn(), refresh: async on => {
     await status(); if (on != null) grant(on); C.on = aiOn();
     $('lcSetup')?.remove(); setupCard();
-    document.dispatchEvent(new CustomEvent('k101:ai-changed'));
   }};
   boot();
 })();
@@ -298,6 +310,7 @@
   for (const f of ['vary.js', 'exercises.js', 'pick.js', 'chat.js', 'board-pro.js', 'agent.js', 'ai-prompts.js', 'byok.js']) {
     if (document.querySelector(`script[src$="local/${f}"]`)) continue;
     const s = document.createElement('script');
+    s.async = false;
     s.src = new URL(f, me.src).href;
     document.body.append(s);
   }

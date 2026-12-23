@@ -1,6 +1,6 @@
 # Run Interview Prep on your computer
 
-The same app as [khutwa101.com/interview-prep](https://khutwa101.com/interview-prep/), served from this folder, with an optional AI interviewer behind it.
+This edition of Interview Prep runs from this folder and supports an optional AI interviewer.
 
 ## 1. Start it
 
@@ -15,7 +15,15 @@ python3 server/serve.py --open
 
 It prints `http://127.0.0.1:8101/interview-prep/` (with `--open` it opens it for you). Any tab on that address can use the AI interviewer and code runs, also after the server restarts. Arabic and Egyptian pages: `/ar/interview-prep/` and `/eg/interview-prep/` in the same tab.
 
-With no AI model the app works exactly as on the website: questions in the recorded voice, keyword grading, speech to text in the browser, whiteboard, code pad and PDF report.
+### Choose a session
+
+**Quick practice** starts five questions for the selected role and level. **Topic practice** focuses on one subject across levels. These sessions, the daily challenge and saved-question drills use browser grading.
+
+**Personalized interview** lets you add a CV or job post. In **Get ready**, choose practice for feedback after each answer or a timed mock interview for feedback at the end. General mock interviews can adjust the next question’s difficulty within its topic. Mock interviews use browser grading and leave reported questions ungraded.
+
+Use **Enter** to send a chat reply, **Shift + Enter** for a new line and **Ctrl / Cmd + Enter** to finish the whole answer. **Alt + 1 / 2 / 3** switches between chat, whiteboard and code. Pause keeps the interview open in this tab. Leaving or reloading the page can discard work.
+
+The report averages graded questions equally. Skips count as zero. The browser keeps saved question IDs and up to 50 recent role scores with missed question IDs. **Clear local scores** clears this history for every role.
 
 ## 2. Add an AI interviewer
 
@@ -37,7 +45,7 @@ Pick one (`docs/ai-models.md` helps you choose):
 
 With no `--ai`, the server picks Claude when it finds a sign-in or Claude Code, and otherwise runs the app alone.
 
-Then, in the app, tick **AI interviewer** on the setup card (step 3, Get ready). The card lists exactly what is sent and where: your answer, your code, and your whiteboard (the image only when the model can read images; otherwise the block diagram as text). Your CV and job post stay in the browser.
+In **Personalized interview**, select **Practice** in step 3, open **Settings & AI** and tick **AI interviewer**. The card lists exactly what is sent and where: your answer, your code, and your whiteboard (the image only when the model can read images; otherwise the block diagram as text). Your CV and job post stay in the browser.
 
 ## What the AI interviewer adds
 

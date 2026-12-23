@@ -113,6 +113,12 @@ def main():
         if (src / b).exists():
             n += copy(src / b, ROOT / 'assets' / 'brand' / Path(b).name)
     audio = json.loads((app / 'data.json').read_text())['audio']
+    extra = ROOT / 'audio' / 'interview' / 'extra.json'     # clips recorded in this repository: keep them listed
+    if extra.exists():
+        mine = ROOT / 'interview-prep' / 'data.json'           # this repository's copy, never the site's
+        d = json.loads(mine.read_text()); have = set(d['audio'])
+        d['audio'] += [k for k in json.loads(extra.read_text())['audio'] if k not in have and (ROOT / 'audio' / 'interview' / f'{k}.mp3').exists()]
+        mine.write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
     missing = 0
     if not a.no_audio:
         for key in audio:                          # only clips that passed review are listed in data.json
@@ -122,6 +128,8 @@ def main():
             else:
                 missing += 1
     q = export_data(src)
+    import apply_overrides                         # this repository's corrections (data/overrides.json)
+    apply_overrides.main()
     print(f'synced from {src}: {n} files changed, {q} questions, '
           + ('audio skipped (--no-audio)' if a.no_audio else f'{len(audio) - missing} audio clips')
           + (f', {missing} clips listed but missing in the source' if missing else ''))

@@ -24,7 +24,7 @@ button.primary{background:var(--ink);color:#fff;border-color:var(--ink);font-wei
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 label{display:grid;gap:6px;font-size:14px;color:var(--muted);font-weight:500}
 label.check{display:flex;align-items:center;gap:10px;align-self:end;min-height:44px;color:var(--text)}
-label.check input{width:22px;min-height:22px;height:22px;accent-color:var(--ink)}
+label.check input{width:22px;min-height:22px;height:22px;accent-color:var(--focus)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
 .scroll{overflow-x:auto;display:flex;gap:18px}.scroll a{flex:none}
@@ -96,10 +96,10 @@ label.check input{width:22px;min-height:22px;height:22px;accent-color:var(--ink)
 .points{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .points li{display:flex;gap:10px;align-items:flex-start}
 .points button{flex:none;min-height:32px;width:32px;padding:0;border-radius:8px;font-weight:700}
-.points .hit button{background:var(--good);color:#fff;border-color:var(--good)}
+.points .hit button{background:var(--good);color:var(--paper);border-color:var(--good)}
 .points .hit span{color:var(--text)}.points li span{color:var(--muted);padding-top:4px}
 .selfrate{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.selfrate button[aria-pressed=true]{background:var(--ink);color:#fff}
+.selfrate button[aria-pressed=true]{background:var(--amber);color:var(--ink)}
 .learn{margin:0;font-size:15px}
 .big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .big b{font-family:var(--display);font-size:clamp(48px,6vw,72px);line-height:1;color:var(--text)}
@@ -158,7 +158,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .fit-list{margin:0;padding:0;list-style:none;display:grid;gap:6px;max-height:340px;overflow:auto}
 .fit-list label{display:flex;gap:10px;align-items:flex-start;color:var(--text);font-weight:400;font-size:14px;cursor:pointer;padding:6px;border-radius:8px}
 .fit-list label:hover{background:color-mix(in srgb,var(--line) 40%,transparent)}
-.fit-list input{margin-top:3px;flex:none;width:18px;height:18px;min-height:0;padding:0;accent-color:var(--ink)}
+.fit-list input{margin-top:3px;flex:none;width:18px;height:18px;min-height:0;padding:0;accent-color:var(--focus)}
 .fit-list label>span{display:block;min-width:0}
 .fit-q{display:block;line-height:1.4}
 .fit-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
@@ -193,24 +193,24 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .beta{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:99px;border:1px solid var(--amber);color:var(--amber);font:600 11px/1.6 var(--body,inherit);letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
 .foot .beta{color:var(--amber-text);border-color:currentColor}
 .m-react.x{background-image:url(mascot/hisham-interview.webp)}
-.beta-fb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:14px 0;padding:10px 12px;border:1px dashed rgba(15,27,45,.25);border-radius:10px;font-size:14px}
+.beta-fb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:14px 0;padding:10px 12px;border:1px dashed var(--muted);border-radius:10px;font-size:14px}
 .beta-fb button{min-height:32px;padding:4px 10px;font-size:13px;border-radius:99px}
-.beta-fb details{display:inline}.beta-fb summary{cursor:pointer;color:var(--ink);text-decoration:underline;font-size:13px}
+.beta-fb details{display:inline}.beta-fb summary{cursor:pointer;color:var(--text);text-decoration:underline;font-size:13px}
 .beta-fb .beta-opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.beta-fb small{flex-basis:100%;color:#5a6474;font-size:12px}
+.beta-fb small{flex-basis:100%;color:var(--muted);font-size:12px}
 .beta-fb.done button,.beta-fb.done details{display:none}
 .mic{display:inline-flex;align-items:center;gap:8px}
 .mic-dot{width:10px;height:10px;border-radius:50%;background:#b3261e;flex:none}
-.mic.on{background:#fdecea;border-color:#b3261e}
+.mic.on{background:light-dark(#fdecea,#502327);border-color:var(--bad)}
 .mic.on .mic-dot{animation:micpulse 1s ease-in-out infinite}
 @keyframes micpulse{50%{transform:scale(1.5);opacity:.6}}
 @media (prefers-reduced-motion:reduce){.mic.on .mic-dot{animation:none}}
-.mic-state{margin:8px 0 0;font-size:14px;color:#3d4757}
+.mic-state{margin:8px 0 0;font-size:14px;color:var(--muted)}
 
 /* opt-in: share the written answer (text only) and a comment */
-.share{margin:0 0 14px;padding:10px 12px;border:1px solid rgba(15,27,45,.15);border-radius:10px;font-size:14px}
-.share summary{cursor:pointer;color:var(--ink);text-decoration:underline}
-.share p{margin:8px 0;color:#3d4757}
+.share{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.share summary{cursor:pointer;color:var(--text);text-decoration:underline}
+.share p{margin:8px 0;color:var(--muted)}
 .share label{display:block;margin:8px 0 4px;font-size:13px}
 .share textarea{width:100%;box-sizing:border-box;font:inherit}
 .share .share-ok{display:flex;gap:8px;align-items:center}
@@ -218,7 +218,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .share-state{min-height:1.2em;font-size:13px}
 
 /* follow-up: the interviewer asks once for more before grading */
-.follow-note{flex-basis:100%;margin:8px 0 0;padding:8px 10px;border-inline-start:3px solid var(--amber,#e8a838);background:#fff8ec;border-radius:6px;font-size:14px;color:#3d4757}
+.follow-note{flex-basis:100%;margin:8px 0 0;padding:8px 10px;border-inline-start:3px solid var(--amber,#e8a838);background:light-dark(#fff8ec,#26344a);border-radius:6px;font-size:14px;color:var(--muted)}
 
 /* languages: switch in the header; ar/eg pages are right to left, the English interview content inside stays left to right */
 .langs{display:inline-flex;gap:2px;margin-inline-start:10px;padding-inline-start:10px;border-inline-start:1px solid rgba(255,255,255,.25)}

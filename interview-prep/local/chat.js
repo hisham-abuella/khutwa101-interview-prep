@@ -5,7 +5,7 @@
      part you have not covered yet (without giving the answer away), or tells you that you have
      covered it. Submit grades everything you said, as before. The app's follow-up and feedback also
      show up in the chat. The AI interviewer, when one is connected, still reviews after you submit.
-   - The whiteboard is the tab a new question opens on.
+   - Open on chat unless the question explicitly requests a drawing.
    - Switching tabs: the page keeps its place, the panel fades in, each tab shows a dot when it holds
      work, the arrow keys move between tabs, and Alt+1 / Alt+2 / Alt+3 jump to Chat / Whiteboard / Code.
    The app's own answer box is the chat's message box, so speech to text and Ctrl+Enter keep working.
@@ -19,9 +19,9 @@
   const STR = {
     en: {chat: 'Chat', you: 'You', them: 'Interviewer', send: 'Send', ph: 'Reply to the interviewer… (Enter sends, Shift+Enter for a new line)',
       log: 'Conversation with the interviewer', more: 'Can you walk me through that in more detail? Start with the key idea.',
-      done: 'Good, that covers the main points. Add anything else, or press Submit answer when you are ready.',
+      done: 'Good, that covers the main points. Add anything else, or press Finish & grade when you are ready.',
       cue: 'Good. What part does “{cue}” play here?', cue2: 'And where does “{cue}” come in?',
-      enough: 'Thanks. Press Submit answer when you are ready, or add anything you left out.',
+      enough: 'Thanks. Press Finish & grade when you are ready, or add anything you left out.',
       graded: 'Thanks. You covered {k} of {n} points: the feedback is below.', gradedRep: 'Thanks. The feedback is below.',
       skipped: 'No problem, we can move on.', follow: 'Before we move on: is there anything you would add?',
       probe: {concept: 'Why does that matter in practice?', design: 'What trade-offs would you weigh, and which would you pick?',
@@ -63,12 +63,17 @@
     const box = document.createElement('div'); box.className = 'lc-cx-box';
     send = document.createElement('button'); send.type = 'button'; send.className = 'lc-cx-send'; send.textContent = T('send');
     ans.before(wrap);
-    box.append(ans, send);
+    box.append(ans, $('mic'), send);
     wrap.append(log, box);
     ans.rows = 3; ans.placeholder = T('ph');
     // board.js shows and hides the answer box when tabs change: the whole chat follows it
-    new MutationObserver(() => { wrap.hidden = ans.hidden; }).observe(ans, {attributes: true, attributeFilter: ['hidden']});
-    wrap.hidden = ans.hidden;
+    const sync = () => {
+      // Keep a compact composer below the diagram or editor.
+      wrap.classList.toggle('docked', ans.hidden);
+      wrap.hidden = ans.hidden && K.S.phase !== 'ask';
+    };
+    new MutationObserver(sync).observe(ans, {attributes: true, attributeFilter: ['hidden']});
+    sync();
     send.addEventListener('click', post);
     ans.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.metaKey && !e.ctrlKey && !e.isComposing) { e.preventDefault(); post(); } });
     ans.addEventListener('input', badges);
@@ -89,6 +94,7 @@
     log.scrollTop = log.scrollHeight;
     const fb = K.S.phase === 'fb' || K.S.phase === 'think';
     wrap?.classList.toggle('lc-cx-closed', fb);
+    if (wrap) wrap.hidden = $('answer').hidden && fb;
     if (send) send.disabled = fb;
     badges();
   }
@@ -119,13 +125,18 @@
     if (!text) return;
     c.msgs.push({who: 'me', text}); ans.value = ''; save();
     K.S.typedAt = Date.now();
+    if (K.S.setup.mock) { draw(); ans.focus(); return; }
     const r = reply(c); save();
     typing = document.createElement('div'); typing.className = 'lc-cx-msg ai typing';
     typing.innerHTML = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>';
     draw();
     try { K.react?.('listen', 700); } catch (e) {}
-    const k = keyOf();
-    setTimeout(() => { typing = null; if (keyOf() === k) { say(c, r); draw(); } }, 650 + Math.min(900, r.length * 12));
+    const k = keyOf(), pending = typing;
+    setTimeout(() => {
+      if (pending !== typing) return;
+      typing = null;
+      if (keyOf() === k && conv() === c && K.S.phase === 'ask') { say(c, r); draw(); }
+    }, 650 + Math.min(900, r.length * 12));
     ans.focus();
   }
 
@@ -138,9 +149,6 @@
     const all = c.msgs.filter(m => m.who === 'me').map(m => m.text).join('\n\n');
     if (all) ans.value = all;
   }
-  document.addEventListener('click', e => { if (e.target.closest('#submit')) gather(); }, true);
-  document.addEventListener('keydown', e => { if (e.target.id === 'answer' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) gather(); }, true);
-
   /* ---------- smoother tabs ---------- */
   const TABS = ['text', 'board', 'code'];
   const panel = name => ({text: $('lcCx'), board: $('wbBoard'), code: $('wbCode')}[name]);
@@ -148,7 +156,7 @@
     const bar = document.querySelector('.wb-tabs'); if (!bar || !B()) return;
     const top = bar.getBoundingClientRect().top;
     B().tab(name);
-    if (wrap) wrap.hidden = $('answer').hidden;                // now, not after the observer: focus needs it shown
+    if (wrap) wrap.hidden = $('answer').hidden && K.S.phase !== 'ask';                // now, not after the observer: focus needs it shown
     const p = panel(name);
     if (p) { p.classList.remove('lc-in'); void p.offsetWidth; p.classList.add('lc-in'); }
     const dy = bar.getBoundingClientRect().top - top;          // keep the tabs where they were on screen
@@ -162,6 +170,8 @@
     const bar = document.querySelector('.wb-tabs'); if (!bar) return;
     const i = K.S.idx, w = B()?.work?.(i), c = conv();
     const has = {text: !!(c?.msgs.some(m => m.who === 'me') || $('answer')?.value.trim()), board: !!(w && ((w.blocks || []).length || (w.strokes || []).some(x => !x.erase))), code: !!w?.code?.trim()};
+    const count = c?.msgs.filter(m => m.who === 'me').length || 0;
+    window.K101Studio?.replies(count, has);
     for (const b of bar.querySelectorAll('[data-tab]')) b.toggleAttribute('data-has', !!has[b.dataset.tab]);
   }
   function wireTabs(){
@@ -192,17 +202,19 @@
 
   // For other add-ons (an AI agent working with the app, local/agent.js): read the conversation, add a message
   window.K101Chat = {
+    gather,
+    reset: () => { delete st[keyOf()]; lastKey = null; typing = null; save(); },
     messages: () => (conv()?.msgs || []).map(m => ({who: m.who === 'me' ? 'candidate' : 'interviewer', text: m.text})),
     say: text => { const c = conv(); if (!c || !text) return false; build(); say(c, String(text).slice(0, 4000)); draw(); return true; },
   };
 
   /* ---------- follow the interview ---------- */
-  // A new interview starts with empty chats, also after a reload of the setup page (which sends no 'setup' event)
-  document.addEventListener('click', e => { if (e.target.closest?.('#start')) { st = {}; save(); } }, true);
-  document.addEventListener('submit', e => { if (e.target.id === 'setup') { st = {}; save(); } }, true);
+  // Both the launcher and the personalized wizard begin a fresh conversation.
+  document.addEventListener('k101:start', () => { st = {}; typing = null; save(); });
   let lastKey = null;
   document.addEventListener('k101:phase', e => {
     const {phase} = e.detail;
+    if (phase !== 'ask' || keyOf() !== lastKey) typing = null;
     if (!['ask', 'think', 'fb'].includes(phase)) { lastKey = null; if (phase === 'setup') { st = {}; save(); } return; }
     if (!build() || !wireTabs()) return;
     const c = conv(), it = item(), q = it && K.getQ(it);
@@ -216,7 +228,7 @@
         $('answer').value = '';                                // the app put the first answer back in the box
         go('text');
       } else if (k !== lastKey && !c.msgs.some(m => m.who === 'me')) {
-        go('board');                                           // a new question opens on the whiteboard
+        go(/\b(draw|sketch|illustrate|block diagram)\b/i.test(q.q) ? 'board' : 'text');
       }
     }
     if (phase === 'fb' && !c.graded) {

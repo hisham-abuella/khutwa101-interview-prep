@@ -23,6 +23,7 @@ let S = {phase:'setup', setup:{}, queue:[], idx:0, results:[], chosen:[]};
 let audio = null, ctx = null, analyser = null, speakToken = 0, t0 = 0, tick = null;
 
 /* ---------- voice ---------- */
+let finishSpeech;
 function playClip(key){
   return new Promise(res => {
     if (!audio) {
@@ -35,17 +36,20 @@ function playClip(key){
       } catch (e) { analyser = null; }
     }
     ctx?.resume?.();
+    finishSpeech = () => res(true);
     audio.onended = () => res(true);
     audio.onerror = () => res(false);
     audio.src = AUDIO + key + '.mp3';
-    audio.play().then(() => talk(true)).catch(() => res(false));
+    audio.playbackRate = S.speed || 1;
+    const token = speakToken;
+    audio.play().then(() => { if (token === speakToken) talk(true); }).catch(() => res(false));
   });
 }
 function speakTTS(text){
   return new Promise(res => {
     try {
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US'; u.rate = 1;
+      u.lang = 'en-US'; u.rate = S.speed || 1; finishSpeech = res;
       u.onend = () => res(); u.onerror = () => res();
       talk(true); $('call').style.setProperty('--lvl', .5);
       speechSynthesis.cancel(); speechSynthesis.speak(u);
@@ -70,12 +74,10 @@ function line(group){
 }
 // The interviewer "thinks": the mascot looks up and around, the caption shows dots.
 async function think(ms){
-  const me = speakToken;
   M.think(true);
   $('caption').innerHTML = '<span class="dots" aria-label="Thinking"><i></i><i></i><i></i></span>';
   await pause(ms);
   M.think(false);
-  return me === speakToken;
 }
 /* items: [{key, text, ar}] — plays recorded clips in order, falls back to browser speech, shows captions */
 async function say(items){
@@ -83,18 +85,22 @@ async function say(items){
   stopVoice(false);
   for (const it of items) {
     if (me !== speakToken) return;
+    if (S.paused) return;
+    if (S.phase !== 'setup') (S.transcript ||= []).push(it.text);
     $('caption').innerHTML = it.ar ? `<span class="ar" lang="ar" dir="rtl">${esc(it.text)}</span>`
       : it.text.split(' ').map((w, i) => `<span class="w" style="--d:${(i * .045).toFixed(2)}s">${esc(w)}</span>`).join(' ');
     if (!$('sound').checked) { await pause(Math.min(2200, 300 + it.text.length * 25)); continue; }
     const has = it.key && D.audio.has(it.key);
     const ok = has ? await playClip(it.key) : false;
     if (!ok && !it.ar && me === speakToken) await speakTTS(it.speak || it.text);
+    if (me !== speakToken) return;
     talk(false);
     await pause(180);
   }
 }
 function stopVoice(bump = true){
   if (bump) speakToken++;
+  finishSpeech?.(); finishSpeech = null;
   try { audio?.pause(); } catch (e) {}
   try { speechSynthesis.cancel(); } catch (e) {}
   talk(false);
@@ -305,7 +311,7 @@ async function stopRec(quiet = false, why = ''){
   if (!quiet && STT.busy) micState(why === 'ended' ? tr('You stopped speaking, so I stopped listening. Turning it into text… Press Speak to add more.') : tr('Turning your answer into text on this device…'));
   await last;
 }
-const sttIdle = () => new Promise(r => { const t = setInterval(() => { if (!STT.busy) { clearInterval(t); r(); } }, 150); });
+const sttIdle = (max = 120000) => new Promise(r => { const end = Date.now() + max; const t = setInterval(() => { if (!STT.busy || Date.now() > end) { clearInterval(t); r(); } }, 150); });   // never wait forever
 
 async function rerank(job, cv, r){                  // Tier 1: local MiniLM (WASM) checks relatedness
   if (!D.ml?.embed || !r.list.length || D.deviceOK === false || !$('useAI').checked) return null;
@@ -440,7 +446,27 @@ function nameInfo(raw){
   const low = v.toLowerCase();
   return D.names.find(n => n.en.toLowerCase() === low || n.ar === v || n.slug === low) || {en:v, slug:null};
 }
-function startTimer(){ t0 = Date.now(); clearInterval(tick); tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('timer').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); nudge(); }, 500); }
+function startTimer(){
+  t0 = Date.now();
+  clearInterval(tick);
+  $('timer').textContent = '00:00';
+  tick = setInterval(() => { if (!S.paused) { updateTime(); nudge(); } }, 500);
+}
+function updateTime(){
+  const s = Math.floor((Date.now() - t0) / 1000);
+  $('timer').textContent = [Math.floor(s / 60), s % 60].map(v => String(v).padStart(2, '0')).join(':');
+}
+function pauseSession(on){
+  if (on) { S.paused = Date.now(); stopVoice(); }
+  else if (S.paused) { t0 += Date.now() - S.paused; S.paused = 0; S.typedAt = Date.now(); }
+}
+function finishEarly(){
+  stopVoice();
+  if (!S.results.length) { $('again').click(); return; }
+  S.queue.length = S.results.length;
+  S.idx = S.queue.length - 1;
+  next();
+}
 // A gentle word if the candidate has been quiet for a while (never while the interviewer talks).
 function nudge(){
   if (S.phase !== 'ask' || !S.askedAt || $('call').classList.contains('talk')) return;
@@ -450,14 +476,21 @@ function nudge(){
   else if (S.nudged === 1 && quiet > 120) { S.nudged = 2; say([line('nudge-2')].filter(Boolean)); }
 }
 
-async function start(e){
+async function start(e, preset){
   e?.preventDefault();
   if (e?.type === 'submit' && jStep < 3) { step(jStep + 1); return; }      // Enter in a field moves on a step, it does not start
+  if (S.phase !== 'setup') return;
+  document.dispatchEvent(new Event('k101:start'));
   if (aiOn()) embedder().catch(() => {}); if (sttOn()) vadWorker();             // warm the model while the greeting plays
   const st = {name:$('name').value, role:$('role').value, level:$('level').value, count:+$('count').value, topics:S.chosen.slice(), picked:(S.picked || []).slice()};
-  S = {...S, phase:'ask', setup:st, queue:plan(st), idx:0, results:[]};
+  st.browserOnly = !!preset;
+  st.mock = !preset && $('mode')?.value === 'mock';
+  const queue = preset || plan(st);
+  if (!queue.length) return;
+  S = {...S, phase:'ask', setup:st, queue, idx:0, results:[], transcript:[], follow:null, paused:0, micFor:null, submitting:false};
+  S.adaptive = st.mock && !st.picked.length && !st.topics.length;
+  $('answer').value = '';
   save();
-  show();
   const n = nameInfo(st.name);
   const greet = [];
   if (n?.slug) greet.push({key:`names/${n.slug}.ar`, text:`أهلاً يا ${n.ar}`, ar:true});
@@ -467,7 +500,7 @@ async function start(e){
   greet.push(line('first'));
   startTimer();
   M.react('delighted', 900);
-  await ask(greet);
+  await ask(preset ? [greet[0], line('first')].filter(Boolean) : greet);   // quick sessions: a short hello; full welcome otherwise
 }
 
 function show(){
@@ -526,7 +559,7 @@ function drawQ(){
 }
 
 async function ask(pre = []){
-  S.phase = 'ask'; S.follow = null; followUI(false); $('answer').value = ''; show(); save();
+  S.askedAt = 0; S.phase = 'ask'; S.follow = null; followUI(false); $('answer').value = ''; show(); save();
   const it = S.queue[S.idx], q = getQ(it);
   const lead = [];
   const half = S.queue.length >= 6 && S.idx === Math.floor(S.queue.length / 2);
@@ -535,16 +568,21 @@ async function ask(pre = []){
   if (it.kind === 'rep') lead.push(line('reported'));
   await say([...pre, ...lead.filter(Boolean), {key: it.kind === 'bank' ? qKey(q) : null, text: it.kind === 'bank' ? qSaid(q) : q.q}]);
   S.askedAt = Date.now(); S.nudged = 0;
-  if (S.phase === 'ask') $('answer').focus({preventScroll:true});
+  if (S.phase === 'ask' && !S.paused && !document.querySelector('dialog[open]') && matchMedia('(pointer:fine)').matches && !$('answer').hidden) $('answer').focus({preventScroll:true});
 }
 
 async function submit(skip = false){
-  if (S.phase !== 'ask') return;
-  if (STT.rec || STT.busy) {
-    await stopRec(skip);
-    if (!skip) { $('submit').disabled = true; await sttIdle(); $('submit').disabled = false; }
-    if (S.phase !== 'ask') return;
-  }
+  if (S.phase !== 'ask' || S.paused || STT.starting || S.submitting) return;
+  S.submitting = true;
+  try {
+    if (STT.rec || STT.busy) {
+      await stopRec(skip);
+      if (!skip) { $('submit').disabled = true; await sttIdle(); $('submit').disabled = false; }   // Skip never waits for speech-to-text
+      if (S.phase !== 'ask') return;
+    }
+  } catch (e) { console.warn('stop recording:', e); $('submit').disabled = false; }
+  finally { S.submitting = false; }
+  if (!skip) window.K101Chat?.gather();
   micState('');
   const it = S.queue[S.idx], q = getQ(it), fu = S.follow === S.idx ? S.results[S.idx]?.first : null;
   if (fu && skip) skip = false;                        // "That's all" after a follow-up: grade what they already said
@@ -553,16 +591,16 @@ async function submit(skip = false){
   const r = S.results[S.idx] = {answer:ans, hits, skipped:skip, self:null, ...(fu ? {first:fu, followed: ans !== fu.answer} : {})};
   if (fu) { S.follow = null; followUI(false); }
   if (!skip) {                                         // think out loud, then pause a moment, like a person would
-    S.phase = 'think'; $('answer').disabled = true; $('submit').hidden = $('skip').hidden = true;
+    S.phase = 'think'; document.body.dataset.phase = 'think'; $('mic').hidden = true; $('answer').disabled = true; $('submit').hidden = $('skip').hidden = true;
     stopVoice();
     const semP = it.kind === 'bank' ? Promise.race([semHits(q, ans), pause(9000).then(() => null)]) : null;   // runs during the pause
     const r0 = Math.random();                          // a quick reaction, a thinking line, or both: never the same rhythm
-    await say((r0 < .4 ? [line('ack')] : r0 < .8 ? [line('think')] : [line('ack'), line('think')]).filter(Boolean));
-    if (!(await think(1600 + Math.random() * 1200))) return;
+    if ($('sound').checked) await say((r0 < .4 ? [line('ack')] : r0 < .8 ? [line('think')] : [line('ack'), line('think')]).filter(Boolean));
+    await think($('sound').checked ? 950 : 180);
     const said = semP && await semP;
     if (said) { r.ai = true; r.hits = hits.map((h, i) => h || said[i]); }
     // One follow-up, like a real interviewer, when a real attempt misses points (never twice for one question)
-    if (it.kind === 'bank' && !fu && score(S.idx) < .67 && ans.split(/\s+/).length >= 4 && D.audio.has('lines/followup.en')) {
+    if (!S.setup.mock && it.kind === 'bank' && !fu && score(S.idx) < .67 && ans.split(/\s+/).length >= 4 && D.audio.has('lines/followup.en')) {
       r.first = {answer:ans, hits:r.hits.slice(), score:score(S.idx), ai:!!r.ai};
       S.follow = S.idx; S.phase = 'ask'; S.askedAt = Date.now(); S.nudged = 2;   // no "take your time" nudge on a follow-up
       show(); followUI(true);
@@ -573,6 +611,19 @@ async function submit(skip = false){
     }
   }
   const sc = score(S.idx);
+  if (S.setup.mock) {
+    stopVoice();
+    // Only adjust an unpinned, general interview. Keep the scheduled topic and role.
+    const upcoming = S.queue[S.idx + 1];
+    if (S.adaptive && upcoming?.kind === 'bank' && it.kind === 'bank' && (sc < .34 || sc >= .8)) {
+      const levels = ['L1', 'L2', 'L3'];
+      const level = levels[levels.indexOf(q.level) + (sc >= .8 ? 1 : -1)];
+      const choices = D.questions.filter(x => x.level === level && x.roles.includes(S.setup.role)
+        && x.topic === getQ(upcoming).topic && !S.queue.some(a => a.id === x.id));
+      if (choices.length) upcoming.id = shuffle(choices)[0].id;
+    }
+    return next();
+  }
   S.phase = 'fb'; show(); save();
   const grp = skip ? 'skip' : it.kind === 'rep' ? null : sc >= .67 ? 'fb-high' : sc >= .34 ? 'fb-mid' : 'fb-low';
   M.react(skip ? 'encourage' : it.kind === 'rep' ? 'encourage' : sc >= .67 ? 'impressed' : sc >= .34 ? 'hmm' : 'concern', 2200); if (!skip && sc >= .34) M.nod();
@@ -589,7 +640,8 @@ function followUI(on){                              // the answer card during a 
 function score(i){
   const r = S.results[i], it = S.queue[i];
   if (!r) return 0;
-  if (it.kind === 'rep') return r.self ?? (r.skipped ? 0 : null);
+  if (r.skipped) return 0;
+  if (it.kind === 'rep') return r.self ?? null;
   return r.hits.length ? r.hits.filter(Boolean).length / r.hits.length : 0;
 }
 const shareText = () => (S.results[S.idx]?.answer || '').trim().slice(0, 2400);
@@ -598,27 +650,37 @@ function resetShare(){ const sh = $('share'); sh.open = false; sh.dataset.at = D
 function drawFb(){
   if ($('betaFb').dataset.for !== String(S.idx)) { resetShare(); $('betaFb').dataset.for = S.idx; $('betaFb').classList.remove('done'); $('betaFb').firstElementChild.textContent = tr('Beta: was this question useful?'); }
   const it = S.queue[S.idx], q = getQ(it), r = S.results[S.idx], sc = score(S.idx);
-  const tp = D.topics[q.topic];
   if (it.kind === 'bank') {
     $('fbScore').textContent = Math.round(sc * 100) + '%';
     $('fbLine').textContent = r.skipped ? tr('Skipped. Here is what a strong answer covers.') : tr(r.ai ? '{k} of {n} strong-answer points found, checked by the local AI model on your device.' : '{k} of {n} strong-answer points found by keywords.', {k: r.hits.filter(Boolean).length, n: r.hits.length}) + (r.followed ? ' ' + tr('({k} before the follow-up)', {k: r.first.hits.filter(Boolean).length}) : '') + ' ' + tr('Tick any you did cover.');
-    $('fbPoints').innerHTML = q.a.map((p, i) => `<li class="${r.hits[i] ? 'hit' : ''}"><button type="button" data-p="${i}" aria-pressed="${!!r.hits[i]}" aria-label="${esc(tr('Covered'))}">${r.hits[i] ? '✓' : ''}</button><span>${esc(p.replace(/\.$/, ''))}</span></li>`).join('');
+    $('fbPoints').innerHTML = q.a.map((p, i) => `<li class="${r.hits[i] ? 'hit' : ''}"><button type="button" data-p="${i}" ${r.skipped ? 'disabled' : ''} aria-pressed="${!!r.hits[i]}" aria-label="${esc(tr('Covered'))}">${r.hits[i] ? '✓' : ''}</button><span>${esc(p.replace(/\.$/, ''))}</span></li>`).join('');
     $('selfRate').hidden = true;
   } else {
     $('fbScore').textContent = sc == null ? '–' : Math.round(sc * 100) + '%';
     $('fbLine').textContent = tr('Reported questions have no model answer yet. Rate yourself.');
     $('fbPoints').innerHTML = '';
-    $('selfRate').hidden = false;
+    $('selfRate').hidden = r.skipped;
+    if (r.skipped) $('fbLine').textContent = tr('Skipped');
     for (const b of $('selfRate').querySelectorAll('button')) b.setAttribute('aria-pressed', String(r.self === +b.dataset.v));
   }
+  window.K101Studio?.coach(it, r);
   const ls = learnFor(q);
   $('fbLearn').innerHTML = ls.length ? `<span class="lh">${esc(tr('Learn more on Khutwa101'))}</span>${learnHTML(ls)}` : `<span class="lh">${esc(tr('Khutwa101 lesson on this topic is coming.'))}</span>`;
   $('next').textContent = S.idx === S.queue.length - 1 ? tr('See my report') : tr('Next question');
 }
 async function next(){
-  if (S.idx >= S.queue.length - 1) { S.phase = 'report'; clearInterval(tick); show(); save(); M.react(S.results.length && S.results.reduce((a, r, i) => a + (score(i) ?? .5), 0) / S.results.length >= .5 ? 'proud' : 'encourage', 2600);
+  if (S.idx >= S.queue.length - 1) {
+    stopVoice();
+    clearInterval(tick);
+    updateTime();
+    S.phase = 'report';
+    show();
+    save();
     const all = S.queue.map((_, i) => score(i)).filter(x => x != null), avg = all.length ? all.reduce((x, y) => x + y, 0) / all.length : 0;
-    await say([line('closing'), line(avg >= .67 ? 'end-high' : avg >= .4 ? 'end-mid' : 'end-low')].filter(Boolean)); return; }
+    M.react(avg >= .5 ? 'proud' : 'encourage', 2600);                      // the interviewer closes the session, as before
+    await say([line('closing'), line(avg >= .67 ? 'end-high' : avg >= .4 ? 'end-mid' : 'end-low')].filter(Boolean));
+    return;
+  }
   S.idx++; await ask();
 }
 
@@ -626,10 +688,11 @@ function drawReport(){
   const by = {};
   S.queue.forEach((it, i) => { const q = getQ(it), s = score(i); if (s == null) return; (by[q.topic] ||= []).push(s); });
   const rows = Object.entries(by).map(([t, a]) => [t, a.reduce((x, y) => x + y, 0) / a.length]).sort((a, b) => a[1] - b[1]);
-  const all = rows.length ? rows.reduce((x, r) => x + r[1], 0) / rows.length : 0;
+  const scores = Object.values(by).flat();
+  const all = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
   const n = nameInfo(S.setup.name);
   $('repTitle').textContent = n ? tr('{name}, here is how it went', {name: LANG === 'en' ? n.en : n.ar || n.en}) : tr('Here is how it went');
-  $('repScore').textContent = Math.round(all * 100) + '%';
+  $('repScore').textContent = all == null ? '—' : Math.round(all * 100) + '%';
   $('repBars').innerHTML = rows.map(([t, v]) => `<div class="bar ${v < .34 ? 'low' : ''}"><span>${esc(D.topics[t]?.name || t)}</span><i><b style="width:${Math.round(v * 100)}%"></b></i><span>${Math.round(v * 100)}%</span></div>`).join('');
   const weakQ = S.queue.map((it, i) => [getQ(it), score(i)]).filter(([q, sc]) => sc != null && sc < .67);
   const seen = new Set();
@@ -648,6 +711,7 @@ function drawBank(){
   $('bankCount').textContent = tr(list.length === 1 ? '1 question' : '{n} questions', {n: list.length});
   $('bankList').innerHTML = list.slice(0, bankShown).map(q => `<article class="q"><div class="meta"><b>${esc(D.topics[q.topic]?.name || q.topic)}</b><span>${src === 'bank' ? esc(LEVEL[q.level] + ' · ' + tr(q.type)) : esc(tr('Reported by a candidate') + (q.date ? ' · ' + q.date : ''))}</span></div><p>${esc(q.q)}</p>${src === 'bank' ? `<details><summary>${esc(tr('Strong answer'))}</summary><ul>${q.a.map(p => `<li>${esc(p)}</li>`).join('')}</ul><div class="lks">${learnHTML(learnFor(q))}</div></details>` : `<div class="meta">${esc(q.src)}</div>`}</article>`).join('');
   $('bankMore').hidden = list.length <= bankShown;
+  document.querySelectorAll('#bankList article').forEach((el, i) => { el.dataset.question = list[i].id; });
 }
 
 /* ---------- mascot: mini Hisham in CSS 3D (sheets in mascot/) ---------- */
@@ -732,6 +796,7 @@ window.claude?.hot?.snapshot?.(() => ({S, answer:$('answer').value, cv:$('cv').v
 /* ---------- boot ---------- */
 async function boot(prev){
   const res = await fetch(here('data.json'));
+  if (document.readyState === 'loading') await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}));
   D = await res.json();
   for (const k in D.ml || {}) D.ml[k] = here(D.ml[k]);          // workers and imports resolve from this folder
   if (LANG !== 'en') try { D.qtr = await (await fetch(here(`q-${LANG}.json`))).json(); } catch (e) { D.qtr = {}; }
@@ -749,12 +814,23 @@ async function boot(prev){
   if (saved.cv) $('cv').value = saved.cv;
   if (saved.job) $('job').value = saved.job;
   if (st?.role) { $('name').value = st.name || ''; $('role').value = st.role; $('level').value = st.level; $('count').value = String(st.count); }
-  else { $('name').value = 'Hala'; $('cv').value = 'Sample CV: Wireless systems engineer. Built an OFDM receiver in MATLAB and C: timing and frequency synchronization, LS/MMSE channel estimation, MIMO detection. Fixed-point implementation on a DSP.'; }
+
   if (prev?.S) { S = prev.S; if (S.phase === 'think') S.phase = 'ask'; if (prev.cv != null) $('cv').value = prev.cv; if (prev.job != null) $('job').value = prev.job; }
   drawTopicChips(); drawBank(); analyse(true); deviceCheck();
   $('jobPdf').hidden = $('cvPdf').hidden = !D.ml?.pdf;
-  if (S.phase !== 'setup') { show(); if (prev?.answer) $('answer').value = prev.answer; if (S.phase !== 'report') startTimer(); }
 
+  window.K101Studio?.init({
+    launch: queue => start(null, queue), step, plan, roleName, stopVoice, pauseSession, finishEarly,
+    busy: () => S.phase === 'think' || S.submitting || STT.starting || STT.busy || STT.rec,
+    speed: rate => { S.speed = rate; if (audio) audio.playbackRate = rate; },
+    retry: () => { stopVoice(); S.results.length = S.idx; S.micFor = null; ask(); }
+  });
+  if (S.phase !== 'setup') {
+    S.paused = 0;
+    show();
+    if (prev?.answer) $('answer').value = prev.answer;
+    if (S.phase !== 'report') startTimer();
+  }
   $('setup').addEventListener('submit', start);
   $('stepNext').addEventListener('click', () => step(jStep + 1));
   $('stepBack').addEventListener('click', () => step(jStep - 1));
@@ -781,7 +857,8 @@ async function boot(prev){
   }
   $('topicChips').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const t = b.dataset.t; S.off ||= []; if (S.chosen.includes(t)) { S.chosen = S.chosen.filter(x => x !== t); S.off.push(t); } else { S.chosen.push(t); S.off = S.off.filter(x => x !== t); } drawTopicChips(); });
   $('submit').addEventListener('click', () => submit(false));
-  $('mic').addEventListener('click', async () => {    // "Go ahead, I'm listening." first, then the mic opens (so it does not hear itself)
+  $('mic').addEventListener('click', async () => {
+    if (S.phase !== 'ask' || S.paused || S.submitting) return;    // "Go ahead, I'm listening." first, then the mic opens (so it does not hear itself)
     if (STT.rec) return stopRec();
     if (STT.starting) return; STT.starting = true;
     try { if (S.micFor !== S.idx) { S.micFor = S.idx; const l = line('listening'); if (l) await say([l]); } await startRec(); } finally { STT.starting = false; }
@@ -820,7 +897,17 @@ async function boot(prev){
   });
   $('fbPoints').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; const r = S.results[S.idx]; r.hits[+b.dataset.p] = !r.hits[+b.dataset.p]; drawFb(); });
   $('selfRate').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const first = S.results[S.idx].self == null; S.results[S.idx].self = +b.dataset.v; M.react(['concern','encourage','impressed'][Math.round(+b.dataset.v * 2)], 1200); drawFb(); if (first && !S.thanked) { S.thanked = true; say([line('selfrate')].filter(Boolean)); } });
-  $('again').addEventListener('click', () => { stopVoice(); S = {phase:'setup', setup:S.setup, queue:[], idx:0, results:[], chosen:S.chosen, off:S.off}; $('timer').textContent = '00:00'; $('caption').textContent = tr('Set up your interview, then press Start.'); $('qChips').innerHTML = ''; step(1, false); show(); scrollTo({top: 0}); });
+  $('again').addEventListener('click', () => {
+    clearInterval(tick);
+    stopVoice();
+    S = {phase:'setup', setup:S.setup, queue:[], idx:0, results:[], chosen:S.chosen, off:S.off};
+    $('timer').textContent = '00:00';
+    $('qChips').innerHTML = '';
+    step(1, false);
+    analyse(true);
+    show();
+    scrollTo({top:0});
+  });
   $('sound').addEventListener('change', () => { if (!$('sound').checked) stopVoice(); });
   for (const id of ['bq', 'bt', 'bl', 'bs']) $(id).addEventListener('input', () => { bankShown = 24; drawBank(); });
   $('bankMore').addEventListener('click', () => { bankShown += 24; drawBank(); });
