@@ -26,7 +26,7 @@
       tryFirst: 'Try it first: the key is shown with your feedback too.', line: 'line',
       noTests: 'The tests did not run. The code stopped first:',
       p3: 'Phase 3 · Debug case', debug: 'Debugging case', dbgHow: 'Pick checks one at a time, as you would in the lab; each takes time. When you know the cause, write in your answer: the root cause, the fix, and how you would confirm it.',
-      checks: 'Checks you can make', done: 'What you found', min: '{n} min', total: '{n} checks · {m} min so far', none: 'No checks yet.',
+      checks: 'Checks you can make', done: 'What you found', min: '{n} min', total: 'Checks: {n} · {m} min so far', none: 'No checks yet.',
       cause: 'Root cause', fixIt: 'Fix', confirm: 'How to confirm', path: 'Your path: {n} checks, {m} min. You made {k} of the {t} checks that point to the cause{f}.', first: '; the first one at step {i}',
       vkey: 'points to the cause', vuseful: 'rules something out', vwaste: 'low value here', allChecks: 'Every check'},
     ar: {title: 'تمارين تطبيقية', p1: 'المرحلة الأولى · مخطط', p2: 'المرحلة الثانية · برمجة',
