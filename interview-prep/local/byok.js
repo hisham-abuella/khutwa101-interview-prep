@@ -314,9 +314,9 @@
     if (kind === 'anthropic') return conn
       ? `<p class="lc-fine">${ui('Connected with your key.', 'تم الاتصال باستخدام مفتاحك.')}</p>${modelPick()}<div class="row"><button type="button" class="ghost" data-act="off">${ui('Disconnect and forget the key', 'قطع الاتصال ونسيان المفتاح')}</button></div>`
       : `<p class="lc-fine">${ui('Make a separate key with a spending limit in the Claude Console and delete it when you are done. Anthropic calls using a key from a web page "dangerous": any script running on a page could read it. This page loads no outside scripts, but treat the key as exposed.', 'أنشئ مفتاحًا مستقلًا بحد إنفاق في Claude Console واحذفه بعد الانتهاء. تحذّر Anthropic من استخدام المفتاح في صفحات الويب لأن أي سكربت يعمل في الصفحة يمكنه قراءته. لا تُحمّل الصفحة سكربتات خارجية، لكن تعامل مع المفتاح كأنه مكشوف.')}</p>
-         <label class="lc-byok-row"><span>${ui('API key', 'مفتاح API')}</span><input type="password" id="lcByokKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
+         <label class="lc-byok-row"><span>${ui('API key', 'مفتاح API')}</span><input type="password" id="lcByokKey" autocomplete="new-password" data-1p-ignore data-lpignore="true" data-bwignore spellcheck="false" placeholder="sk-ant-…"></label>
          ${remember()}<div class="row"><button type="button" class="primary" data-act="an">${ui('Connect', 'اتصال')}</button></div>`;
-    return `<p class="lc-fine">${ui('Runs on this computer: nothing leaves it.', 'يعمل على هذا الجهاز وتبقى البيانات عليه.')} ${location.protocol === 'https:' ? `Start Ollama with <code>OLLAMA_ORIGINS=${esc(location.origin)}</code> so this site may call it, and allow it when the browser asks to reach your computer.` : ''} ${ui('A model with vision can read your whiteboard.', 'يمكن للنموذج الذي يدعم الصور قراءة رسمك على السبورة.')}</p>
+    return `<p class="lc-fine">${ui('Runs on this computer: nothing leaves it.', 'يعمل على هذا الجهاز وتبقى البيانات عليه.')} ${location.protocol === 'https:' ? `Start Ollama with <code>OLLAMA_ORIGINS=${esc(location.origin)}</code> so this site may call it, and allow it when the browser asks to reach your computer. ${ui('That setting lets this site use all of Ollama on your computer, not only chat: it could also add or delete models. Use it only while you practise, then restart Ollama without it.', 'هذا الإعداد يتيح لهذا الموقع استخدام Ollama كاملًا على جهازك وليس المحادثة فقط: يمكنه أيضًا إضافة النماذج أو حذفها. استخدمه أثناء التدريب فقط، ثم أعد تشغيل Ollama من دونه.', 'الإعداد ده بيدّي للموقع ده Ollama كله على جهازك مش الشات بس: يقدر كمان يضيف أو يمسح نماذج. استخدمه وانت بتتدرب بس، وبعدين شغّل Ollama تاني من غيره.')}` : ''} ${ui('A model with vision can read your whiteboard.', 'يمكن للنموذج الذي يدعم الصور قراءة رسمك على السبورة.')}</p>
       <label class="lc-byok-row"><span>${ui('Address', 'العنوان')}</span><input id="lcByokBase" value="${esc(cfg?.kind === 'ollama' && cfg.base || 'http://127.0.0.1:11434')}" spellcheck="false"></label>
       ${conn ? modelPick() : ''}<div class="row">${conn ? '<button type="button" class="ghost" data-act="off">' + ui('Disconnect','قطع الاتصال') + '</button>' : '<button type="button" class="primary" data-act="ol">' + ui('Find my models', 'البحث عن نماذجي') + '</button>'}</div>`;
   }
@@ -343,6 +343,7 @@
       const key = ($('lcByokKey')?.value || '').trim(); if (!key) return note(ui('Paste your API key first.', 'ألصق مفتاحك أولًا.'), true);
       note(ui('Checking the key…', 'جارٍ التحقق من المفتاح…'));
       try { await anthropic.models(key); } catch (x) { return note(x.message, true); }
+      const kin = $('lcByokKey'); if (kin) kin.value = '';     // the key lives in memory only, not in the form (password managers)
       cfg = {kind: 'anthropic', key, model: null, remember: keep}; connecting = true; save(); draw(); return;
     }
     if (b.dataset.act === 'ol') {

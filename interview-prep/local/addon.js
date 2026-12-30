@@ -105,6 +105,7 @@
       if (!res.ok) throw new Error(j.error || res.status);
       if (K.S.results[i] !== r || K.S.phase === 'report') return;
       C.reviewed[i] = j;
+      r.review = {feedback: String(j.feedback ?? '').slice(0, 4000), follow_up: String(j.follow_up ?? '').slice(0, 1000)};   // kept with the answer (the site's history.js saves it)
       notes(i);
       window.K101Agent?.fromReview(i, j);    // local/agent.js: the review's marks go on the whiteboard's AI layer
       if (it.kind === 'bank' && j.covered_ok && Array.isArray(j.covered) && j.covered.length === r.hits.length) {
